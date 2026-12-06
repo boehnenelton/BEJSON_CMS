@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BEJSON 105 and Cryptographic Integrity Masterclass | boehnenelton2024</title>
+    <meta name="description" content="[LEETHAXOR69 ROOT ACCESS GRANTED] Back again, noobs. You survived the 104 crash course, but 104 was just the stone age of positional integrity. If you're running enterprise systems where columns...">
+    <meta name="author" content="Leethaxor69">
+    <meta property="og:title" content="BEJSON 105 and Cryptographic Integrity Masterclass">
+    <meta property="og:description" content="[LEETHAXOR69 ROOT ACCESS GRANTED] Back again, noobs. You survived the 104 crash course, but 104 was just the stone age of positional integrity. If you're running enterprise systems where columns...">
+    <meta property="og:image" content="https://boehnenelton2024.pages.dev/assets/bejson_105_masterclass_hero.webp">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://boehnenelton2024.pages.dev/blog/bejson/bejson-105-and-mfdb-1-40-the-identity-era-and-cryptographic-integrity-masterclass/index.html">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Source+Code+Pro&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="nav-wrap">
+                <a href="../../../index.html" class="logo">boehnenelton2024</a>
+                <nav>
+                    <ul class="nav-menu" id="main-nav">
+                        <li><a href="../../../index.html">Home</a></li>
+                        <li class="nav-dropdown">
+                            <a href="#" onclick="return toggleNavDropdown(this, event);">Categories <span class="chevron">▼</span></a>
+                            <ul class="dropdown-content">
+                                <li><a href="../../../category/uncategorized/index.html">Uncategorized</a></li><li><a href="../../../category/bejson/index.html">BEJSON</a></li><li><a href="../../../category/projects/index.html">Projects</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-dropdown">
+                            <a href="#" onclick="return toggleNavDropdown(this, event);">Applications <span class="chevron">▼</span></a>
+                            <ul class="dropdown-content">
+                                <li><a href="../../../apps/index.html">All Applications</a></li><li><a href="../../../apps/bejson-web-editor/BEJSON_Editor_JS.html">BEJSON Web Editor</a></li><li><a href="../../../apps/bejson-benchmark-suite/BEJSON_Interactive_Benchmark_Suite.html">BEJSON Benchmark Suite</a></li><li><a href="../../../apps/sword-slasher--shadow-link-s-awakening/standalone-game.html">Sword Slasher: Shadow Link&#x27;s Awakening</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-dropdown">
+                            <a href="#" onclick="return toggleNavDropdown(this, event);">Projects <span class="chevron">▼</span></a>
+                            <ul class="dropdown-content">
+                                <li><a href="../../../projects/index.html">All Projects</a></li><li><a href="../../../projects/shadow-link-awakening/index.html">Shadow Link&#x27;s Awakening</a></li><li><a href="../../../projects/bejson-104/index.html">BEJSON_104 (Libraries_104)</a></li><li><a href="../../../projects/bejson-105/index.html">BEJSON_105 (Libraries_105)</a></li>
+                            </ul>
+                        </li>
+                        <li><a href='../../../page/bejson/bejson-mfdb-crash-course-23/index.html'>Crash Course 23</a></li><li><a href='../../../page/projects/github/index.html'>GitHub</a></li>
+                    </ul>
+                </nav>
+                <button class="mobile-menu-toggle" onclick="toggleMenu()">&#9776;</button>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container main-layout">
+        <main class="main-content">
+            <nav class="site-breadcrumbs" aria-label="Breadcrumb"><a href="../../../index.html" class="crumb-link">Home</a><span class="crumb-sep" aria-hidden="true">/</span><a href="../../../index.html" class="crumb-link">Posts</a><span class="crumb-sep" aria-hidden="true">/</span><a href="../../../category/bejson/index.html" class="crumb-link">BEJSON</a><span class="crumb-sep" aria-hidden="true">/</span><span class="crumb-current" aria-current="page">BEJSON 105 and Cryptographic Integrity Masterclass</span></nav>
+            <article>
+    <header class="article-header">
+        <div class="article-meta">BEJSON &bull; 2026-11-06 • Leethaxor69</div>
+        <h1 class="article-title">BEJSON 105 and Cryptographic Integrity Masterclass</h1>
+    </header>
+    <img src='../../../assets/bejson_105_masterclass_hero.webp' class='article-featured-image'>
+<nav class="project-link-strip" aria-label="Linked Project Resources" style="display:flex;flex-wrap:nowrap;align-items:center;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:8px 2px 10px;margin:0 0 22px;border-bottom:1px solid var(--border-color,#E5E5E5);"><span style="flex:0 0 auto;white-space:nowrap;padding:5px 9px;border-radius:4px;background:var(--badge-bg,#FFFFFF);color:var(--badge-fg,#DE2626);border:1px solid var(--badge-border,transparent);font-family:monospace;font-size:0.74rem;font-weight:700;">BEJSON 105</span><a href="../../../projects/bejson-105/index.html" style="flex:0 0 auto;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:3px;background:var(--badge-bg,#FFFFFF);color:var(--badge-fg,#DE2626);border:1px solid var(--badge-border,transparent);text-decoration:none;font-size:0.78rem;font-weight:700;">&#128736; BEJSON_105 (Libraries_105)</a><a href="https://github.com/Boehnenelton/BEJSON_105" target="_blank" rel="noopener noreferrer" style="flex:0 0 auto;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:3px;background:var(--bg-card,#F4F4F4);color:var(--text-color,#111111);border:1px solid var(--border-color,#DDDDDD);text-decoration:none;font-size:0.78rem;font-weight:600;">&#128187; GitHub</a><a href="https://bejson-metrics.pages.dev" target="_blank" rel="noopener noreferrer" style="flex:0 0 auto;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:3px;background:var(--bg-card,#F4F4F4);color:var(--primary-color,#DE2626);border:1px solid var(--primary-color,#DE2626);text-decoration:none;font-size:0.78rem;font-weight:600;">&#11088; BEJSON 105 &amp; MFDB Benchmark Suite</a><a href="https://boehnenelton2024.pages.dev/apps/bejson-benchmark-suite/BEJSON_Interactive_Benchmark_Suite.html" target="_blank" rel="noopener noreferrer" style="flex:0 0 auto;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:3px;background:var(--bg-card,#F4F4F4);color:var(--primary-color,#DE2626);border:1px solid var(--primary-color,#DE2626);text-decoration:none;font-size:0.78rem;font-weight:600;">&#11088; Interactive Benchmark Suite</a><span style="flex:0 0 auto;white-space:nowrap;padding:5px 9px;border-radius:3px;background:var(--bg-card,#F4F4F4);border:1px solid var(--border-color,#DDDDDD);font-family:monospace;font-size:0.74rem;color:var(--text-muted,#555555);">&#9733; 0 &middot; &#9095; 0</span></nav>
+    
+    <div class="article-body"><div class="bejson-cms-article">
+<div class="callout callout-important">
+<p><strong>[LEETHAXOR69 ROOT ACCESS GRANTED]</strong> Back again, noobs. You survived the 104 crash course, but 104 was just the stone age of positional integrity. If you're running enterprise systems where columns get renamed or records get referenced across distributed nodes, pure index offsets alone will leave you vulnerable to race conditions and orphan rows. Welcome to <strong>BEJSON Format 105</strong> and <strong>MFDB v1.40</strong> — the <strong>Identity Era</strong>. We are talking cryptographic UUIDv4 column stamping, leading record UUID offsets, declarative foreign keys with cascade/restrict delete guards, and the battle-tested reality audit that patched the core. Grab a Red Bull, pipe down, and read.</p>
+
+<div class="behtml-featured-header" style="text-align: center; margin: 36px 0;">
+  <img src="/assets/bejson_105_masterclass_slide.webp" alt="BEJSON 104 vs 105 Dual-Key Architecture Slide" style="max-width: 100%; height: auto; border: 1px solid #DE2626; border-radius: 0px; box-shadow: 0 6px 28px rgba(222,38,38,0.25);" />
+  <div style="font-size: 11px; font-family: monospace; color: #71717A; margin-top: 8px; letter-spacing: 1px;">CANONICAL BEJSON SLIDE ARCHITECTURE · BEJSON 104 VS 105 DUAL-KEY ARCHITECTURE SLIDE</div>
+</div>
+
+
+</div>
+
+<h2>Table of Contents</h2>
+<ol>
+  <li><a href="#chapter-1">Chapter 1: The Identity Revolution — Why BEJSON 104 Needed UUID Armor</a></li>
+  <li><a href="#chapter-2">Chapter 2: The Critical +1 Offset Arithmetic — Avoiding Buffer Off-By-One Traps</a></li>
+  <li><a href="#chapter-3">Chapter 3: The 105 Format Trinity — 105, 105a, and 105db Dissected</a></li>
+  <li><a href="#chapter-4">Chapter 4: The 104 &rarr; 105 Upgrade Pipeline &amp; Atomic Rollback Protocol</a></li>
+  <li><a href="#chapter-5">Chapter 5: MFDB 1.40 &amp; Declarative Referential Integrity — Cascades, Restricts &amp; Cycles</a></li>
+  <li><a href="#chapter-6">Chapter 6: The Parity Patch &amp; Reality Audit — Exposing Core Bugs &amp; Hardening Rules</a></li>
+</ol>
+<hr>
+
+</div>
+<section id="chapter-1">
+<h2>Chapter 1: The Identity Revolution — Why BEJSON 104 Needed UUID Armor</h2>
+
+<p>Listen up skids. In the previous guide, I showed you how <strong>BEJSON Format 104</strong> stomped corporate JSON into the dirt using positional integrity. And for homogeneous logs and sensor dumps, 104 is still blazing fast. But what happens when you build real distributed architectures with microservices, asynchronous workers, and schema evolutions? You run head-first into the <strong>Identity Crisis</strong>.</p>
+
+<p>Consider what happens in 104 when someone renames a column from <code>"auth_token"</code> to <code>"session_token"</code>, or reorders two fields during a refactor. If your microservice was reading by field name, its parser breaks. If your service was reading raw row indices, it starts interpreting tokens as IP addresses! Even worse: how do you reference a specific row across database boundaries? In 104, foreign keys are just arbitrary string conventions (like <code>user_id_fk</code>). If someone modifies or duplicates a primary key, your referential integrity collapses like a house of cards. Total fail. Lmao.</p>
+
+<p>That is why Elton Boehnen engineered <strong>BEJSON Format 105 (The Integrity Era)</strong>. BEJSON 105 preserves 100% of the raw positional streaming speed of 104, but fuses it with <strong>immutable cryptographic identity</strong>.</p>
+
+<h3>The Two Pillars of 105 Identity</h3>
+<ol>
+  <li><strong><code>field_uuid</code> on Every Column:</strong> Every single column object in the <code>Fields</code> array is permanently stamped with a unique UUIDv4:
+    <pre><code class="language-json">{"name": "reading_c", "type": "number", "field_uuid": "a1b2c3d4-0003-4000-8000-000000000003"}</code></pre>
+    Even if a developer renames the column or moves it around, the <code>field_uuid</code> remains immutable. Code that queries by <code>field_uuid</code> never breaks, ever.
+  </li>
+  <li><strong><code>record_uuid</code> in the Reserved Leading Slot:</strong> Every single row in <code>Values</code> now carries an immutable UUIDv4 in a <strong>reserved leading column</strong>. Notice that <code>Fields</code> does NOT describe this column! It is an engine-level invariant. Every record on the planet has a globally unique primary fingerprint.</li>
+</ol>
+
+<h3>Direct Cell Addressing by Coordinate Pair</h3>
+<p>Because rows have <code>record_uuid</code> and columns have <code>field_uuid</code>, you can now write directly to any arbitrary cell coordinate in (1)$ without scanning: <code>bejson_core_write_cell(doc, record_uuid, field_uuid, value)</code>. This eliminates race conditions during concurrent worker updates.</p>
+
+<div class="callout callout-important">
+<p><strong>The Fail-on-Switch Security Gate:</strong> Some lazy script-kiddie always tries to "upgrade" a 104 file by opening it in Vim and changing <code>"Format_Version": "104"</code> to <code>"105"</code>. Do that and the 105 validator will immediately reject the file with an unrecoverable validation error! The validator enforces the Fail-on-Switch rule: if <code>Format_Version</code> is 105, every field MUST have a valid <code>field_uuid</code>, every row MUST have a leading <code>record_uuid</code>, and row lengths must match <code>len(Fields)+1</code>. No shortcuts.</p>
+</div>
+</section>
+<hr>
+
+
+<section id="chapter-2">
+<h2>Chapter 2: The Critical +1 Offset Arithmetic — Avoiding Buffer Off-By-One Traps</h2>
+
+<p>Pay close attention, because if you mess up this one architectural rule, every parser you write will crash with buffer off-by-one errors. In the 104-series, the number of items in a row exactly equals <code>len(Fields)</code>. Column 0 is field 0, column 1 is field 1. Simple, right?</p>
+
+<p>In <strong>BEJSON 105</strong>, that naive assumption gets you pwned.</p>
+
+<h3>The 105 Row Layout Matrix</h3>
+<p>Because the engine injects <code>record_uuid</code> directly into the physical row without declaring it in <code>Fields</code>, every 105 row contains <strong>exactly ONE MORE ELEMENT</strong> than the <code>Fields</code> array:</p>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Format</th>
+      <th>Physical Row Layout</th>
+      <th>Expected Row Length</th>
+      <th>Where Field <code>i</code> Sits in Row</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>104 / 104a / 104db</strong></td>
+      <td><code>[v0, v1, v2, ...]</code></td>
+      <td><code>len(Fields)</code></td>
+      <td>Column <code>i</code></td>
+    </tr>
+    <tr>
+      <td><strong>105 / 105a</strong></td>
+      <td><code>[record_uuid, v0, v1, v2, ...]</code></td>
+      <td><code>len(Fields) + 1</code></td>
+      <td>Column <code>i + 1</code></td>
+    </tr>
+    <tr>
+      <td><strong>105db</strong></td>
+      <td><code>[Record_Type_Parent, record_uuid, v1, v2, ...]</code></td>
+      <td><code>len(Fields) + 1</code></td>
+      <td>Col <code>0</code> for discriminator; otherwise Col <code>i + 1</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Notice that carefully: in <code>105</code> and <code>105a</code>, <code>record_uuid</code> takes column 0, and every declared field shifts to the right by +1 index! In <code>105db</code>, column 0 is retained for the <code>Record_Type_Parent</code> discriminator, and <code>record_uuid</code> is inserted at column 1.</p>
+
+<h3>Never Do Index Math By Hand</h3>
+<p>Only total amateurs write <code>row[idx + 1]</code> by hand. If your code gets fed a 104 file tomorrow, your manual offset math will corrupt data. The Core library handles this automatically via <code>bejson_core_get_field_map(doc)</code>:</p>
+
+<pre><code class="language-python"># On a 104 document:
+field_map = bejson_core_get_field_map(doc_104)
+# Returns: {'sensor_id': 0, 'temperature': 1}
+
+# On a 105 document:
+field_map = bejson_core_get_field_map(doc_105)
+# Returns: {'sensor_id': 1, 'temperature': 2}  <-- ALREADY OFFSET!
+temp = row[field_map['temperature']]  # ALWAYS CORRECT, REGARDLESS OF FORMAT!</code></pre>
+
+<h3>Resolving by Name or UUID</h3>
+<p>Want to write bulletproof code? Use <code>bejson_core_resolve_field_index(doc, target)</code>. It allows you to pass a field name string, a <code>field_uuid</code> string, or a composite dict <code>{"name": "...", "field_uuid": "..."}</code>. If someone maliciously modifies the field name but the UUID doesn't match, the engine aborts with <code>E_FIELD_INTEGRITY_MISMATCH</code> (Code 80).</p>
+
+<div class="callout callout-warning">
+<p><strong>Mutator Guard:</strong> If you try to call the legacy 104 mutator <code>bejson_core_add_record(doc, row)</code> on a 105-series document, the patched Core immediately raises <code>E_FORMAT_UNSUPPORTED</code> (Code 81). You must call <code>bejson_core_add_record_105(doc, values)</code>, passing values in <code>Fields</code> order <em>without</em> the <code>record_uuid</code>. The engine validates the types, mints a fresh UUIDv4, and prepends it to the row automatically.</p>
+</div>
+</section>
+<hr>
+
+
+<section id="chapter-3">
+<h2>Chapter 3: The 105 Format Trinity — 105, 105a, and 105db Dissected</h2>
+
+<p>Just like the 104-era, the 105-series splits into three distinct operational formats depending on your architectural target. But in 105, every format carries cryptographic UUID armor. Here is the breakdown so you don't use the wrong format like a total noob.</p>
+
+<h3>1. BEJSON 105 (Single Entity, Complex Types)</h3>
+<p>The standard format for raw data tables, high-throughput logs, and MFDB entity files:</p>
+<ul>
+  <li><strong><code>Records_Type</code>:</strong> Exactly one string (e.g. <code>["SensorReading"]</code>).</li>
+  <li><strong>Custom Headers:</strong> <strong>Forbidden.</strong> Only <code>Parent_Hierarchy</code> is permitted (to link entity files back to their manifest).</li>
+  <li><strong>Types:</strong> Supports all 6 types, including complex <code>array</code> and <code>object</code> cells.</li>
+  <li><strong>Row Layout:</strong> <code>[record_uuid, v0, v1, ...]</code> (length = <code>len(Fields) + 1</code>).</li>
+</ul>
+
+<h3>2. BEJSON 105a (Configuration &amp; Metadata)</h3>
+<p>Used for server configuration, daemon state, and environment parameters:</p>
+<ul>
+  <li><strong><code>Records_Type</code>:</strong> Exactly one string.</li>
+  <li><strong>Custom Headers:</strong> <strong>Allowed.</strong> Must be file-level metadata using <code>PascalCase</code> (e.g. <code>Cluster_ID</code>, <code>Retention_Days</code>).</li>
+  <li><strong>Types:</strong> <strong>Primitives ONLY</strong> (<code>string</code>, <code>integer</code>, <code>number</code>, <code>boolean</code>). If you put an array or object in a 105a field, the validator rejects the file instantly!</li>
+  <li><strong>CRITICAL INVARIANT:</strong> <em>MFDB manifests must ALWAYS remain <code>104a</code>!</em> If you create an MFDB manifest and set <code>Format_Version: "105a"</code>, the MFDB validator will reject it with Code 32. Manifests do not carry row UUIDs—they index entity files.</li>
+</ul>
+
+<h3>3. BEJSON 105db (Multi-Entity Relational Database)</h3>
+<p>The ultimate flat-file multi-entity relational format:</p>
+<ul>
+  <li><strong><code>Records_Type</code>:</strong> Two or more unique entity strings (e.g. <code>["Department", "Employee"]</code>).</li>
+  <li><strong>Custom Headers:</strong> <strong>Forbidden.</strong></li>
+  <li><strong>Discriminator + UUID:</strong> Column 0 is <code>Record_Type_Parent</code>. Column 1 is <code>record_uuid</code>.</li>
+  <li><strong>Field Ownership:</strong> Every field (except field 0) carries <code>"Record_Type_Parent": "&lt;Entity&gt;"</code> and its own <code>field_uuid</code>. Unowned fields are null-padded.</li>
+</ul>
+
+<pre><code class="language-json">{
+  "Format": "BEJSON",
+  "Format_Version": "105db",
+  "Format_Creator": "Elton Boehnen",
+  "Records_Type": ["Vulnerability", "Exploit"],
+  "Fields": [
+    {"name": "Record_Type_Parent", "type": "string", "field_uuid": "d0000000-0000-4000-8000-000000000000"},
+    {"name": "cve_id",             "type": "string", "Record_Type_Parent": "Vulnerability", "field_uuid": "d0000000-0000-4000-8000-000000000001"},
+    {"name": "cvss_score",         "type": "number", "Record_Type_Parent": "Vulnerability", "field_uuid": "d0000000-0000-4000-8000-000000000002"},
+    {"name": "exploit_name",       "type": "string", "Record_Type_Parent": "Exploit",       "field_uuid": "d0000000-0000-4000-8000-000000000003"},
+    {"name": "target_cve_uuid_fk",  "type": "string", "Record_Type_Parent": "Exploit",       "field_uuid": "d0000000-0000-4000-8000-000000000004"}
+  ],
+  "Values": [
+    ["Vulnerability", "e1111111-0000-4000-8000-000000000001", "CVE-2026-9999", 9.8, null, null],
+    ["Exploit",       "e1111111-0000-4000-8000-000000000002", null, null, "ZeroDay_Pwn", "e1111111-0000-4000-8000-000000000001"]
+  ]
+}</code></pre>
+
+<h3>Master Comparison Cheat Sheet</h3>
+<table class="table">
+  <thead>
+    <tr>
+      <th>Feature</th>
+      <th>104</th>
+      <th>104a</th>
+      <th>104db</th>
+      <th>105</th>
+      <th>105a</th>
+      <th>105db</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Records_Type Count</strong></td>
+      <td>1</td>
+      <td>1</td>
+      <td>2+</td>
+      <td>1</td>
+      <td>1</td>
+      <td>2+</td>
+    </tr>
+    <tr>
+      <td><strong>Custom Headers</strong></td>
+      <td>&times;</td>
+      <td>&check;</td>
+      <td>&times;</td>
+      <td>&times;</td>
+      <td>&check;</td>
+      <td>&times;</td>
+    </tr>
+    <tr>
+      <td><strong>Complex Types (Array/Obj)</strong></td>
+      <td>&check;</td>
+      <td>&times;</td>
+      <td>&check;</td>
+      <td>&check;</td>
+      <td>&times;</td>
+      <td>&check;</td>
+    </tr>
+    <tr>
+      <td><strong><code>field_uuid</code> per column</strong></td>
+      <td>No</td>
+      <td>No</td>
+      <td>No</td>
+      <td>&check;</td>
+      <td>&check;</td>
+      <td>&check;</td>
+    </tr>
+    <tr>
+      <td><strong><code>record_uuid</code> per row</strong></td>
+      <td>No</td>
+      <td>No</td>
+      <td>No</td>
+      <td>Col 0</td>
+      <td>Col 0</td>
+      <td>Col 1</td>
+    </tr>
+    <tr>
+      <td><strong>Row Length vs Fields</strong></td>
+      <td>Equal</td>
+      <td>Equal</td>
+      <td>Equal</td>
+      <td><strong>+1</strong></td>
+      <td><strong>+1</strong></td>
+      <td><strong>+1</strong></td>
+    </tr>
+  </tbody>
+</table>
+</section>
+<hr>
+
+
+<section id="chapter-4">
+<h2>Chapter 4: The 104 &rarr; 105 Upgrade Pipeline &amp; Atomic Rollback Protocol</h2>
+
+<p>So you have gigabytes of legacy 104-series data and you want to bring it into the modern Integrity Era. How do you do it without corrupting production or losing byte alignment? You don't write custom shell regexes like a reckless skid. You use the official, battle-hardened <strong>BEJSON Upgrade Engine</strong> (<code>lib_bejson_Core_bejson_upgrade.py</code>).</p>
+
+<h3>The Upgrade Engine Protocol</h3>
+<pre><code class="language-python">from lib_bejson_Core_bejson_upgrade import (
+    bejson_core_upgrade_dry_run,
+    bejson_core_upgrade_to_105
+)
+
+# 1. Always execute a dry-run first! Zero disk writes.
+dry_report = bejson_core_upgrade_dry_run(doc, "sensors.bejson")
+if not dry_report['validation_pass']:
+    print("Source data is corrupted! Errors:", dry_report['errors'])
+    sys.exit(1)
+
+# 2. Execute live atomic upgrade with automatic backup snapshotting:
+new_doc = bejson_core_upgrade_to_105(doc, "sensors.bejson")
+print("Upgraded to 105! New target version:", new_doc['Format_Version'])</code></pre>
+
+<h3>The 4 Strict Safety Guarantees</h3>
+<ol>
+  <li><strong>Deterministic Format Mapping:</strong>
+    <ul>
+      <li><code>104</code> &rarr; <code>105</code> (Single entity, full types)</li>
+      <li><code>104a</code> &rarr; <code>105a</code> (Preserves all custom <code>PascalCase</code> metadata headers!)</li>
+      <li><code>104db</code> &rarr; <code>105db</code> (Preserves discriminator at column 0, inserts <code>record_uuid</code> at column 1)</li>
+    </ul>
+  </li>
+  <li><strong>The Strict Pre-Validation Gate:</strong> The upgrade engine runs a full <code>validate_bejson</code> check on the source document BEFORE touching disk. If the source 104 file has a short row, a type mismatch, or an invalid creator, the upgrade immediately halts with <code>E_UPGRADE_VALIDATION_FAILED</code> (Code 83). A corrupted file cannot be upgraded!</li>
+  <li><strong>Automatic Byte-for-Byte Rollback Snapshot:</strong> Before overwriting the target, the original file is copied byte-for-byte to <code>Backups/&lt;filename&gt;.104.bak</code> next to the source. If anything fails, rollback is a simple file copy.</li>
+  <li><strong>Post-Upgrade Validation &amp; Atomic Swap:</strong> The freshly stamped 105 document is validated with strict 105 integrity checks. Only when it passes 100% is it flushed to disk using an atomic <code>os.replace</code> swap.</li>
+</ol>
+
+<div class="callout callout-tip">
+<p><strong>Idempotency Law:</strong> You cannot upgrade a 105 document twice! If you attempt to run <code>bejson_core_upgrade_to_105</code> on a file that is already <code>105</code>, <code>105a</code>, or <code>105db</code>, the engine immediately aborts with <code>E_FORMAT_UNSUPPORTED</code> (Code 81). This prevents duplicate UUID injection or corrupted column shifts.</p>
+</div>
+</section>
+<hr>
+
+
+<section id="chapter-5">
+<h2>Chapter 5: MFDB 1.40 &amp; Declarative Referential Integrity — Cascades, Restricts &amp; Cycles</h2>
+
+<p>Here is where SQL database administrators start sweating. For years, the SQL lobby claimed flat-file architectures were toys because "you don't have real referential integrity." If you delete a customer in flat files, all their orders become orphaned ghosts. In MFDB v1.31, foreign keys were indeed advisory conventions (like <code>user_id_fk</code>).</p>
+
+<p>That era is over. <strong>MFDB v1.40</strong> introduces full, native, flat-file <strong>Declarative Referential Integrity</strong>.</p>
+
+<h3>How Referential Integrity Works in MFDB 1.40</h3>
+<p>In MFDB 1.40, a foreign key is declared directly on the column definition in a 105 entity file:</p>
+<pre><code class="language-json">{
+  "name": "customer_uuid_fk",
+  "type": "string",
+  "field_uuid": "b0000000-0002-4000-8000-000000000002",
+  "fk_target_entity": "Customer",
+  "fk_on_delete": "cascade"
+}</code></pre>
+
+<ul>
+  <li><strong>The Target is <code>record_uuid</code>:</strong> An FK value in a record MUST be the target entity's <code>record_uuid</code>. A literal <code>null</code> means "no relationship" and is always valid.</li>
+  <li><strong>The <code>Ref_Integrity</code> Switch:</strong> By default, referential enforcement is off to preserve backward compatibility. You activate it per database by calling <code>mfdb_core_enable_ref_integrity(manifest)</code> (which stamps <code>"Ref_Integrity": "true"</code> as a custom header in <code>104a.mfdb.bejson</code>).</li>
+  <li><strong>The Three Delete Actions (<code>fk_on_delete</code>):</strong>
+    <ul>
+      <li><code>"restrict"</code>: If child records point to this parent, the delete is blocked and raises Code 44 (<code>E_MFDB_FK_RESTRICT_VIOLATION</code>).</li>
+      <li><code>"cascade"</code>: Deleting the parent automatically deletes all dependent child records across other files!</li>
+      <li><code>"null"</code>: Deleting the parent sets the child records' foreign key field to <code>null</code>.</li>
+    </ul>
+  </li>
+</ul>
+
+<h3>The Plan-Then-Commit Atomic Deletion Architecture</h3>
+<p>What happens if a cascade delete has to touch 5 different entity files across disk, and the power gets cut midway through? Unlike naive scripts that delete files one by one, MFDB 1.40 uses <strong>Plan-Then-Commit</strong>:</p>
+<ol>
+  <li>The engine traces the entire dependency tree in memory and builds an execution plan.</li>
+  <li>If a circular dependency cycle is detected, it aborts with Code 45 (<code>E_MFDB_FK_CASCADE_CYCLE</code>).</li>
+  <li>Every entity file scheduled for mutation is snapshotted to a memory buffer.</li>
+  <li>The mutations are written atomically. If any write fails, all snapshotted files are restored instantly! Zero corrupted database states.</li>
+</ol>
+
+<h3>The Real Error Codes You Need to Know</h3>
+<ul>
+  <li><strong>Code 39 (<code>E_MFDB_FK_UNRESOLVED</code>):</strong> You tried to insert a child record with an FK pointing to a ghost UUID that doesn't exist in the target entity. Rejected!</li>
+  <li><strong>Code 43 (<code>E_MFDB_FK_TARGET_ENTITY_UNKNOWN</code>):</strong> The <code>fk_target_entity</code> doesn't exist in the manifest, or points to a legacy 104 entity without record UUIDs.</li>
+  <li><strong>Code 44 (<code>E_MFDB_FK_RESTRICT_VIOLATION</code>):</strong> Blocked parent deletion due to existing children.</li>
+  <li><strong>Code 47 (<code>E_MFDB_FK_INVALID_ON_DELETE</code>):</strong> Invalid on_delete mode (e.g. an explicit <code>null</code> is illegal).</li>
+</ul>
+
+<div class="callout callout-important">
+<p><strong>Bypass Warning:</strong> Referential integrity is enforced ONLY when using the <code>*_105</code> CRUD functions (<code>mfdb_core_add_entity_record_105</code>, <code>mfdb_core_delete_entity_record_105</code>) AND when <code>Ref_Integrity</code> is <code>"true"</code>. Direct file modifications or legacy 104 calls bypass integrity checks. Audit your live databases regularly with <code>validate_mfdb_database(manifest, strict_fk=True)</code>.</p>
+</div>
+</section>
+<hr>
+
+
+<section id="chapter-6">
+<h2>Chapter 6: The Parity Patch &amp; Reality Audit — Exposing Core Bugs &amp; Hardening Rules</h2>
+
+<p>Every software vendor lies about their test coverage. They write fancy marketing whitepapers claiming "uncompromising cryptographic validation" while their parser is skipping basic bounds checks behind the scenes. But in the BEJSON ecosystem, we don't do marketing hype. We do <strong>adversarial reality audits</strong>.</p>
+
+<p>When Elton Boehnen and the engineering team audited the initial release of <code>libraries_105</code> against actual test suites, they uncovered shocking parity gaps between 104 and 105. This led directly to the historic <strong>105&harr;104 Parity Patch</strong> (Validator 3.4.0, Core 3.6.0, Upgrade 1.1.0, MFDB Core 3.1.0, MFDB Validator 2.4.0). Here is the unvarnished truth of what went wrong, what got fixed, and what you must know to run secure production systems.</p>
+
+<h3>The 5 Critical Flaws Caught by the Audit</h3>
+<ol>
+  <li><strong>The Skipped Row-Length Bug:</strong> Believe it or not, original 105 code allowed short rows, extra rows, and uuid-less rows to validate! The patch enforced offset-aware row length checks (<code>len(Fields) + 1</code>) with Code 9 (<code>E_RECORD_LENGTH_MISMATCH</code>).</li>
+  <li><strong>The Type Mismatch Blindspot:</strong> You could insert a string into an integer column in 105 and it passed without error! The patch closed this hole across <code>validate_bejson</code>, <code>add_record_105</code>, <code>write_cell</code>, and <code>mfdb_core_add_entity_record_105</code> with Code 8 (<code>E_TYPE_MISMATCH</code>).</li>
+  <li><strong>The 105a Primitive Violation:</strong> 105a was accepting arrays and objects, violating the primitive-only invariant. The patch locked down 105a to scalar primitives only.</li>
+  <li><strong>The 105db Discriminator Vacuum:</strong> 105db was not enforcing the <code>Record_Type_Parent</code> discriminator at column 0 or per-field entity ownership. The patch restored all 104db rules to 105db.</li>
+  <li><strong>The Nightmare <code>self_heal</code> Data Destruction Bug:</strong> This was the biggest catch of the century. In older versions, <code>mfdb_core_self_heal()</code> was not offset-aware. When run on a perfectly healthy 105 entity, <strong>it assumed the row was one cell too long and deleted the last column of every row in the database!</strong> The patch fixed this permanently: <code>self_heal</code> now refuses to blindly modify 105 entities and routes them to <code>remaining_errors</code> for manual review.</li>
+</ol>
+
+<h3>The Phantom Error Codes (Busting Myth E90&ndash;E95)</h3>
+<div class="callout callout-warning">
+<p><strong>Obsolete Spec Alert:</strong> If you see outdated documentation mentioning error codes <code>E90</code>&ndash;<code>E95</code> or "schema constraints" for 105, throw it in the trash. The codes <strong>86&ndash;114 do not exist</strong> in <code>bejson_errors</code> 2.9.0. They were proposed early on but removed. Real 105 error codes sit strictly in the <strong>80&ndash;85</strong> range (80: Field integrity mismatch, 81: Format unsupported, 82: Record not found, 83: Upgrade validation failed, 84: Duplicate field name, 85: Duplicate field UUID).</p>
+</div>
+
+<h3>Multi-Language Conformance (PY, JS, TS, Shell)</h3>
+<p>BEJSON is not a Python-only playground. The ecosystem maintains an automated <strong>conformance test harness</strong> (<code>dev/conformance/</code>) that runs identical test corpuses across four language runtimes:</p>
+<ul>
+  <li>82 single-document validation suites.</li>
+  <li>98 MFDB multi-file database suites (spanning both 104 and 105 trees).</li>
+  <li>11 declarative foreign-key audit suites.</li>
+</ul>
+<p>The result? <strong>Zero divergence across Python, TypeScript, and Shell</strong>. The same validation rules, the same error codes (<code>[30]</code>&ndash;<code>[41]</code>), and the same path traversal protections apply everywhere.</p>
+
+<h3>Your Production Deployment Checklist</h3>
+<ul>
+  <li>Always use <code>bejson_core_add_record_105</code> on 105 files; never the legacy 104 mutator.</li>
+  <li>Always use <code>bejson_core_atomic_write</code> (which strips runtime memory keys like <code>_bejson_field_map</code>).</li>
+  <li>When creating an MFDB 1.40 database, explicitly pass <code>mfdb_version="1.40"</code> (the helper defaults to <code>1.31</code> if omitted!).</li>
+  <li>Enable referential integrity with <code>mfdb_core_enable_ref_integrity(manifest)</code> and verify regularly with <code>validate_mfdb_database(manifest, strict_fk=True)</code>.</li>
+</ul>
+
+<div class="callout callout-tip">
+<p><strong>Mastery Achieved:</strong> You now hold the master keys to the BEJSON 105 Integrity Era. You know the exact offset arithmetic, the UUID coordinate model, the declarative FK engine, and the low-level edge cases that separate master hackers from amateur skids. Go build unbreakable systems.</p>
+</div>
+</section>
+<hr>
+<p><em>Post complete. All 6 chapters compiled and published by Leethaxor69.</em></p>
+</div>
+    
+    
+    
+    <hr style="border:0; border-top:1px solid #eee; margin:40px 0;">
+    <h3 style="margin-bottom:20px; font-weight:800; color:#333;">Related Content</h3>
+    <div class="grid"><a href="../../../blog/bejson/polyglot-part-2-bejson-105-core-and-mfdb-v1-40-across-python-js-ts-and-bash/index.html" class="card"><div class="card-img-container card-theme-dark"><img src="../../../assets/polyglot_part_2_hero.webp" class="card-img" style="" alt="BEJSON 105 Core Polyglot Guide Part 2" onerror="this.onerror=null;this.src='../../../assets/feed_img_dark.webp';this.parentElement.classList.add('card-default-media','card-overlay-visible')"><div class="card-text-overlay card-text-overlay-fallback"><span class="card-overlay-title">BEJSON 105 Core Polyglot Guide Part 2</span><span class="card-overlay-accent"></span><span class="card-overlay-meta">BEJSON</span></div></div><div class="card-content"><span class="card-type">BLOG</span><h3>BEJSON 105 Core Polyglot Guide Part 2</h3><div class="card-meta">2026-11-06 06:11:40</div></div></a><a href="../../../article/bejson/the-noob-s-survival-guide-to-the-legacy-bejson-104-libraries--zero-bloat-architecture--polyglot-usage--and-schema-disassembly/index.html" class="card"><div class="card-img-container card-theme-dark"><img src="../../../assets/legacy_bejson_104_libraries_polyglot_feed.webp" class="card-img" style="" alt="The Legacy BEJSON 104 Libraries Polyglot Guide" onerror="this.onerror=null;this.src='../../../assets/feed_img_dark.webp';this.parentElement.classList.add('card-default-media','card-overlay-visible')"><div class="card-text-overlay card-text-overlay-fallback"><span class="card-overlay-title">The Legacy BEJSON 104 Libraries Polyglot Guide</span><span class="card-overlay-accent"></span><span class="card-overlay-meta">BEJSON</span></div></div><div class="card-content"><span class="card-type">ARTICLE</span><h3>The Legacy BEJSON 104 Libraries Polyglot Guide</h3><div class="card-meta">2026-11-13</div></div></a><a href="../../../article/bejson/the-json-attention-tax--why-your-0k-llm-bill-is-paying-for-structural-garbage/index.html" class="card"><div class="card-img-container card-theme-dark"><img src="../../../assets/json_attention_tax_feed.webp" class="card-img" style="" alt="The JSON Attention Tax on LLMs" onerror="this.onerror=null;this.src='../../../assets/feed_img_dark.webp';this.parentElement.classList.add('card-default-media','card-overlay-visible')"><div class="card-text-overlay card-text-overlay-fallback"><span class="card-overlay-title">The JSON Attention Tax on LLMs</span><span class="card-overlay-accent"></span><span class="card-overlay-meta">BEJSON</span></div></div><div class="card-content"><span class="card-type">ARTICLE</span><h3>The JSON Attention Tax on LLMs</h3><div class="card-meta">2026-11-12</div></div></a></div>
+    
+</article>
+        </main>
+        <aside class="sidebar">
+            <div class="sidebar-collapsible active" id="collapse-explore">
+                <button class="collapse-trigger" onclick="toggleCollapse('collapse-explore')">
+                    Explore <span class="chevron">▼</span>
+                </button>
+                <div class="collapse-content">
+                    <ul class="category-list">
+                        <li><a href="../../../category/uncategorized/index.html">Uncategorized</a></li><li><a href="../../../category/bejson/index.html">BEJSON</a></li><li><a href="../../../category/projects/index.html">Projects</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sidebar-collapsible" id="collapse-apps">
+                <button class="collapse-trigger" onclick="toggleCollapse('collapse-apps')">
+                    Applications <span class="chevron">▼</span>
+                </button>
+                <div class="collapse-content">
+                    <ul class="category-list">
+                        <li><a href="../../../apps/index.html">All Applications</a></li><li><a href="../../../apps/bejson-web-editor/BEJSON_Editor_JS.html">BEJSON Web Editor</a></li><li><a href="../../../apps/bejson-benchmark-suite/BEJSON_Interactive_Benchmark_Suite.html">BEJSON Benchmark Suite</a></li><li><a href="../../../apps/sword-slasher--shadow-link-s-awakening/standalone-game.html">Sword Slasher: Shadow Link&#x27;s Awakening</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sidebar-collapsible" id="collapse-projects">
+                <button class="collapse-trigger" onclick="toggleCollapse('collapse-projects')">
+                    Projects <span class="chevron">▼</span>
+                </button>
+                <div class="collapse-content">
+                    <ul class="category-list">
+                        <li><a href="../../../projects/index.html">All Projects</a></li><li><a href="../../../projects/shadow-link-awakening/index.html">Shadow Link&#x27;s Awakening</a></li><li><a href="../../../projects/bejson-104/index.html">BEJSON_104 (Libraries_104)</a></li><li><a href="../../../projects/bejson-105/index.html">BEJSON_105 (Libraries_105)</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sidebar-collapsible" id="collapse-social">
+                <button class="collapse-trigger" onclick="toggleCollapse('collapse-social')">
+                    Connect <span class="chevron">▼</span>
+                </button>
+                <div class="collapse-content" style="padding: 10px 16px;">
+                    <div class="social-links-sidebar">
+                        <a href='https://github.com/boehnenelton' target='_blank' class='social-btn'>GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="copyright">&copy; 2026 <strong>boehnenelton2024</strong></div>
+                <div class="footer-links" style="display:flex; gap:20px;">
+                    <a href="../../../index.html">Home</a>
+                    <a href="../../../projects/index.html">Projects</a>
+                    <a href="../../../apps/index.html">Apps</a>
+                </div>
+            </div>
+            <div class="footer-bottom-notice" style="text-align:center; font-size:0.75rem; margin-top:25px; color:var(--text-muted);">
+                Polyform Non Commercial - <a href="https://github.com/boehnenelton/BEJSON_CMS" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:underline;">BEJSON_CMS</a>
+            </div>
+        </div>
+    </footer>
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <img class="lightbox-content" id="lightbox-img">
+    </div>
+    <script>
+        function toggleMenu() {
+            const nav = document.getElementById('main-nav');
+            nav.classList.toggle('active');
+        }
+
+        function toggleNavDropdown(anchorEl, ev) {
+            if (ev) ev.preventDefault();
+            const parentLi = anchorEl.closest('.nav-dropdown');
+            if (parentLi) parentLi.classList.toggle('open');
+            return false;
+        }
+
+        function toggleCollapse(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('active');
+        }
+
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const closeBtn = document.querySelector('.lightbox-close');
+        document.querySelectorAll('.article-body img, .article-featured-image, .card-img').forEach(img => {
+            img.onclick = function(){
+                lightbox.style.display = "flex";
+                lightboxImg.src = this.src;
+            }
+        });
+        closeBtn.onclick = function() { lightbox.style.display = "none"; }
+        lightbox.onclick = function(e) { if(e.target !== lightboxImg) lightbox.style.display = "none"; }
+    </script>
+</body>
+</html>

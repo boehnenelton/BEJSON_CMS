@@ -67,14 +67,12 @@ if str(LIB_DIR) not in sys.path:
 import lib_bejson_CMS_cms_ports as CMSPorts  # noqa: E402
 
 SERVICES = {
-    "1": {"key": "admin", "label": "Admin (Dashboard)", "file": "BEJSON_CMS_Admin.py",
+    "1": {"key": "admin", "label": "Admin + Publisher (/publish)", "file": "BEJSON_CMS_Admin.py",
           "port_env": "CMS_ADMIN_PORT", "setting_name": "admin_port"},
     "2": {"key": "editor", "label": "Page Editor (V1)", "file": "BEJSON_CMS_PageEditor.py",
           "port_env": "CMS_PAGEEDITOR_PORT", "setting_name": "pageeditor_port"},
     "3": {"key": "editorv2", "label": "Page Editor V2", "file": "BEJSON_CMS_PageEditorV2.py",
           "port_env": "CMS_PAGEEDITORV2_PORT", "setting_name": "pageeditorv2_port"},
-    "4": {"key": "publisher", "label": "Static Site Publisher", "file": "BEJSON_CMS_Publisher.py",
-          "port_env": "CMS_PUBLISHER_PORT", "setting_name": "publisher_port"},
     "5": {"key": "profiles", "label": "Persona Hub (Profiles)", "file": "BEJSON_CMS_ProfileManager.py",
           "port_env": "CMS_PROFILES_PORT", "setting_name": "profiles_port"},
     "6": {"key": "apipublisher", "label": "API Publisher (Blogger/Substack)", "file": "BEJSON_CMS_APIPublisher.py",

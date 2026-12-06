@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Designing 2D Action RPGs in BEJSON 105 | boehnenelton2024</title>
+    <meta name="description" content="Designing 2D Action RPGs in BEJSON 105 Subtitle : How the Gaming_Editors studio suite decouples sprite animation, tile collision matrices, and HUD layouts from Shadow Link's Awakening runtimes. Author :...">
+    <meta name="author" content="Leethaxor69">
+    <meta property="og:title" content="Designing 2D Action RPGs in BEJSON 105">
+    <meta property="og:description" content="Designing 2D Action RPGs in BEJSON 105 Subtitle : How the Gaming_Editors studio suite decouples sprite animation, tile collision matrices, and HUD layouts from Shadow Link's Awakening runtimes. Author :...">
+    <meta property="og:image" content="https://boehnenelton2024.pages.dev/assets/designing_2d_action_rpgs_bejson_105_feed.webp">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://boehnenelton2024.pages.dev/article/projects/designing-2d-action-rpgs-in-bejson-105/index.html">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Source+Code+Pro&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="nav-wrap">
+                <a href="../../../index.html" class="logo">boehnenelton2024</a>
+                <nav>
+                    <ul class="nav-menu" id="main-nav">
+                        <li><a href="../../../index.html">Home</a></li>
+                        <li class="nav-dropdown">
+                            <a href="#" onclick="return toggleNavDropdown(this, event);">Categories <span class="chevron">▼</span></a>
+                            <ul class="dropdown-content">
+                                <li><a href="../../../category/uncategorized/index.html">Uncategorized</a></li><li><a href="../../../category/bejson/index.html">BEJSON</a></li><li><a href="../../../category/projects/index.html">Projects</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-dropdown">
+                            <a href="#" onclick="return toggleNavDropdown(this, event);">Applications <span class="chevron">▼</span></a>
+                            <ul class="dropdown-content">
+                                <li><a href="../../../apps/index.html">All Applications</a></li><li><a href="../../../apps/bejson-web-editor/BEJSON_Editor_JS.html">BEJSON Web Editor</a></li><li><a href="../../../apps/bejson-benchmark-suite/BEJSON_Interactive_Benchmark_Suite.html">BEJSON Benchmark Suite</a></li><li><a href="../../../apps/sword-slasher--shadow-link-s-awakening/standalone-game.html">Sword Slasher: Shadow Link&#x27;s Awakening</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-dropdown">
+                            <a href="#" onclick="return toggleNavDropdown(this, event);">Projects <span class="chevron">▼</span></a>
+                            <ul class="dropdown-content">
+                                <li><a href="../../../projects/index.html">All Projects</a></li><li><a href="../../../projects/shadow-link-awakening/index.html">Shadow Link&#x27;s Awakening</a></li><li><a href="../../../projects/bejson-104/index.html">BEJSON_104 (Libraries_104)</a></li><li><a href="../../../projects/bejson-105/index.html">BEJSON_105 (Libraries_105)</a></li>
+                            </ul>
+                        </li>
+                        <li><a href='../../../page/bejson/bejson-mfdb-crash-course-23/index.html'>Crash Course 23</a></li><li><a href='../../../page/projects/github/index.html'>GitHub</a></li>
+                    </ul>
+                </nav>
+                <button class="mobile-menu-toggle" onclick="toggleMenu()">&#9776;</button>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container main-layout">
+        <main class="main-content">
+            <nav class="site-breadcrumbs" aria-label="Breadcrumb"><a href="../../../index.html" class="crumb-link">Home</a><span class="crumb-sep" aria-hidden="true">/</span><a href="../../../index.html" class="crumb-link">Posts</a><span class="crumb-sep" aria-hidden="true">/</span><a href="../../../category/projects/index.html" class="crumb-link">Projects</a><span class="crumb-sep" aria-hidden="true">/</span><span class="crumb-current" aria-current="page">Designing 2D Action RPGs in BEJSON 105</span></nav>
+            <article>
+    <header class="article-header">
+        <div class="article-meta">Projects &bull; 2026-11-19 • Leethaxor69</div>
+        <h1 class="article-title">Designing 2D Action RPGs in BEJSON 105</h1>
+    </header>
+    <img src='../../../assets/designing_2d_action_rpgs_bejson_105_feed.webp' class='article-featured-image'>
+<nav class="project-link-strip" aria-label="Linked Project Resources" style="display:flex;flex-wrap:nowrap;align-items:center;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:8px 2px 10px;margin:0 0 22px;border-bottom:1px solid var(--border-color,#E5E5E5);"><span style="flex:0 0 auto;white-space:nowrap;padding:5px 9px;border-radius:4px;background:var(--badge-bg,#FFFFFF);color:var(--badge-fg,#DE2626);border:1px solid var(--badge-border,transparent);font-family:monospace;font-size:0.74rem;font-weight:700;">BEJSON 105</span><a href="../../../projects/bejson-105/index.html" style="flex:0 0 auto;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:3px;background:var(--badge-bg,#FFFFFF);color:var(--badge-fg,#DE2626);border:1px solid var(--badge-border,transparent);text-decoration:none;font-size:0.78rem;font-weight:700;">&#128736; BEJSON_105 (Libraries_105)</a><a href="https://github.com/Boehnenelton/BEJSON_105" target="_blank" rel="noopener noreferrer" style="flex:0 0 auto;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:3px;background:var(--bg-card,#F4F4F4);color:var(--text-color,#111111);border:1px solid var(--border-color,#DDDDDD);text-decoration:none;font-size:0.78rem;font-weight:600;">&#128187; GitHub</a><a href="https://bejson-metrics.pages.dev" target="_blank" rel="noopener noreferrer" style="flex:0 0 auto;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:3px;background:var(--bg-card,#F4F4F4);color:var(--primary-color,#DE2626);border:1px solid var(--primary-color,#DE2626);text-decoration:none;font-size:0.78rem;font-weight:600;">&#11088; BEJSON 105 &amp; MFDB Benchmark Suite</a><a href="https://boehnenelton2024.pages.dev/apps/bejson-benchmark-suite/BEJSON_Interactive_Benchmark_Suite.html" target="_blank" rel="noopener noreferrer" style="flex:0 0 auto;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:3px;background:var(--bg-card,#F4F4F4);color:var(--primary-color,#DE2626);border:1px solid var(--primary-color,#DE2626);text-decoration:none;font-size:0.78rem;font-weight:600;">&#11088; Interactive Benchmark Suite</a><span style="flex:0 0 auto;white-space:nowrap;padding:5px 9px;border-radius:3px;background:var(--bg-card,#F4F4F4);border:1px solid var(--border-color,#DDDDDD);font-family:monospace;font-size:0.74rem;color:var(--text-muted,#555555);">&#9733; 0 &middot; &#9095; 0</span></nav>
+    
+    <div class="article-body"><article class="bejson-cms-article">
+<h1 id="designing-2d-action-rpgs-in-bejson-105">Designing 2D Action RPGs in BEJSON 105</h1>
+<blockquote>
+<p><strong>Subtitle</strong>: How the Gaming_Editors studio suite decouples sprite animation, tile collision matrices, and HUD layouts from Shadow Link's Awakening runtimes. <strong>Author</strong>: <code>Leethaxor69</code> (Rebel Systems Auditor & Memory Security Specialist) <strong>Ecosystem Anchor</strong>: Elton Boehnen · <code>boehnenelton2024@gmail.com</code> · <a href="https://boehnenelton2024.pages.dev">boehnenelton2024.pages.dev</a> <strong>Target Substrate</strong>: BEJSON Format 105a / MFDB v1.40 · <code>Gaming_Editors_105</code> · <code>Shadow_Link_Awakening</code> <strong>Classification</strong>: Deep Architecture Teardown & Game Engine Disassembly <strong>License</strong>: PolyForm Noncommercial License 1.0.0 (<code>PolyForm-Noncommercial-1.0.0</code>) <strong>Canonical Location</strong>: <code>/storage/emulated/0/Admin/Resources/Reports/designing_2d_action_rpgs_bejson_105_leethaxor69.md</code></p>
+</blockquote>
+<hr>
+<pre><code>+-----------------------------------------------------------------------------+
+|               2D GAME ENGINE DECOUPLING :: ARCHITECTURAL ROADMAP            |
++-----------------------------------------------------------------------------+
+| CH 1 | THE HARDCODING CRIME SCENE: WHY MODERN 2D GAME ARCHITECTURE FAILS    |
+| CH 2 | THE DECOUPLED MATRIX: ENGINES AS ZERO-ASSET SIMULATION RUNTIMES      |
+| CH 3 | GAMING_EDITORS_105: THE 4 DISCRETE IN-BROWSER DESIGN STAGES          |
+| CH 4 | TILEMAPS &amp; COLLISION VECTORS: PERSISTING GRIDS WITHOUT DATABASE LAG  |
+| CH 5 | SPRITE TIMELINES &amp; SWORD FRAME DATA: 4-FRAME PHASED COMBAT PARITY    |
+| CH 6 | TWO-TIER SCHEMA INTEGRITY &amp; POSIX ATOMIC COMMITS UNDER 35MB RAM      |
+| CH 7 | MULTI-RUNTIME PARITY: SHADOW LINK IN TYPESCRIPT, VANILLA JS, &amp; HTML  |
+| CH 8 | THE LEETHAXOR69 MIC-DROP: RUNTIME PARITY OR RECOMPILE FOREVER         |
++-----------------------------------------------------------------------------+</code></pre>
+<hr>
+<h2 id="chapter-1-the-hardcoding-crime-scene-why-modern-2d-game-architecture-fails">Chapter 1: The Hardcoding Crime Scene — Why Modern 2D Game Architecture Fails</h2>
+<p><em>(crunch)</em> ...Hold on. Let me wipe these salt and vinegar chip crumbs off my mechanical keyboard switch stems. My <code>k</code> key was sticking earlier, and if I have to read one more line of amateur game developer code, I'm going to overclock my CPU until it melts through the desk.</p>
+<p>Per my last message, I promised myself I'd sound like a polite corporate systems consultant today. I was going to use words like "cross-functional synergy", "decoupled paradigm", and "runtime deliverables."</p>
+<p>Forget that. We need to perform an emergency architectural intervention on the indie game development community.</p>
+<p>Look at how 99% of "modern" game developers build a 2D action-RPG. They download a 15GB installation of Unity, Unreal, or Godot, or they import 80MB of npm dependencies to get a Phaser web canvas running. Then, because their understanding of data architecture stops at whatever 12-minute tutorial they watched at 2:00 AM, they commit the cardinal crime of game engineering: <strong>they hardcode game assets, stats, and coordinates directly into their script logic.</strong></p>
+<p>Look at this trainwreck:</p>
+<pre><code class="language-javascript">// The amateur game developer crime scene:
+class PlayerController {
+  constructor() {
+    this.x = 120;
+    this.y = 80;
+    this.currentHearts = 3.0;
+    this.maxHearts = 4;
+    this.slashSpeed = 12;
+    this.swordHitbox = { offsetX: 8, offsetY: 16, width: 24, height: 32 };
+    this.spriteFrames = [
+      { x: 0, y: 32, w: 32, h: 32, durationMs: 50 },
+      { x: 32, y: 32, w: 32, h: 32, durationMs: 50 },
+      { x: 64, y: 32, w: 32, h: 32, durationMs: 50 }
+    ];
+  }
+}</code></pre>
+<p>Then they hardcode their level tilemaps into massive, unreadable 2D nested arrays inside a 5MB JavaScript bundle.</p>
+<p>Here is what happens when you build software like an amateur:</p>
+<ol>
+<li><strong>The Recompile-for-One-Pixel Hell:</strong> If a game designer wants to shift an enemy's hitbox by 2 pixels or tweak sword damage from <code>1.5</code> to <code>2.0</code>, you have to rebuild, re-bundle, and redeploy the entire game binary.</li>
+<li><strong>The Multi-Runtime Impossibility:</strong> The moment you want to port your game from TypeScript to a lightweight Vanilla JS parity engine, an embedded micro-controller, or a native C build, your entire architecture collapses. You have to manually re-type every single coordinate and stat into the new language.</li>
+<li><strong>The Git Diff Catastrophe:</strong> Changing one tile on map screen 14 causes a 5,000-line git collision in your monolith bundle. Good luck reviewing that pull request.</li>
+</ol>
+<p>In real systems engineering, <strong>the game engine does not own the data. The data owns the game engine.</strong></p>
+<hr>
+<h2 id="chapter-2-the-decoupled-matrix-engines-as-zero-asset-simulation-runtimes">Chapter 2: The Decoupled Matrix: Engines as Zero-Asset Simulation Runtimes</h2>
+<p>In [<code>Shadow_Link_Awakening</code>](file:///storage/emulated/0/Admin/Dev/Repos/Shadow_Link_Awakening), Elton implemented the architectural gold standard: the complete decoupling of <strong>Simulation Runtimes</strong> from <strong>Data Schemas</strong>.</p>
+<pre><code>+-----------------------------------------------------------------------------+
+|                    THE THREE-PILLAR DECOUPLED GAME STACK                    |
++-----------------------------------------------------------------------------+
+|                                                                             |
+|  [PILLAR 1: DESIGN STUDIO]       [PILLAR 2: DATA PERSISTENCE]               |
+|   Gaming_Editors_105 CLI   ===&gt;   BEJSON 105a Tables (MFDB v1.40)          |
+|   In-Browser Canvas Tools         game_data/raw/*.105a.bejson               |
+|                                                |                            |
+|                                                v                            |
+|                                  [PILLAR 3: SIMULATION RUNTIMES]            |
+|                                  - TypeScript / React Client                |
+|                                  - Vanilla JS Parity Engine                 |
+|                                  - Single-File Standalone HTML              |
+|                                                                             |
++-----------------------------------------------------------------------------+</code></pre>
+<h3 id="the-zero-asset-negative-constraint">The Zero-Asset Negative Constraint</h3>
+<p>Every runtime under <code>Shadow_Link_Awakening</code> operates under an iron-clad architectural constraint:</p>
+<blockquote>
+<p><strong>Runtimes are stateless math and draw loops.</strong> Zero enemy hitpoints, zero tile matrices, zero weapon frame timings, and zero sprite sheet coordinates are permitted inside engine source code.</p>
+</blockquote>
+<p>Everything that defines the game universe lives inside validated, version-controlled <strong>BEJSON Format 105a flat files</strong> inside [<code>game_data/raw/</code>](file:///storage/emulated/0/Admin/Dev/Repos/Shadow_Link_Awakening/game_data).</p>
+<p>When the game launches, it reads the flat-file database tables. When combat calculates damage, it queries an $O(1)$ Field Map Cache. If you want to redesign an entire dungeon, rebalance combat, or add a new boss phase, you don't touch a single line of engine code. You mutate the BEJSON flat file.</p>
+<hr>
+<h2 id="chapter-3-gaming_editors_105-the-4-discrete-in-browser-design-stages">Chapter 3: <code>Gaming_Editors_105</code>: The 4 Discrete In-Browser Design Stages</h2>
+<p>To author these flat files without relying on bloated, proprietary desktop software, Elton engineered [<code>Gaming_Editors_105</code>](file:///storage/emulated/0/Admin/Dev/Repos/Gaming_Editors_105).</p>
+<p>Built directly on the [<code>libraries_105/Lib_PY/Gaming_Editors</code>](file:///storage/emulated/0/Admin/Libraries/libraries_105/Lib_PY/Gaming_Editors) library family, <code>Gaming_Editors_105</code> provides four decoupled HTML5 Canvas stages:</p>
+<pre><code>+-----------------------------------------------------------------------------+
+|                     GAMING_EDITORS_105 STUDIO STAGES                        |
++-----------------------------------+-----------------------------------------+
+| Stage Identifier                  | Native Canvas Resolution &amp; Function     |
++-----------------------------------+-----------------------------------------+
+| game_sprite_sheet_studio_512      | 512x512 px · 16/32/48/64px cell slicer  |
+| game_sprite_animation_stage_400   | 400x400 px · 4-frame strip + onion skin |
+| game_tilemap_palette_stage_512    | 512x512 px · Collision flagging (X / O)|
+| game_hud_ui_stage_640             | 640x480 px (4:3) · Retro Zelda HUD      |
++-----------------------------------+-----------------------------------------+</code></pre>
+<h3 id="1-sprite-sheet-studio-game_sprite_sheet_studio_512">1. Sprite Sheet Studio (<code>game_sprite_sheet_studio_512</code>)</h3>
+<ul>
+<li><strong>Resolution:</strong> 512 × 512 pixels.</li>
+<li><strong>Slicing Grids:</strong> Configurable 16px, 32px, 48px, or 64px cells.</li>
+<li><strong>Pivot Anchoring:</strong> Centers sprite rotation and anchor reticles at precise sub-pixel coordinates (e.g. <code>(16, 16)</code> for 32px sprites).</li>
+<li><strong>Output:</strong> Exports <code>#isolated-cell</code> PNG assets and mints BEJSON 105a coordinate manifests.</li>
+</ul>
+<h3 id="2-animation-timeline-stage-game_sprite_animation_stage_400">2. Animation Timeline Stage (<code>game_sprite_animation_stage_400</code>)</h3>
+<ul>
+<li><strong>Resolution:</strong> 400 × 400 pixels.</li>
+<li><strong>Features:</strong> Steppable playback timeline, 2x/4x/8x pixel-perfect zoom, active onion skinning, and 4-frame horizontal filmstrip preview.</li>
+<li><strong>Function:</strong> Solves frame timing and hitbox synchronization before assets reach the runtime.</li>
+</ul>
+<h3 id="3-tilemap-palette-stage-game_tilemap_palette_stage_512">3. Tilemap Palette Stage (<code>game_tilemap_palette_stage_512</code>)</h3>
+<ul>
+<li><strong>Resolution:</strong> 512 × 512 pixels.</li>
+<li><strong>Grid Layout:</strong> 16 × 16 tile palette (32px tile size).</li>
+<li><strong>Collision Flagging:</strong> Direct visual tagging of passable vs. solid tiles (<code>X</code> for solid obstacle, <code>O</code> for walkable floor).</li>
+</ul>
+<h3 id="4-retro-hud-ui-stage-game_hud_ui_stage_640">4. Retro HUD UI Stage (<code>game_hud_ui_stage_640</code>)</h3>
+<ul>
+<li><strong>Resolution:</strong> 640 × 480 pixels (Authentic 4:3 CRT factor).</li>
+<li><strong>Elements:</strong> Quarter-heart life meters, vertical magic power gauges, A/B button item slots, rupee counters, and 3-line dialogue letterboxes.</li>
+</ul>
+<hr>
+<h2 id="chapter-4-tilemaps-collision-vectors-persisting-grids-without-database-lag">Chapter 4: Tilemaps & Collision Vectors: Persisting Grids Without Database Lag</h2>
+<p>Let's look at how level geometry and collision physics are stored.</p>
+<p>Most games either dump opaque binary blobs that destroy Git diffing, or use bloated JSON object arrays that chew up megabytes of memory.</p>
+<p>In <code>Gaming_Editors_105</code>, the <strong>Tilemap Palette Stage</strong> ([<code>lib_bejson_Gaming_Editors_schemas.py</code>](file:///storage/emulated/0/Admin/Libraries/libraries_105/Lib_PY/Gaming_Editors/lib_bejson_Gaming_Editors_schemas.py)) outputs clean, human-readable BEJSON 105a records:</p>
+<pre><code class="language-json">{
+  "Format": "BEJSON",
+  "Format_Version": "105a",
+  "Format_Creator": "Elton Boehnen",
+  "Records_Type": ["TilemapPaletteConfig"],
+  "Fields": [
+    {"name": "record_uuid",      "type": "string",  "field_uuid": "c2a3b4c5-2222-4000-8000-000000000000"},
+    {"name": "palette_id",       "type": "string",  "field_uuid": "c2a3b4c5-2222-4000-8000-000000000001"},
+    {"name": "template_name",    "type": "string",  "field_uuid": "c2a3b4c5-2222-4000-8000-000000000002"},
+    {"name": "canvas_size_px",   "type": "integer", "field_uuid": "c2a3b4c5-2222-4000-8000-000000000003"},
+    {"name": "tile_size_px",     "type": "integer", "field_uuid": "c2a3b4c5-2222-4000-8000-000000000004"},
+    {"name": "palette_rows",     "type": "integer", "field_uuid": "c2a3b4c5-2222-4000-8000-000000000005"},
+    {"name": "palette_cols",     "type": "integer", "field_uuid": "c2a3b4c5-2222-4000-8000-000000000006"},
+    {"name": "show_collision",   "type": "boolean", "field_uuid": "c2a3b4c5-2222-4000-8000-000000000007"},
+    {"name": "tiles_json",       "type": "string",  "field_uuid": "c2a3b4c5-2222-4000-8000-000000000008"},
+    {"name": "output_path",      "type": "string",  "field_uuid": "c2a3b4c5-2222-4000-8000-000000000009"}
+  ],
+  "Values": [
+    [
+      "a9f4c120-7b3e-4d5a-9012-000000000001",
+      "dungeon_chamber_01",
+      "template_game_tilemap_palette_stage.html",
+      512,
+      32,
+      16,
+      16,
+      true,
+      "[{\"tile_id\": 1, \"type\": \"wall\", \"solid\": true}, {\"tile_id\": 2, \"type\": \"floor\", \"solid\": false}]",
+      "captures/tilemap_palette_512x512.png"
+    ]
+  ]
+}</code></pre>
+<pre><code>+-----------------------------------------------------------------------------+
+|                     16x16 TILEMAP COLLISION RESOLUTION                      |
++-----------------------------------------------------------------------------+
+|  [Tile Grid: 512x512 Canvas]                                                |
+|  +----+----+----+----+ ... +----+                                           |
+|  | #1 | #1 | #1 | #1 |     | #1 |  &lt;- Wall Row (solid=true, Flag: 'X')      |
+|  +----+----+----+----+ ... +----+                                           |
+|  | #1 | #2 | #2 | #2 |     | #1 |  &lt;- Floor Cells (solid=false, Flag: 'O')  |
+|  +----+----+----+----+ ... +----+                                           |
+|                                                                             |
+|  Constant-Time Math in Engine:                                              |
+|  const cellX = Math.floor(player.x / 32);                                   |
+|  const cellY = Math.floor(player.y / 32);                                   |
+|  const tileIndex = cellY * cols + cellX;                                    |
+|  if (paletteMap.isSolid(tileIndex)) resolveSlideCollision(player);          |
++-----------------------------------------------------------------------------+</code></pre>
+<p>Because tile IDs and solid flags (<code>X</code> / <code>O</code>) are serialized into flat vectors, collision checks require <strong>zero spatial B-trees and zero SQLite queries</strong>. It's direct array indexing at CPU memory speed: <code>O(1)</code>.</p>
+<hr>
+<h2 id="chapter-5-sprite-timelines-sword-frame-data-4-frame-phased-combat-parity">Chapter 5: Sprite Timelines & Sword Frame Data: 4-Frame Phased Combat Parity</h2>
+<p>Attack responsiveness is the heartbeat of a 2D action game. If sword slashes lag by even 16 milliseconds, the game feels unplayable.</p>
+<p>In <code>Shadow_Link_Awakening</code>, Shadow Link's signature attack is an authentic <strong>4-frame phased sword slash</strong>:</p>
+<ol>
+<li><strong>Frame 1 (Windup, 0–50ms):</strong> Pivot reticle locked at <code>(16, 16)</code>, sword pulled back 45°. No active hitbox.</li>
+<li><strong>Frame 2 (Strike Active, 50–100ms):</strong> 32px forward arc hitbox active. If the player is at full health (<code>currentHearts == maxHearts</code>), the engine spawns the projectile <strong>Sword Beam</strong>.</li>
+<li><strong>Frame 3 (Follow-through, 100–150ms):</strong> Sweep arc decays, momentum slides forward.</li>
+<li><strong>Frame 4 (Recovery, 150–200ms):</strong> Sheathing recovery, input locks release.</li>
+</ol>
+<pre><code>+-----------------------------------------------------------------------------+
+|                 4-FRAME PHASED SWORD SLASH TIMELINE (400x400)               |
++-----------------------------------------------------------------------------+
+|                                                                             |
+|   Frame 1 (0ms)      Frame 2 (50ms)     Frame 3 (100ms)    Frame 4 (150ms)  |
+|  [ Windup (45°) ] -&gt; [ Strike Active ] -&gt; [ Sweep Arc ] -&gt; [ Recovery ]    |
+|   Hitbox: None       Hitbox: 32px Arc    Hitbox: Decaying   Hitbox: None    |
+|                      Spawn: Sword Beam                                      |
+|                                                                             |
+|  All frame timings, offsets, and hitbox tags authored in:                   |
+|  game_sprite_animation_stage_400 (Zoom: 4x, Onion Skinning: Enabled)        |
++-----------------------------------------------------------------------------+</code></pre>
+<p>Because the frame durations, bounding offsets, and damage multipliers are authored in the <strong>Animation Stage</strong> and serialized into BEJSON 105a tables, combat tuning requires zero engine recompilation.</p>
+<hr>
+<h2 id="chapter-6-two-tier-schema-integrity-posix-atomic-commits-under-35mb-ram">Chapter 6: Two-Tier Schema Integrity & POSIX Atomic Commits Under 35MB RAM</h2>
+<p>How do we guarantee that saving a level or editing a sprite doesn't corrupt files on mobile flash storage?</p>
+<p>In [<code>Gaming_Editors_105</code>](file:///storage/emulated/0/Admin/Dev/Repos/Gaming_Editors_105), every export passes through a <strong>Two-Tier Validation Barrier</strong>:</p>
+<ol>
+<li><strong>Tier 1 (BEJSON 105 Core Barrier):</strong> Enforces Format 105a standards—column-0 system-minted <code>record_uuid</code>, field-level UUIDv4 fingerprints, and solid integer versions.</li>
+<li><strong>Tier 2 (Domain Geometry Barrier):</strong> Enforces that canvas dimensions match grid multiples (<code>canvas_size_px % cell_size_px == 0</code>), that colors conform to hex standards, and that tile references resolve to existing palette entries.</li>
+</ol>
+<pre><code>+-----------------------------------------------------------------------------+
+|                 TWO-PHASE POSIX ATOMIC WRITE PROTOCOL                       |
++-----------------------------------------------------------------------------+
+|                                                                             |
+|  1. Write Payload to Temp Inode:                                            |
+|     config/sprite_studio.105a.bejson.tmp.24901                              |
+|                     |                                                       |
+|                     v                                                       |
+|  2. Hardware Flush (Force Memory Buffers to Flash):                         |
+|     os.fsync(fd)                                                            |
+|                     |                                                       |
+|                     v                                                       |
+|  3. Atomic Inode Replacement (Kernel Inode Pointer Swap):                   |
+|     os.replace(temp_path, final_target_path)                                |
+|                                                                             |
++-----------------------------------------------------------------------------+</code></pre>
+<p>Even if the device loses power mid-save, the POSIX atomic rename guarantee prevents corrupted half-written configurations. Total memory consumption across the entire validation and export pipeline remains <strong>strictly under 35 MB RAM</strong>.</p>
+<hr>
+<h2 id="chapter-7-multi-runtime-parity-shadow-link-in-typescript-vanilla-js-html">Chapter 7: Multi-Runtime Parity: Shadow Link in TypeScript, Vanilla JS, & HTML</h2>
+<p>Here is the ultimate payoff: <strong>True Multi-Runtime Consumption.</strong></p>
+<p>Because the game assets live in standalone BEJSON 105a flat files, <em>Shadow Link's Awakening</em> runs across three independent runtime engines:</p>
+<ol>
+<li>**TypeScript / Vite Web Client (<code>src/</code>):**</li>
+</ol>
+<ul>
+<li>High-performance reactive web application.</li>
+<li>Loads <code>public/data/*.105a.bejson</code> using typed interfaces.</li>
+</ul>
+<ol>
+<li>**Vanilla JavaScript Parity Engine (<code>Engines/JS/</code>):**</li>
+</ol>
+<ul>
+<li>Zero external libraries, zero build step.</li>
+<li>Loads BEJSON matrices via <code>fetch()</code> and compiles an in-memory $O(1)$ Field Map Cache.</li>
+<li><strong>Playwright-Verified:</strong> Demonstrates 100% sword slash frame parity and movement physics identical to the TypeScript build.</li>
+</ul>
+<ol>
+<li>**Standalone Single-File Experimental Engine (<code>Engines/Experimental/</code>):**</li>
+</ol>
+<ul>
+<li>Inlines all BEJSON 105a tables directly into a single self-contained HTML file (<code>standalone-game.html</code>).</li>
+<li>Runs offline from an Android file manager or local USB stick with zero web servers required.</li>
+</ul>
+<pre><code>+-----------------------------------------------------------------------------+
+|                     MULTI-RUNTIME CONSUMPTION MATRIX                        |
++--------------------------+-----------------------+--------------------------+
+| Runtime Engine           | Build Footprint       | Data Source              |
++--------------------------+-----------------------+--------------------------+
+| TypeScript / Vite Client | Modern dev / webapp   | public/data/*.105a       |
+| Vanilla JS Parity Engine | Zero dependencies     | game_data/raw/*.105a     |
+| Standalone HTML Engine   | 1 Single HTML File    | Inlined BEJSON 105a      |
++--------------------------+-----------------------+--------------------------+</code></pre>
+<hr>
+<h2 id="chapter-8-the-leethaxor69-mic-drop-runtime-parity-or-recompile-forever">Chapter 8: The Leethaxor69 Mic-Drop: Runtime Parity or Recompile Forever</h2>
+<p>Let's summarize the bottom line.</p>
+<p>If you are an indie game developer hardcoding tile arrays, enemy hitpoints, and sword frame delays inside your script classes, you are digging your own engineering grave. The moment you want to port your game or rebalance combat, your entire pipeline stalls.</p>
+<p>In the BEJSON 105 architecture:</p>
+<ul>
+<li>**<code>Gaming_Editors_105</code>** gives you visual canvas tooling with zero software bloat.</li>
+<li><strong>BEJSON 105a Flat Files</strong> provide human-readable, Git-diffable, crash-safe data persistence with $O(1)$ field map caching.</li>
+<li><strong>Game Engines</strong> remain pure, lean, interchangeable simulation runtimes.</li>
+</ul>
+<p>You can inspect the live codebases right now:</p>
+<ul>
+<li><strong>Studio Suite:</strong> [<code>/storage/emulated/0/Admin/Dev/Repos/Gaming_Editors_105</code>](file:///storage/emulated/0/Admin/Dev/Repos/Gaming_Editors_105)</li>
+<li><strong>Game Runtime:</strong> [<code>/storage/emulated/0/Admin/Dev/Repos/Shadow_Link_Awakening</code>](file:///storage/emulated/0/Admin/Dev/Repos/Shadow_Link_Awakening)</li>
+</ul>
+<p>Decouple your game data, build deterministic flat files, or spend the rest of your career recompiling your engine just to move a tree.</p>
+<p><code>kthxbai.</code> 💻</p>
+</article></div>
+    
+    
+    
+    <hr style="border:0; border-top:1px solid #eee; margin:40px 0;">
+    <h3 style="margin-bottom:20px; font-weight:800; color:#333;">Related Content</h3>
+    <div class="grid"><a href="../../../projects/bejson-104/index.html" class="card"><div class="card-img-container card-theme-dark"><img src="../../../assets/legacy_bejson_104_libraries_polyglot_feed.webp" class="card-img" style="" alt="BEJSON_104 (Libraries_104)" onerror="this.onerror=null;this.src='../../../assets/feed_img_dark.webp';this.parentElement.classList.add('card-default-media','card-overlay-visible')"><div class="card-text-overlay card-text-overlay-fallback"><span class="card-overlay-title">BEJSON_104 (Libraries_104)</span><span class="card-overlay-accent"></span><span class="card-overlay-meta">Projects</span></div></div><div class="card-content"><span class="card-type">PROJECT</span><h3>BEJSON_104 (Libraries_104)</h3><div class="card-meta">2026-11-24</div></div></a><a href="../../../blog/projects/zero-sql-zero-orm-zero-saas-inside-the-bejson-cms-flat-file-engine/index.html" class="card"><div class="card-img-container card-theme-dark"><img src="../../../assets/bejson_cms_engine_architecture_hero.webp" class="card-img" style="" alt="The Zero-SQL BEJSON CMS Architecture" onerror="this.onerror=null;this.src='../../../assets/feed_img_dark.webp';this.parentElement.classList.add('card-default-media','card-overlay-visible')"><div class="card-text-overlay card-text-overlay-fallback"><span class="card-overlay-title">The Zero-SQL BEJSON CMS Architecture</span><span class="card-overlay-accent"></span><span class="card-overlay-meta">Projects</span></div></div><div class="card-content"><span class="card-type">BLOG</span><h3>The Zero-SQL BEJSON CMS Architecture</h3><div class="card-meta">2026-11-07 05:06:44</div></div></a><a href="../../../projects/shadow-link-awakening/index.html" class="card"><div class="card-img-container card-theme-dark"><img src="../../../assets/Project_Image.jpg" class="card-img" style="" alt="Shadow Link&#39;s Awakening" onerror="this.onerror=null;this.src='../../../assets/feed_img_dark.webp';this.parentElement.classList.add('card-default-media','card-overlay-visible')"><div class="card-text-overlay card-text-overlay-fallback"><span class="card-overlay-title">Shadow Link&#39;s Awakening</span><span class="card-overlay-accent"></span><span class="card-overlay-meta">Projects</span></div></div><div class="card-content"><span class="card-type">PROJECT</span><h3>Shadow Link&#x27;s Awakening</h3><div class="card-meta">2026-11-24</div></div></a></div>
+    
+</article>
+        </main>
+        <aside class="sidebar">
+            <div class="sidebar-collapsible active" id="collapse-explore">
+                <button class="collapse-trigger" onclick="toggleCollapse('collapse-explore')">
+                    Explore <span class="chevron">▼</span>
+                </button>
+                <div class="collapse-content">
+                    <ul class="category-list">
+                        <li><a href="../../../category/uncategorized/index.html">Uncategorized</a></li><li><a href="../../../category/bejson/index.html">BEJSON</a></li><li><a href="../../../category/projects/index.html">Projects</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sidebar-collapsible" id="collapse-apps">
+                <button class="collapse-trigger" onclick="toggleCollapse('collapse-apps')">
+                    Applications <span class="chevron">▼</span>
+                </button>
+                <div class="collapse-content">
+                    <ul class="category-list">
+                        <li><a href="../../../apps/index.html">All Applications</a></li><li><a href="../../../apps/bejson-web-editor/BEJSON_Editor_JS.html">BEJSON Web Editor</a></li><li><a href="../../../apps/bejson-benchmark-suite/BEJSON_Interactive_Benchmark_Suite.html">BEJSON Benchmark Suite</a></li><li><a href="../../../apps/sword-slasher--shadow-link-s-awakening/standalone-game.html">Sword Slasher: Shadow Link&#x27;s Awakening</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sidebar-collapsible" id="collapse-projects">
+                <button class="collapse-trigger" onclick="toggleCollapse('collapse-projects')">
+                    Projects <span class="chevron">▼</span>
+                </button>
+                <div class="collapse-content">
+                    <ul class="category-list">
+                        <li><a href="../../../projects/index.html">All Projects</a></li><li><a href="../../../projects/shadow-link-awakening/index.html">Shadow Link&#x27;s Awakening</a></li><li><a href="../../../projects/bejson-104/index.html">BEJSON_104 (Libraries_104)</a></li><li><a href="../../../projects/bejson-105/index.html">BEJSON_105 (Libraries_105)</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sidebar-collapsible" id="collapse-social">
+                <button class="collapse-trigger" onclick="toggleCollapse('collapse-social')">
+                    Connect <span class="chevron">▼</span>
+                </button>
+                <div class="collapse-content" style="padding: 10px 16px;">
+                    <div class="social-links-sidebar">
+                        <a href='https://github.com/boehnenelton' target='_blank' class='social-btn'>GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="copyright">&copy; 2026 <strong>boehnenelton2024</strong></div>
+                <div class="footer-links" style="display:flex; gap:20px;">
+                    <a href="../../../index.html">Home</a>
+                    <a href="../../../projects/index.html">Projects</a>
+                    <a href="../../../apps/index.html">Apps</a>
+                </div>
+            </div>
+            <div class="footer-bottom-notice" style="text-align:center; font-size:0.75rem; margin-top:25px; color:var(--text-muted);">
+                Polyform Non Commercial - <a href="https://github.com/boehnenelton/BEJSON_CMS" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:underline;">BEJSON_CMS</a>
+            </div>
+        </div>
+    </footer>
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <img class="lightbox-content" id="lightbox-img">
+    </div>
+    <script>
+        function toggleMenu() {
+            const nav = document.getElementById('main-nav');
+            nav.classList.toggle('active');
+        }
+
+        function toggleNavDropdown(anchorEl, ev) {
+            if (ev) ev.preventDefault();
+            const parentLi = anchorEl.closest('.nav-dropdown');
+            if (parentLi) parentLi.classList.toggle('open');
+            return false;
+        }
+
+        function toggleCollapse(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('active');
+        }
+
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const closeBtn = document.querySelector('.lightbox-close');
+        document.querySelectorAll('.article-body img, .article-featured-image, .card-img').forEach(img => {
+            img.onclick = function(){
+                lightbox.style.display = "flex";
+                lightboxImg.src = this.src;
+            }
+        });
+        closeBtn.onclick = function() { lightbox.style.display = "none"; }
+        lightbox.onclick = function(e) { if(e.target !== lightboxImg) lightbox.style.display = "none"; }
+    </script>
+</body>
+</html>

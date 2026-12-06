@@ -51,7 +51,7 @@
       "PageRecord",
       "data/pagerecord.bejson",
       null,
-      23,
+      21,
       "1.0",
       "page_uuid"
     ],
@@ -83,7 +83,7 @@
       "SiteConfig",
       "data/siteconfig.bejson",
       null,
-      22,
+      28,
       "1.0",
       "sys_key"
     ],
@@ -131,7 +131,7 @@
       "MediaAsset",
       "data/mediaasset.bejson",
       null,
-      101,
+      105,
       "1.0",
       "asset_filename"
     ],

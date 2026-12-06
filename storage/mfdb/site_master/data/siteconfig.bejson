@@ -104,6 +104,30 @@
     [
       "github_post_strip_enabled",
       "true"
+    ],
+    [
+      "active_global_skeleton",
+      "Global_Skeleton.html"
+    ],
+    [
+      "active_article_skeleton",
+      "Article_Skeleton.html"
+    ],
+    [
+      "active_category_skeleton",
+      "Category_Skeleton.html"
+    ],
+    [
+      "active_apps_skeleton",
+      "Apps_Feed_Skeleton.html"
+    ],
+    [
+      "active_app_detail_skeleton",
+      "App_Skeleton.html"
+    ],
+    [
+      "active_author_skeleton",
+      "Author_Skeleton.html"
     ]
   ]
 }

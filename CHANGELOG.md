@@ -1,3 +1,63 @@
+## [19.3.0] - 2026-12-06 — `news` Post Type & Editorial Homepage Skeleton (`Home_News_Skeleton.html`)
+- Added `news` (bulletin) post type across `dom_page_renderers.py`, `dom_card_renderer.py` (`Home / News / <Category> / <Title>` breadcrumbs), `svc_site_builder.py`, and `bp_pages.py`.
+- Created `Home_News_Skeleton.html` (and `SkeletonBuilder.build_home_news_skeleton()`):
+  - **Desktop (`>= 900px`):** Left column (`1.75fr`) displays the **Featured News Stage** + **Most Recent Post** spotlight (with featured image); right column (`1fr`) displays the image-free **Newest Pages** minimal link list.
+  - **Mobile (`< 900px`):** Single-column stack placing the **5 most recent pages** vertically first (`order: 1`), followed by the **Featured News** + **Most Recent Post** spotlight (`order: 2`).
+
+## [19.2.3] - 2026-12-06 — Eliminated Wasted Top-of-Page Whitespace
+- Reduced `.site-header` height (`80px` -> `60px`), `.main-layout` top margin (`40px` -> `14px`), `.site-breadcrumbs` bottom margin (`18px` -> `10px`), and `.home-hero` top padding (`18px` -> `4px`) to eliminate dead vertical space above the fold on mobile and desktop.
+
+## [19.2.2] - 2026-12-06 — Mobile Spacing, Seamless Transparent Badges & Footer Wrap Fix
+- Set `--badge-bg: transparent` across light & dark themes and removed padded dark boxes behind `.hero-tag`, `.home-bulletin-badge`, and `.home-bulletin-btn`.
+- Tightened `.home-hero` vertical padding (`100px 0 60px` -> `18px 0 22px`) to eliminate dead vertical space on mobile.
+- Styled sidebar `CONNECT` links flush with sidebar items and made `.footer-content` / `.footer-links` wrap cleanly with compact padding so footer links never clip on 360px mobile.
+
+## [19.2.1] - 2026-12-06 — Minimal Themed Breadcrumbs & Editorial News Homepage Plan
+- Tightened `.site-breadcrumbs` to minimal `0.72rem` typography with theme-scoped link colors (`light.css`: `#DE2626` red links; `dark.css`: `#FFFFFF` white links).
+- Authored `dev/NEWS_HOMEPAGE_SKELETON_PLAN.md` specifying the upcoming `news` post type and `Home_News_Skeleton.html` layout (implementation pending approval).
+
+## [19.2.0] - 2026-12-06 — Type-Anchored Global Site Breadcrumbs
+- Integrated `<nav class="site-breadcrumbs" aria-label="Breadcrumb">{{breadcrumb_html}}</nav>` into `Global_Skeleton.html` (and `SkeletonBuilder.build_global_skeleton()`), rendering consistent breadcrumbs on every published page.
+- Added `dom_card_renderer.generate_breadcrumbs_html()` anchoring trails on content type: Posts/Pages (`Home / Posts|Pages / Category / Title`), Projects (`Home / Projects / Title`), Feeds (`Home / Projects`, `Home / Applications`, `Home / Categories / Name`), and Home (`Home`).
+- Styled `.site-breadcrumbs` in `light.css`, `dark.css`, and `dom_theme_engine.py` with horizontal scroll overflow protection for 360px mobile viewports.
+
+## [19.1.5] - 2026-12-05 — Seamless Transparent Badge Borders & Dark-Mode Black/White Contrast
+- Removed visible borders from `.hero-tag`, `.home-bulletin-badge`, `.home-bulletin-btn`, and Project badges/buttons (`border: 1px solid var(--badge-border, transparent)`).
+- Added theme-scoped CSS variables: `light.css` uses `--badge-bg: #FFFFFF; --badge-fg: #DE2626;` and `dark.css` uses `--badge-bg: #000000; --badge-fg: #FFFFFF;`.
+
+## [19.1.4] - 2026-12-05 — Sleek White/Subtle Red-Text Feed & Project Header Styling
+- Updated `.hero-tag` ("Site Overview"), `.home-bulletin-badge` ("Featured Bulletin"), `.home-bulletin-btn`, and `ProjectPageRenderer` / `render_project_link_strip` badges & buttons from solid red fills to sleek subtle white backgrounds (`var(--bg-body, #FFFFFF)`) with `#DE2626` red typography and subtle red hairline borders.
+
+## [19.1.3] - 2026-12-05 — Static Card Excerpt Entity Fix
+- Added `html.unescape()` before escaping in `dom_card_renderer.generate_excerpt()` and `generate_card_html()` so `&amp;` and `&middot;` entities render cleanly without double-escaping while preserving full XSS protection.
+
+## [19.1.2] - 2026-12-05 — UI Polish (Zero Console 404s & Desktop Table Fit)
+- Added `/favicon.ico` route in `BEJSON_CMS_Admin.py` serving `bejson_brand_3_icon.jpeg` (fallback `204`) to eliminate browser console 404 errors.
+- Tightened Dashboard **Recent Content** table column widths (`table-layout:fixed` with title ellipsis) so `Title`, `Type`, `Date`, and `Edit` all display cleanly without horizontal clipping at `1280x720`.
+
+## [19.1.1] - 2026-12-05 — Legacy Pytest Suite 100% Backward-Compatibility Alignment
+- Exposed lazy `BEJSON_CMS_Admin.app` and `BEJSON_CMS_Publisher.app` attributes for legacy `test_client()` callers and dynamic `CMS_PASSWORD` env lookup in `_check_auth()`.
+- Exposed `APPS_STORAGE` & `db` on `BEJSON_CMS_Content.py` (with monkeypatch-aware `bp_apps.py` delegation), `_extract_github_owner_repo` / `OUTPUT_DIR` / `db` on `BEJSON_CMS_Publisher.py`, and aliased `BEJSON_CMS_FileBrowser` directly to `web.blueprints.bp_filebrowser` (fixing `fb_assets` path and `THUMB_CACHE_DIR` monkeypatching).
+- Aligned `bp_publisher.py` control center labels (`Skeleton & Layout Control Center`, `Global Shell (Global)`, `Homepage Body (Local)`, `Homepage Feed Display`, `Category Inline Dock Strip Position`) with existing test assertions.
+
+## [19.1.0] - 2026-12-05 — Ground-Up AST Code Quality & Efficiency Remediation
+- Decomposed `SiteBuildManager.run_build()` from CC=137 (525 lines) down to CC=9 (33 lines) across 6 cohesive methods with clear variable naming.
+- Pruned all 87+ unused imports across Tiers 2–5, replaced all 22 silent `except Exception: pass` blocks with `logging.debug()`, migrated all 10 `datetime.utcnow()` calls to `datetime.now(timezone.utc)`, consolidated `_cms_ctx()`, YouTube ID extraction, and `bejson_core_atomic_write()`, wired all Tier 5 blueprints to Tier 4 services, and added cross-platform `Path.home() / ".env"` fallback in `inf_secrets.py`.
+
+## [19.0.1] - 2026-12-05 — Red Team Security & Integrity Hardening (RT-01..RT-10)
+- Remediated all 10 findings from the Red Team audit: `output_dir`/`stylesheet`/skeleton path confinement, SSTI-safe `R_raw()`, `bp_github.py` runtime & token sync fix, same-origin CSRF guard, `ContextAwareDBProxy` DI isolation, constant-time `hmac.compare_digest()` auth + loopback guard, static card/nav XSS + URL scheme sanitization, build/Cloudflare mutual exclusion, and preview port bounds validation (13/13 tests passing).
+
+## [19.0.0] - 2026-12-05 — Unified Admin Flask App & 6-Tier Modular Backend Refactor
+
+### Architecture & Consolidation
+- **Unified Admin + Publisher (`src/web/BEJSON_CMS_Admin.py`):** Refactored into `create_app(paths=None, start_workers=True)` hosting the entire CMS dashboard and merged Static Site Publisher UI at `/publish/*` (`src/web/blueprints/bp_publisher.py`) under one process (port `5001`) and one HTTP Basic Auth guard.
+- **Tier 2 Infrastructure (`src/infra/`):** Added `inf_paths.py` (immutable `CMSPaths` + default media constants), `inf_config.py`, `inf_db_context.py` (`LockedCMSCore` + `DB_WRITE_LOCK`), `inf_secrets.py` (unified `ENV:`/`secureenv` resolver + redaction), and `inf_web_shell.py`.
+- **Tier 3 Pure Domain Engines (`src/domain/`):** Extracted Flask-free `dom_schema_blueprint.py`, `dom_skeleton_engine.py`, `dom_theme_engine.py`, `dom_card_renderer.py`, `dom_page_renderers.py`, `dom_seo_generator.py`, and `dom_diagram_service.py`.
+- **Tier 4 Application Services (`src/services/`):** Extracted Flask-free `svc_system_lifecycle.py`, `svc_site_builder.py` (`SiteBuildManager`), `svc_preview_server.py` (`PreviewServerManager`), `svc_cloudflare_deploy.py` (`CloudflareDeployManager`), `svc_content_manager.py`, `svc_app_manager.py`, `svc_import_pipeline.py`, `svc_media_pipeline.py`, and `svc_github_sync.py`.
+- **Tier 5 Thin Blueprints (`src/web/blueprints/`):** Split monoliths into `bp_dashboard.py`, `bp_publisher.py`, `bp_pages.py`, `bp_apps.py`, `bp_importer.py`, `bp_bks_jobs.py`, `bp_media.py`, `bp_github.py`, `bp_system.py`, and `bp_filebrowser.py`, retaining backward-compatible shims at legacy `src/web/BEJSON_CMS_*.py` paths.
+- **CLI & Launchers:** Updated `src/cms-manage.py`, `server_manager.py`, `advanced_launcher.py`, `cms_launcher.sh`, and `config.json` (`preview_port: 8000`) to eliminate Publisher port collisions and run CLI commands 100% headlessly without Flask.
+- **Verification:** Added `tests/test_unified_admin_refactor.py` enforcing zero Flask imports in Tiers 2–4, Factory Reset anti-regression parity, busy-lock protection, and isolated light/dark static builds.
+
 # Changelog
 
 Full, unabridged change history (every verification step, every file touched)

@@ -74,10 +74,10 @@ while true; do
     echo "========================================================"
     echo " RAM-Optimized Mode: Only ONE service runs at a time."
     echo ""
-    echo "  1) Launch CMS Manager (Dashboard)       [Port 5001]"
+    echo "  1) Launch Unified CMS Admin + Publisher [Port 5001]"
     echo "  2) Launch Page Editor                   [Port 5003]"
     echo "  3) Launch Page Editor v2 (Ultimate)     [Port 5010]"
-    echo "  4) Launch Static Site Publisher         [Port 5001]"
+    echo "  4) Open Unified Publisher (/publish)    [Port 5001]"
     echo "  5) Launch Persona Hub (Profile Manager) [Port 5004]"
     echo ""
     echo "  7) Advanced Launcher (persistent, multi-service, PID-tracked)"
@@ -89,7 +89,7 @@ while true; do
         1) launch_service "BEJSON_CMS_Admin.py" "5001" ;;
         2) launch_service "BEJSON_CMS_PageEditor.py" "5003" ;;
         3) launch_service "BEJSON_CMS_PageEditorV2.py" "5010" ;;
-        4) launch_service "BEJSON_CMS_Publisher.py" "5001" ;;
+        4) launch_service "BEJSON_CMS_Admin.py" "5001" ;;
         5) launch_service "BEJSON_CMS_ProfileManager.py" "5004" ;;
         7)
             # Advanced menu allows multiple services at once, so this

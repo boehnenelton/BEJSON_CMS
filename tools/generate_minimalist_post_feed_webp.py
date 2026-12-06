@@ -239,53 +239,37 @@ def update_page_featured_img(page_uuid: str, featured_img_name: str):
             json.dump(data, f, indent=2)
 
 
-async def build_graphics():
+async def build_graphics(target_uuid: str = None):
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
+    sys.path.insert(0, str(CMS_ROOT / "src" / "lib"))
+    import lib_bejson_CMS_feed_generator as feed_gen
 
-    for item in POSTS_TO_PROCESS:
+    items = POSTS_TO_PROCESS
+    if target_uuid:
+        items = [i for i in items if i.get("uuid") == target_uuid or i.get("slug") == target_uuid]
+
+    for item in items:
         slug = item["slug"]
         page_uuid = item["uuid"]
         title = item["title"]
-        subtitle = item["subtitle"]
-        tag = item["tag"]
-        comps = item["components"]
+        tag = item.get("tag", "BEJSON")
 
-        svg_filename = f"{slug}.svg"
-        png_filename = f"{slug}.png"
-        webp_filename = f"{slug}.webp"
-
-        svg_path = ASSETS_DIR / svg_filename
-        png_path = ASSETS_DIR / png_filename
-        webp_path = ASSETS_DIR / webp_filename
-
-        logger.info(f"Generating 840x420 graphic for: {title}")
-
-        # 1. Render SVG
-        svg_content = render_feed_card_svg(title, subtitle, tag, comps, width=840, height=420)
-        svg_path.write_text(svg_content, encoding="utf-8")
-
-        # 2. Render high-DPI raster PNG via Playwright still frame
-        await gc.render_still_frame(
-            width_px=840,
-            height_px=420,
-            output_path=str(png_path),
-            svg_markup=svg_content,
-            device_scale=2,
+        webp_filename = feed_gen.generate_feed_image(
+            title=title,
+            category=tag,
+            slug=slug,
+            out_dir=ASSETS_DIR,
+            target_width=1200,
+            target_height=675
         )
-
-        # 3. Convert to highly compressed WebP (quality 82, method 6 for max compression)
-        im = Image.open(png_path)
-        im.save(webp_path, "WEBP", quality=82, method=6)
+        webp_path = ASSETS_DIR / webp_filename
         webp_size = webp_path.stat().st_size
-        logger.info(f"[✓] Compiled {webp_filename}: {webp_size} bytes (ultra-compact)")
+        logger.info(f"[✓] Compiled {webp_filename}: {webp_size} bytes (Library 105 style)")
 
-        # 4. Register in CMS and update page featured image to WebP
-        register_media(svg_filename, svg_path)
-        register_media(png_filename, png_path)
         register_media(webp_filename, webp_path)
         update_page_featured_img(page_uuid, webp_filename)
 
-    logger.info("[✓] All 6 post feed graphics generated, WebP converted, and registered.")
+    logger.info(f"[✓] {len(items)} post feed graphics generated, WebP converted, and registered.")
 
 
 if __name__ == "__main__":

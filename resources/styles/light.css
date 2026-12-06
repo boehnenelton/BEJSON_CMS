@@ -12,6 +12,12 @@ html { font-size: 87%; }
 :root {
     /* CSS Policy Standard Variables */
     --primary-color: #DE2626;
+    --badge-bg: transparent;
+    --badge-fg: #DE2626;
+    --badge-border: transparent;
+    --badge-hover-bg: transparent;
+    --crumb-link-color: #DE2626;
+    --crumb-link-hover: #991B1B;
     --background-color: #FFFFFF;
     --text-color: #111111;
     --border-color: #E0E0E0;
@@ -58,7 +64,7 @@ pre, code, table, div { max-width: 100% !important; overflow-x: auto; }
     .container { padding: 0 14px; }
 }
 
-.site-header { background: var(--bg-nav); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: var(--text-main); height: 80px; display: flex; align-items: center; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border-color); box-shadow: 0 1px 8px rgba(0,0,0,0.06); }
+.site-header { background: var(--bg-nav); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: var(--text-main); height: 60px; display: flex; align-items: center; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border-color); box-shadow: 0 1px 8px rgba(0,0,0,0.06); }
 .nav-wrap { display: flex; justify-content: space-between; align-items: center; width: 100%; }
 .logo { font-weight: 900; font-size: 1.6rem; color: var(--text-main); letter-spacing: -1.5px; text-transform: uppercase; }
 .logo span { color: var(--accent-color); }
@@ -76,7 +82,7 @@ pre, code, table, div { max-width: 100% !important; overflow-x: auto; }
 .dropdown-content li a { display: block; padding: 10px 25px; font-size: 0.8rem; text-transform: none; opacity: 0.8; letter-spacing: 0.5px; }
 .dropdown-content li a:hover { background: rgba(222, 38, 38, 0.08); opacity: 1; color: var(--accent-color); padding-left: 30px; }
 
-.main-layout { display: flex; gap: 60px; margin-top: 40px; margin-bottom: 80px; width: 100%; }
+.main-layout { display: flex; gap: 44px; margin-top: 14px; margin-bottom: 40px; width: 100%; }
 .main-content { flex: 1; min-width: 0; text-align: left; overflow-x: hidden; }
 .sidebar { width: 320px; flex-shrink: 0; text-align: left; }
 
@@ -214,7 +220,7 @@ pre, code, table, div { max-width: 100% !important; overflow-x: auto; }
 .lightbox-content { max-width: 90vw; max-height: 90vh; border-radius: var(--radius); object-fit: contain; }
 
 @media (max-width: 1024px) {
-    .main-layout { flex-direction: column; gap: 40px; }
+    .main-layout { flex-direction: column; gap: 24px; }
     .sidebar { width: 100%; order: 2; }
     .mobile-menu-toggle { display: block; }
     .nav-menu { 
@@ -251,4 +257,147 @@ pre, code, table, div { max-width: 100% !important; overflow-x: auto; }
 .topical-link-host { font-size: 0.78rem; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (max-width: 600px) {
     .topical-links-grid { grid-template-columns: 1fr; }
+}
+
+/* Default Theme Feed Card & Hero Dynamic Text Overlay */
+.card-img-container { position: relative; }
+.card-default-media { position: relative; overflow: hidden; }
+.card-text-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 18px 22px;
+    pointer-events: none;
+    background: radial-gradient(circle at center, rgba(255,255,255,0.78) 0%, rgba(255,255,255,0.22) 72%, rgba(255,255,255,0) 100%);
+}
+.card-text-overlay-fallback { display: none; }
+.card-default-media.card-overlay-visible .card-text-overlay-fallback { display: flex; }
+.card-overlay-title {
+    font-size: clamp(0.95rem, 1.55vw, 1.25rem);
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    line-height: 1.22;
+    text-transform: uppercase;
+    color: #111111;
+    max-width: 92%;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    word-break: break-word;
+}
+.card-overlay-accent {
+    width: 48px;
+    height: 3px;
+    background: #DE2626;
+    margin: 10px auto 8px auto;
+    display: block;
+}
+.card-overlay-meta {
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #555555;
+}
+.article-featured-default-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+    max-height: 500px;
+    overflow: hidden;
+    margin-bottom: 40px;
+    border: 1px solid var(--border-color);
+}
+.article-featured-default-wrap .article-featured-image {
+    width: 100%;
+    height: 100%;
+    margin-bottom: 0;
+    object-fit: cover;
+    display: block;
+}
+.article-featured-default-wrap .card-overlay-title {
+    font-size: clamp(1.35rem, 3vw, 2.35rem);
+    max-width: 82%;
+}
+.article-featured-default-wrap .card-overlay-meta {
+    font-size: 0.8rem;
+}
+
+/* === SITE BREADCRUMBS === */
+.site-breadcrumbs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    margin: 0 0 10px 0;
+    padding: 2px 0;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+}
+.site-breadcrumbs::-webkit-scrollbar { display: none; }
+.site-breadcrumbs .crumb-link {
+    color: var(--crumb-link-color, #DE2626);
+    text-decoration: none;
+    transition: color 0.15s ease, opacity 0.15s ease;
+}
+.site-breadcrumbs .crumb-link:hover {
+    color: var(--crumb-link-hover, #991B1B);
+    text-decoration: underline;
+}
+.site-breadcrumbs .crumb-sep {
+    color: var(--text-muted);
+    opacity: 0.45;
+    user-select: none;
+}
+.site-breadcrumbs .crumb-current {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* === COMPACT MOBILE-SAFE FOOTER & SIDEBAR CONNECT === */
+.site-footer {
+    padding: 28px 0 22px !important;
+    margin-top: 40px !important;
+}
+.footer-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px 20px;
+}
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 18px !important;
+}
+.social-links-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.social-links-sidebar .social-btn {
+    display: block;
+    background: transparent !important;
+    border: none !important;
+    padding: 6px 2px !important;
+    color: var(--text-main) !important;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    text-align: left;
+}
+.social-links-sidebar .social-btn:hover {
+    color: var(--primary-color) !important;
 }

@@ -93,12 +93,21 @@ def open_browser(url: str):
     return False
 
 
-def run_build() -> bool:
-    """Execute static site build via BEJSON_CMS_Publisher."""
-    print("[*] Running static site build...")
-    manage_py = PROJECT_ROOT / "src" / "cms-manage.py"
-    res = subprocess.run([sys.executable, str(manage_py), "publish"], cwd=str(PROJECT_ROOT), capture_output=False)
-    return res.returncode == 0
+def run_build(stylesheet: str = "light.css") -> bool:
+    """Execute static site build directly via Tier 4 SiteBuildManager (zero Flask dependency)."""
+    print("[*] Running static site build via SiteBuildManager...")
+    src_dir = str(PROJECT_ROOT / "src")
+    if src_dir not in sys.path:
+        sys.path.insert(0, src_dir)
+    from infra.inf_paths import CMSPaths
+    from services.svc_site_builder import BuildOptions, SiteBuildManager
+
+    paths = CMSPaths.from_project_root(PROJECT_ROOT)
+    mgr = SiteBuildManager(paths=paths)
+    ok = mgr.run_build(BuildOptions(output_dir=paths.publish_dir, stylesheet=stylesheet))
+    for line in mgr.get_log_snapshot().get("lines", []):
+        print(line)
+    return ok
 
 
 def start_preview_server(port: int = PREVIEW_PORT_DEFAULT) -> bool:
@@ -142,10 +151,10 @@ def start_publisher_server(port: int = PUBLISHER_PORT_DEFAULT) -> bool:
         print(f"[i] Publisher server already running on port {port} (PID: {existing_pid}).")
         return True
 
-    publisher_script = PROJECT_ROOT / "src" / "web" / "BEJSON_CMS_Publisher.py"
+    publisher_script = PROJECT_ROOT / "src" / "web" / "BEJSON_CMS_Admin.py"
     log_fh = open(PUBLISHER_LOG_FILE, "a", encoding="utf-8")
     env = os.environ.copy()
-    env["CMS_PUBLISHER_PORT"] = str(port)
+    env["CMS_ADMIN_PORT"] = str(port)
 
     proc = subprocess.Popen(
         [sys.executable, str(publisher_script)],
@@ -200,7 +209,7 @@ def status():
     print(f" Preview Server (Built Site): {'RUNNING (PID ' + str(prev_pid) + ')' if prev_alive else 'STOPPED'}")
     print(f" URL: http://localhost:{PREVIEW_PORT_DEFAULT}")
     print(f" Publisher Control Center:   {'RUNNING (PID ' + str(pub_pid) + ')' if pub_alive else 'STOPPED'}")
-    print(f" URL: http://localhost:{PUBLISHER_PORT_DEFAULT}")
+    print(f" URL: http://localhost:{PUBLISHER_PORT_DEFAULT}/publish")
     print(div)
 
 

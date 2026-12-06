@@ -4,8 +4,8 @@
   "Format_Creator": "Elton Boehnen",
   "Project_Name": "BEJSON_CMS",
   "Project_Version": "1901",
-  "Package_Version": "4",
-  "Project_Modified_Date": "2026-11-24T16:57:00+00:00",
+  "Package_Version": "6",
+  "Project_Modified_Date": "2026-11-25T04:38:00+00:00",
   "Project_Description": "Personal BEJSON/MFDB-based CMS: Flask publisher, admin tooling, and exported static site (dark/light themes).",
   "Schema_Version": "1.8.0",
   "Records_Type": [
@@ -615,10 +615,20 @@
       "pkg4 (V1901) -- Hostile audit bug fixes: fixed /pages/new & /edit/<uuid> page_project_uuid wiring in BEJSON_CMS_Content.py and SiteConfig sys_key/sys_value schema alignment in BEJSON_CMS_GitHub.py.",
       "2026-11-24",
       "Post-build hostile audit caught and fixed two real runtime bugs: (1) moved all_projects context and page_project_uuid persistence into /edit/<page_uuid> and removed undefined linked_project_uuid from /pages/new in BEJSON_CMS_Content.py; (2) aligned get_github_settings()/save_github_settings() in BEJSON_CMS_GitHub.py to siteconfig.bejson's actual sys_key/sys_value columns and verified live MFDB round-trip persistence."
+    ],
+    [
+      "pkg5 (V1901) -- Canonical CMS Management Feature Controls Expansion: implemented missing CRUD & inspection subcommands in src/cms-manage.py and added comprehensive unit test suite.",
+      "2026-11-25",
+      "Added missing feature controls to src/cms-manage.py (v18.15): added 'project delete' (with static build cleanup) and 'project info'; added 'page info' (by UUID or slug); added 'app update' (metadata & entry file copy) and 'app info'; added 'navlink update' (label & URL) and 'navlink info'; added 'config get' (key inspection); added 'category info' and 'author info' (with assigned/published page listings); fixed BEJSONCore import fallback and field map caching in _read_project_meta_doc; wired all subcommands into argparse and main dispatch dictionary; added tests/test_cms_manage_feature_controls.py with 8 unit tests (132/132 repository tests passing)."
+    ],
+    [
+      "pkg6 (V1901) -- Implemented Library 105 Deterministic Default Feed Image Generator, dynamic text wrapping & space-tracking, master substrate extraction, and cms-manage.py feed-image integration.",
+      "2026-11-25",
+      "Extracted pure white geometric substrate from Elton's BEJSON_105_Project_Image.jpg (storage/mfdb/assets/library_105_substrate.png) preserving edge isometric cubes and crimson (#DE2626) accents. Created src/lib/lib_bejson_CMS_feed_generator.py to deterministically generate feed cards with centered technical typography, dynamic text wrapping, tracking, and red accent dividers-eliminating any need for AI image generation. Updated storage/mfdb/assets/default_page_image.webp, wired automatic fallback generation into BEJSON_CMS_Publisher.py, cms-manage.py ('page feed-image', 'page add', 'quick-post'), and tools/generate_minimalist_post_feed_webp.py. Added tests/test_lib_bejson_CMS_feed_generator.py with 5 unit tests (all 137 repository tests passing)."
     ]
   ],
   "Type": "python",
   "Status": "Active",
-  "Versioned_UUID": "0609440c-a191-47c0-b23f-4b233aa21f8d",
-  "Archive_Filename": "BEJSON_CMS-V1901-PKG4.zip"
+  "Versioned_UUID": "a22a0a10-9486-4724-8198-c7259ddb39a3",
+  "Archive_Filename": "BEJSON_CMS-V1901-PKG6.zip"
 }

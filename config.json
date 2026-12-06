@@ -1,0 +1,54 @@
+{
+  "Format": "BEJSON",
+  "Format_Version": "104a",
+  "Format_Creator": "Elton Boehnen",
+  "Records_Type": [
+    "ScriptConfig"
+  ],
+  "Fields": [
+    {
+      "name": "setting_name",
+      "type": "string"
+    },
+    {
+      "name": "setting_value",
+      "type": "any"
+    },
+    {
+      "name": "description",
+      "type": "string"
+    }
+  ],
+  "Values": [
+    [
+      "admin_port",
+      5001,
+      "Primary port for unified BEJSON_CMS_Admin.py (Dashboard + merged /publish UI)."
+    ],
+    [
+      "preview_port",
+      8000,
+      "Dedicated local static site preview HTTP server port (never collides with admin_port)."
+    ],
+    [
+      "pageeditor_port",
+      5003,
+      "Port for BEJSON_CMS_PageEditor.py (V1)."
+    ],
+    [
+      "pageeditorv2_port",
+      5010,
+      "Port for BEJSON_CMS_PageEditorV2.py (V2)."
+    ],
+    [
+      "publisher_port",
+      5001,
+      "DEPRECATED alias to admin_port — Publisher UI is now hosted at http://localhost:5001/publish inside BEJSON_CMS_Admin.py."
+    ],
+    [
+      "profiles_port",
+      5004,
+      "Port for BEJSON_CMS_ProfileManager.py (Persona Hub)."
+    ]
+  ]
+}

@@ -1,315 +1,106 @@
-2026-11-24 11:39:39,126 INFO [CMS] Logging initialized. debug_import_logging=True -> level=DEBUG
-2026-11-24 11:44:57,406 INFO [CMS] Logging initialized. debug_import_logging=True -> level=DEBUG
-2026-11-24 11:48:57,482 INFO [CMS] Logging initialized. debug_import_logging=True -> level=DEBUG
-2026-11-24 11:52:19,941 INFO [CMS] Logging initialized. debug_import_logging=True -> level=DEBUG
-2026-11-24 12:27:48,371 INFO [CMS] Logging initialized. debug_import_logging=True -> level=DEBUG
-2026-11-24 12:28:24,333 INFO [CMS] Logging initialized. debug_import_logging=True -> level=DEBUG
-2026-11-24 16:57:25,326 INFO [CMS] Logging initialized. debug_import_logging=True -> level=DEBUG
-2026-11-24 09:04:06,237 INFO [CMS] Logging initialized. debug_import_logging=True -> level=DEBUG
-2026-11-24 09:04:12,526 DEBUG STREAM b'IHDR' 16 13
-2026-11-24 09:04:12,526 DEBUG STREAM b'IDAT' 41 2732
-2026-11-24 09:04:12,725 WARNING [FB] thumbnail failed for bad.png: cannot identify image file '/data/data/com.termux/files/usr/tmp/pytest-of-u0_a327/pytest-3/test_corrupt_image_thumbnail_d0/storage_root/bad.png'
-2026-11-24 09:04:16,351 ERROR Live 'Category' schema has no field(s) cat_bogus -- refusing to write, CMSCore would drop them silently. Is the taxonomy migration (tools/migrate_taxonomy.py) applied?
-2026-11-24 09:04:16,432 ERROR [CMSCore] get_field_map Error (NoSuchEntity): Entity 'NoSuchEntity' not found in manifest: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a327/pytest-3/test_refuses_entity_missing_fr0/storage/mfdb/site_master/104a.mfdb.bejson
-Traceback (most recent call last):
-  File "/storage/emulated/0/Download/BEJSON_CMS-V1901-PKG4/tests/../src/lib/lib_bejson_CMS_cms_core.py", line 178, in get_field_map
-    doc = MFDB.mfdb_core_get_entity_doc(self.manifest_path, entity_name)
-  File "/storage/emulated/0/Download/BEJSON_CMS-V1901-PKG4/tests/../src/lib/lib_bejson_Core_mfdb_core.py", line 643, in mfdb_core_get_entity_doc
-    return _load_entity_doc(manifest_path, entity_name)
-  File "/storage/emulated/0/Download/BEJSON_CMS-V1901-PKG4/tests/../src/lib/lib_bejson_Core_mfdb_core.py", line 142, in _load_entity_doc
-    entity_path = _get_entity_path(manifest_path, entity_name)
-  File "/storage/emulated/0/Download/BEJSON_CMS-V1901-PKG4/tests/../src/lib/lib_bejson_Core_mfdb_core.py", line 135, in _get_entity_path
-    entry = _get_manifest_entry(manifest_path, entity_name)
-  File "/storage/emulated/0/Download/BEJSON_CMS-V1901-PKG4/tests/../src/lib/lib_bejson_Core_mfdb_core.py", line 99, in _get_manifest_entry
-    raise MFDBCoreError(
-    ...<2 lines>...
-    )
-lib_bejson_Core_mfdb_core.MFDBCoreError: Entity 'NoSuchEntity' not found in manifest: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a327/pytest-3/test_refuses_entity_missing_fr0/storage/mfdb/site_master/104a.mfdb.bejson
-2026-11-24 09:04:16,444 ERROR Cannot read the live 'NoSuchEntity' schema -- refusing to write.
-2026-11-24 09:04:16,591 ERROR Live 'PageRecord' schema has no field(s) page_bogus -- refusing to write, CMSCore would drop them silently. Is the taxonomy migration (tools/migrate_taxonomy.py) applied?
-2026-11-24 09:04:16,647 WARNING Author 'Tester' has no AuthorProfile -- the page will show the name only, with no author card or page. Create it with 'author add'.
-2026-11-24 09:04:16,648 WARNING Category 'Uncategorized' does not exist -- imported pages will not resolve to a category until it is created ('category add').
-2026-11-24 09:04:16,747 WARNING Author 'Tester' has no AuthorProfile -- the page will show the name only, with no author card or page. Create it with 'author add'.
-2026-11-24 09:04:16,748 WARNING Category 'Uncategorized' does not exist -- imported pages will not resolve to a category until it is created ('category add').
-2026-11-24 09:04:17,311 WARNING Category 'Uncategorized' does not exist -- imported pages will not resolve to a category until it is created ('category add').
-2026-11-24 09:04:17,386 WARNING Author 'Leethaxor69' has no AuthorProfile -- the page will show the name only, with no author card or page. Create it with 'author add'.
-2026-11-24 09:04:41,402 INFO [CMS] Logging initialized. debug_import_logging=True -> level=DEBUG
-2026-11-24 09:04:42,796 INFO [CMS] Logging initialized. debug_import_logging=True -> level=DEBUG
-2026-11-24 09:06:49,188 INFO [CMS] Logging initialized. debug_import_logging=True -> level=DEBUG
-2026-11-24 09:06:49,238 DEBUG Using selector: EpollSelector
-2026-11-24 09:06:49,239 INFO === STEP 1: Compiling Static Site via BEJSON_CMS_Publisher ===
-2026-11-24 09:06:54,685 INFO === STEP 2: Starting CMS Microservices (5001, 5003, 5004, 8080) ===
-2026-11-24 09:06:55,330 INFO [CMS] Logging initialized. debug_import_logging=True -> level=DEBUG
-2026-11-24 09:06:55,381 INFO [CMS] Logging initialized. debug_import_logging=True -> level=DEBUG
-2026-11-24 09:06:55,446 INFO [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
- * Running on all addresses (0.0.0.0)
- * Running on http://127.0.0.1:5004
- * Running on http://10.183.118.144:5004
-2026-11-24 09:06:55,446 INFO [33mPress CTRL+C to quit[0m
-2026-11-24 09:06:55,495 INFO [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
- * Running on all addresses (0.0.0.0)
- * Running on http://127.0.0.1:5003
- * Running on http://10.183.118.144:5003
-2026-11-24 09:06:55,495 INFO [33mPress CTRL+C to quit[0m
-2026-11-24 09:06:55,553 INFO [CMS] Logging initialized. debug_import_logging=True -> level=DEBUG
-2026-11-24 09:06:55,995 INFO 
-    ============================================
-    BEJSON Web Manager
-    ============================================
-    Data Directory: /storage/emulated/0/Download/BEJSON_CMS-V1901-PKG4/storage/mfdb
-    Assets Directory: /storage/emulated/0/Download/BEJSON_CMS-V1901-PKG4/storage/mfdb/assets
-    Publish Directory: /storage/emulated/0/Download/BEJSON_CMS-V1901-PKG4/storage/builds
-
-    Starting server on http://localhost:5001
-    Press CTRL+C to stop
-    ============================================
-    
-2026-11-24 09:06:55,995 WARNING 
-    !! WARNING: CMS_PASSWORD is not set - running with the default
-    !! password ("changeme"). Anyone on your network can log in.
-    !! Set the CMS_PASSWORD environment variable before exposing
-    !! this beyond localhost.
-        
-2026-11-24 09:06:56,022 INFO [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
- * Running on http://127.0.0.1:5001
-2026-11-24 09:06:56,023 INFO [33mPress CTRL+C to quit[0m
-2026-11-24 09:06:56,216 INFO Port 5001 (Admin): READY
-2026-11-24 09:06:56,221 INFO Port 5003 (PageEditor): READY
-2026-11-24 09:06:56,224 INFO Port 5004 (ProfileManager): READY
-2026-11-24 09:06:56,229 INFO Port 8080 (Static): READY
-2026-11-24 09:06:56,229 INFO === STEP 3: Launching Native Termux Playwright ===
-2026-11-24 09:07:01,238 INFO [1/18] Capturing Admin Dashboard...
-2026-11-24 09:07:01,429 INFO 127.0.0.1 - - [24/Nov/2026 09:07:01] "[31m[1mGET / HTTP/1.1[0m" 401 -
-2026-11-24 09:07:01,645 INFO 127.0.0.1 - - [24/Nov/2026 09:07:01] "GET / HTTP/1.1" 200 -
-2026-11-24 09:07:01,840 INFO 127.0.0.1 - - [24/Nov/2026 09:07:01] "GET /fb/assets/becss-filepicker.css?v=18.30 HTTP/1.1" 200 -
-2026-11-24 09:07:01,843 INFO 127.0.0.1 - - [24/Nov/2026 09:07:01] "GET /fb/assets/becss-filepicker.js?v=18.30 HTTP/1.1" 200 -
-2026-11-24 09:07:03,084 INFO 127.0.0.1 - - [24/Nov/2026 09:07:03] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
-2026-11-24 09:07:03,649 INFO [2/18] Capturing BKS-1 Jobs Studio (/jobs)...
-2026-11-24 09:07:03,839 INFO 127.0.0.1 - - [24/Nov/2026 09:07:03] "GET /jobs HTTP/1.1" 200 -
-2026-11-24 09:07:03,971 INFO 127.0.0.1 - - [24/Nov/2026 09:07:03] "GET /fb/assets/becss-filepicker.js?v=18.30 HTTP/1.1" 200 -
-2026-11-24 09:07:03,971 INFO 127.0.0.1 - - [24/Nov/2026 09:07:03] "GET /fb/assets/becss-filepicker.css?v=18.30 HTTP/1.1" 200 -
-2026-11-24 09:07:05,025 INFO 127.0.0.1 - - [24/Nov/2026 09:07:05] "GET /api/bks/bootstrap HTTP/1.1" 200 -
-2026-11-24 09:07:06,277 INFO [3/18] Capturing Pages Manager (/pages)...
-2026-11-24 09:07:06,357 INFO 127.0.0.1 - - [24/Nov/2026 09:07:06] "GET /pages HTTP/1.1" 200 -
-2026-11-24 09:07:06,514 INFO 127.0.0.1 - - [24/Nov/2026 09:07:06] "GET /fb/assets/becss-filepicker.js?v=18.30 HTTP/1.1" 200 -
-2026-11-24 09:07:06,517 INFO 127.0.0.1 - - [24/Nov/2026 09:07:06] "GET /fb/assets/becss-filepicker.css?v=18.30 HTTP/1.1" 200 -
-2026-11-24 09:07:07,468 INFO [4/18] Capturing Media Library (/assets)...
-2026-11-24 09:07:07,559 INFO 127.0.0.1 - - [24/Nov/2026 09:07:07] "GET /assets HTTP/1.1" 200 -
-2026-11-24 09:07:07,684 INFO 127.0.0.1 - - [24/Nov/2026 09:07:07] "GET /fb/assets/becss-filepicker.css?v=18.30 HTTP/1.1" 200 -
-2026-11-24 09:07:07,698 INFO 127.0.0.1 - - [24/Nov/2026 09:07:07] "GET /fb/assets/becss-filepicker.js?v=18.30 HTTP/1.1" 200 -
-2026-11-24 09:07:07,945 INFO 127.0.0.1 - - [24/Nov/2026 09:07:07] "GET /assets/thumb/Project_Image.jpg HTTP/1.1" 200 -
-2026-11-24 09:07:07,950 INFO 127.0.0.1 - - [24/Nov/2026 09:07:07] "GET /assets/thumb/shadow_link_project_image.jpg HTTP/1.1" 200 -
-2026-11-24 09:07:07,952 INFO 127.0.0.1 - - [24/Nov/2026 09:07:07] "GET /assets/thumb/bejson_105_relational_flat_files_feed.webp HTTP/1.1" 200 -
-2026-11-24 09:07:07,955 INFO 127.0.0.1 - - [24/Nov/2026 09:07:07] "GET /assets/thumb/designing_2d_action_rpgs_bejson_105_feed.webp HTTP/1.1" 200 -
-2026-11-24 09:07:07,963 INFO 127.0.0.1 - - [24/Nov/2026 09:07:07] "GET /assets/thumb/BEJSON_105_Project_Image.jpg HTTP/1.1" 200 -
-2026-11-24 09:07:07,996 INFO 127.0.0.1 - - [24/Nov/2026 09:07:07] "GET /assets/thumb/designing_2d_action_rpgs_bejson_105_feed.png HTTP/1.1" 200 -
-2026-11-24 09:07:08,086 INFO 127.0.0.1 - - [24/Nov/2026 09:07:08] "GET /assets/thumb/bejson_105_relational_flat_files_feed.png HTTP/1.1" 200 -
-2026-11-24 09:07:08,097 INFO 127.0.0.1 - - [24/Nov/2026 09:07:08] "GET /assets/thumb/legacy_bejson_104_libraries_polyglot_feed.webp HTTP/1.1" 200 -
-2026-11-24 09:07:08,117 INFO 127.0.0.1 - - [24/Nov/2026 09:07:08] "GET /assets/thumb/legacy_bejson_104_libraries_polyglot_feed.png HTTP/1.1" 200 -
-2026-11-24 09:07:08,137 INFO 127.0.0.1 - - [24/Nov/2026 09:07:08] "GET /assets/thumb/bejson_104_foundations_zero_bloat_feed.png HTTP/1.1" 200 -
-2026-11-24 09:07:08,151 INFO 127.0.0.1 - - [24/Nov/2026 09:07:08] "GET /assets/thumb/bejson_104_foundations_zero_bloat_feed.webp HTTP/1.1" 200 -
-2026-11-24 09:07:08,159 INFO 127.0.0.1 - - [24/Nov/2026 09:07:08] "GET /assets/thumb/database_passwords_memory_security_feed.webp HTTP/1.1" 200 -
-2026-11-24 09:07:08,167 INFO 127.0.0.1 - - [24/Nov/2026 09:07:08] "GET /assets/thumb/database_passwords_memory_security_feed.png HTTP/1.1" 200 -
-2026-11-24 09:07:08,171 INFO 127.0.0.1 - - [24/Nov/2026 09:07:08] "GET /assets/thumb/json_attention_tax_feed.webp HTTP/1.1" 200 -
-2026-11-24 09:07:08,196 INFO 127.0.0.1 - - [24/Nov/2026 09:07:08] "GET /assets/thumb/json_attention_tax_feed.png HTTP/1.1" 200 -
-2026-11-24 09:07:08,998 INFO [5/18] Capturing Static Publisher (/publish)...
-2026-11-24 09:07:09,057 INFO 127.0.0.1 - - [24/Nov/2026 09:07:09] "GET /publish HTTP/1.1" 200 -
-2026-11-24 09:07:09,161 INFO 127.0.0.1 - - [24/Nov/2026 09:07:09] "GET /fb/assets/becss-filepicker.css?v=18.30 HTTP/1.1" 200 -
-2026-11-24 09:07:09,162 INFO 127.0.0.1 - - [24/Nov/2026 09:07:09] "GET /fb/assets/becss-filepicker.js?v=18.30 HTTP/1.1" 200 -
-2026-11-24 09:07:10,063 INFO [6/18] Capturing Primary Page Editor (5003 /)...
-2026-11-24 09:07:10,108 INFO 127.0.0.1 - - [24/Nov/2026 09:07:10] "[31m[1mGET / HTTP/1.1[0m" 401 -
-2026-11-24 09:07:10,161 INFO 127.0.0.1 - - [24/Nov/2026 09:07:10] "GET / HTTP/1.1" 200 -
-2026-11-24 09:07:10,554 INFO 127.0.0.1 - - [24/Nov/2026 09:07:10] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
-2026-11-24 09:07:11,131 INFO [7/18] Capturing Primary Page Editor New Page Architect (5003 /new)...
-2026-11-24 09:07:11,199 INFO 127.0.0.1 - - [24/Nov/2026 09:07:11] "GET /new HTTP/1.1" 200 -
-2026-11-24 09:07:12,875 INFO [8/18] Capturing Profile Manager Desktop & Preview Tab (5004 /)...
-2026-11-24 09:07:12,939 INFO 127.0.0.1 - - [24/Nov/2026 09:07:12] "[31m[1mGET / HTTP/1.1[0m" 401 -
-2026-11-24 09:07:13,076 INFO 127.0.0.1 - - [24/Nov/2026 09:07:13] "GET / HTTP/1.1" 200 -
-2026-11-24 09:07:13,367 INFO 127.0.0.1 - - [24/Nov/2026 09:07:13] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
-2026-11-24 09:07:15,217 INFO [9/18] Capturing Profile Manager Mobile Views (5004 /)...
-2026-11-24 09:07:15,301 INFO 127.0.0.1 - - [24/Nov/2026 09:07:15] "[31m[1mGET / HTTP/1.1[0m" 401 -
-2026-11-24 09:07:15,433 INFO 127.0.0.1 - - [24/Nov/2026 09:07:15] "GET / HTTP/1.1" 200 -
-2026-11-24 09:07:17,638 INFO [10/18] Capturing Published Home Feed (Desktop & Mobile)...
-2026-11-24 09:07:25,139 INFO [11/18] Capturing Published 105 Core Post (Desktop & Mobile)...
-2026-11-24 09:07:28,231 INFO [12/18] Capturing Project Chunker Post...
-2026-11-24 09:07:30,220 INFO [13/18] Capturing NewAgent Runtime Post...
-2026-11-24 09:07:31,555 INFO [14/18] Capturing Positional Telemetry Post...
-2026-11-24 09:07:32,961 INFO [15/18] Capturing Biological Substrate Post (Desktop & Mobile)...
-2026-11-24 09:07:35,403 INFO [16/18] Capturing Apps Feed...
-2026-11-24 09:07:36,692 INFO [17/18] Capturing Projects Category Feed...
-2026-11-24 09:07:37,923 INFO [18/18] Capturing BEJSON Category Feed...
-2026-11-24 09:07:39,615 DEBUG waitpid on PID 29853 (grandchild): [Errno 10] No child processes
-2026-11-24 09:07:39,615 DEBUG waitpid polling on PID 29853: [Errno 10] No child processes
-2026-11-24 09:07:39,625 DEBUG waitpid polling on PID 29853: [Errno 10] No child processes
-2026-11-24 09:07:39,636 DEBUG waitpid polling on PID 29853: [Errno 10] No child processes
-2026-11-24 09:07:39,646 DEBUG waitpid polling on PID 29853: [Errno 10] No child processes
-2026-11-24 09:07:39,657 DEBUG waitpid polling on PID 29853: [Errno 10] No child processes
-2026-11-24 09:07:39,668 DEBUG final waitpid on PID 29853: [Errno 10] No child processes
-2026-11-24 09:07:39,923 INFO === STEP 4: Terminating Background Services ===
-2026-11-24 09:07:39,956 INFO Terminated Admin
-2026-11-24 09:07:39,977 INFO Terminated PageEditor
-2026-11-24 09:07:40,010 INFO Terminated ProfileManager
-2026-11-24 09:07:40,052 INFO Terminated Static Server
-2026-11-24 09:07:40,055 INFO === STEP 5: Resizing 33 Screenshots to 420p ===
-2026-11-24 09:07:40,140 DEBUG STREAM b'IHDR' 16 13
-2026-11-24 09:07:40,141 DEBUG STREAM b'IDAT' 41 4096
-2026-11-24 09:07:40,164 DEBUG STREAM b'IDAT' 113416 6
-2026-11-24 09:07:40,221 INFO Resized images/01_admin_dashboard.png: (1440, 900) -> (420, 263) (40201 bytes)
-2026-11-24 09:07:40,225 DEBUG STREAM b'IHDR' 16 13
-2026-11-24 09:07:40,225 DEBUG STREAM b'IDAT' 41 4096
-2026-11-24 09:07:40,245 DEBUG STREAM b'IDAT' 173309 6
-2026-11-24 09:07:40,312 INFO Resized images/01_published_home_desktop.png: (1440, 900) -> (420, 263) (46624 bytes)
-2026-11-24 09:07:40,318 DEBUG STREAM b'IHDR' 16 13
-2026-11-24 09:07:40,318 DEBUG STREAM b'IDAT' 41 4096
-2026-11-24 09:07:40,339 DEBUG STREAM b'IDAT' 123747 6
-2026-11-24 09:07:40,395 INFO Resized images/02_pages_manager.png: (1440, 900) -> (420, 263) (48952 bytes)
-2026-11-24 09:07:40,400 DEBUG STREAM b'IHDR' 16 13
-2026-11-24 09:07:40,400 DEBUG STREAM b'IDAT' 41 4096
-2026-11-24 09:07:40,407 DEBUG STREAM b'IDAT' 113030 6
-2026-11-24 09:07:40,451 INFO Resized images/02_published_home_mobile.png: (412, 915) -> (189, 420) (51965 bytes)
-2026-11-24 09:07:40,455 DEBUG STREAM b'IHDR' 16 13
-2026-11-24 09:07:40,455 DEBUG STREAM b'IDAT' 41 4096
-2026-11-24 09:07:40,475 DEBUG STREAM b'IDAT' 93473 6
-2026-11-24 09:07:40,524 INFO Resized images/03_media_library.png: (1440, 900) -> (420, 263) (29774 bytes)
-2026-11-24 09:07:40,527 DEBUG STREAM b'IHDR' 16 13
-2026-11-24 09:07:40,527 DEBUG STREAM b'IDAT' 41 4096
-2026-11-24 09:07:40,546 DEBUG STREAM b'IDAT' 101380 6
-2026-11-24 09:07:40,603 INFO Resized images/03_published_article_1.png: (1440, 900) -> (420, 263) (43660 bytes)
-2026-11-24 09:07:40,606 DEBUG STREAM b'IHDR' 16 13
-2026-11-24 09:07:40,606 DEBUG STREAM b'IDAT' 41 4096
-2026-11-24 09:07:40,625 DEBUG STREAM b'IDAT' 87137 6
-2026-11-24 09:07:40,681 INFO Resized images/03_published_article_newagent.png: (1440, 900) -> (420, 263) (36439 bytes)
-2026-11-24 09:07:40,686 DEBUG STREAM b'IHDR' 16 13
-2026-11-24 09:07:40,686 DEBUG STREAM b'IDAT' 41 4096
-2026-11-24 09:07:40,706 DEBUG STREAM b'IDAT' 134789 6
-2026-11-24 09:07:40,766 INFO Resized images/04_page_editor_v2.png: (1440, 900) -> (420, 263) (44913 bytes)
-2026-11-24 09:07:40,772 DEBUG STREAM b'IHDR' 16 13
-2026-11-24 09:07:40,773 DEBUG STREAM b'IDAT' 41 4096
-2026-11-24 09:07:40,792 DEBUG STREAM b'IDAT' 99187 6
-2026-11-24 09:07:40,849 INFO Resized images/04_published_article_2.png: (1440, 900) -> (420, 263) (43688 bytes)
-2026-11-24 09:07:40,852 DEBUG STREAM b'IHDR' 16 13
-2026-11-24 09:07:40,852 DEBUG STREAM b'IDAT' 41 4096
-2026-11-24 09:07:40,871 DEBUG STREAM b'IDAT' 96830 6
-2026-11-24 09:07:40,927 INFO Resized images/04_published_article_telemetry.png: (1440, 900) -> (420, 263) (40431 bytes)
-2026-11-24 09:07:40,933 DEBUG STREAM b'IHDR' 16 13
-2026-11-24 09:07:40,934 DEBUG STREAM b'IDAT' 41 4096
-2026-11-24 09:07:40,954 DEBUG STREAM b'IDAT' 143875 6
-2026-11-24 09:07:41,014 INFO Resized images/05_profile_manager.png: (1440, 900) -> (420, 263) (49450 bytes)
-2026-11-24 09:07:41,015 DEBUG STREAM b'IHDR' 16 13
-2026-11-24 09:07:41,015 DEBUG STREAM b'IDAT' 41 4096
-2026-11-24 09:07:41,035 DEBUG STREAM b'IDAT' 131110 6
-2026-11-24 09:07:41,090 INFO Resized images/05_published_apps_feed.png: (1440, 900) -> (420, 263) (39130 bytes)
-2026-11-24 09:07:41,091 DEBUG STREAM b'IHDR' 16 13
-2026-11-24 09:07:41,092 DEBUG STREAM b'IDAT' 41 4096
-2026-11-24 09:07:41,112 DEBUG STREAM b'IDAT' 168234 6
-2026-11-24 09:07:41,175 INFO Resized images/06_published_category_bejson.png: (1440, 900) -> (420, 263) (44745 bytes)
-2026-11-24 09:07:41,176 DEBUG STREAM b'IHDR' 16 13
-2026-11-24 09:07:41,176 DEBUG STREAM b'IDAT' 41 4096
-2026-11-24 09:07:41,197 DEBUG STREAM b'IDAT' 208182 6
-2026-11-24 09:07:41,260 INFO Resized images/06_published_category_feed.png: (1440, 900) -> (420, 263) (48070 bytes)
-2026-11-24 09:07:41,265 DEBUG STREAM b'IHDR' 16 13
-2026-11-24 09:07:41,266 DEBUG STREAM b'IDAT' 41 4096
-2026-11-24 09:07:41,285 DEBUG STREAM b'IDAT' 91466 6
-2026-11-24 09:07:41,336 INFO Resized images/06_static_publisher.png: (1440, 900) -> (420, 263) (32080 bytes)
-2026-11-24 09:07:41,338 DEBUG STREAM b'IHDR' 16 13
-2026-11-24 09:07:41,339 DEBUG STREAM b'IDAT' 41 4096
-2026-11-24 09:07:41,358 DEBUG STREAM b'IDAT' 98522 6
-2026-11-24 09:07:41,416 INFO Resized images/07_published_article_biological_substrate.png: (1440, 900) -> (420, 263) (41459 bytes)
-2026-11-24 09:07:41,417 DEBUG STREAM b'IHDR' 16 13
-2026-11-24 09:07:41,418 DEBUG STREAM b'IDAT' 41 4096
-2026-11-24 09:07:41,424 DEBUG STREAM b'IDAT' 70604 6
-2026-11-24 09:07:41,476 INFO Resized images/08_published_article_biological_substrate_mobile.png: (412, 915) -> (189, 420) (54808 bytes)
-2026-11-24 09:07:41,482 DEBUG STREAM b'IHDR' 16 13
-2026-11-24 09:07:41,482 DEBUG STREAM b'IDAT' 41 4096
-2026-11-24 09:07:41,503 DEBUG STREAM b'IDAT' 113416 6
-2026-11-24 09:07:41,558 INFO Resized images/audit_captures/01_playwright_admin_dashboard.png: (1440, 900) -> (420, 263) (40201 bytes)
-2026-11-24 09:07:41,563 DEBUG STREAM b'IHDR' 16 13
-2026-11-24 09:07:41,563 DEBUG STREAM b'IDAT' 41 4096
-2026-11-24 09:07:41,584 DEBUG STREAM b'IDAT' 143304 6
-2026-11-24 09:07:41,648 INFO Resized images/audit_captures/02_playwright_bks_jobs_studio.png: (1440, 900) -> (420, 263) (50853 bytes)
-2026-11-24 09:07:41,652 DEBUG STREAM b'IHDR' 16 13
-2026-11-24 09:07:41,652 DEBUG STREAM b'IDAT' 41 4096
-2026-11-24 09:07:41,678 DEBUG STREAM b'IDAT' 134789 6
-2026-11-24 09:07:41,741 INFO Resized images/audit_captures/03_playwright_page_editor_v2.png: (1440, 900) -> (420, 263) (44913 bytes)
-2026-11-24 09:07:41,745 DEBUG STREAM b'IHDR' 16 13
-2026-11-24 09:07:41,745 DEBUG STREAM b'IDAT' 41 4096
-2026-11-24 09:07:41,766 DEBUG STREAM b'IDAT' 108297 6
-2026-11-24 09:07:41,824 INFO Resized images/audit_captures/04_playwright_editor_ai_architect_tab.png: (1440, 900) -> (420, 263) (37302 bytes)
-2026-11-24 09:07:41,828 DEBUG STREAM b'IHDR' 16 13
-2026-11-24 09:07:41,828 DEBUG STREAM b'IDAT' 41 4096
-2026-11-24 09:07:41,849 DEBUG STREAM b'IDAT' 173309 6
-2026-11-24 09:07:41,921 INFO Resized images/audit_captures/05_playwright_published_home.png: (1440, 900) -> (420, 263) (46624 bytes)
-2026-11-24 09:07:41,924 DEBUG STREAM b'IHDR' 16 13
-2026-11-24 09:07:41,924 DEBUG STREAM b'IDAT' 41 4096
-2026-11-24 09:07:41,944 DEBUG STREAM b'IDAT' 99187 6
-2026-11-24 09:07:42,008 INFO Resized images/audit_captures/06_playwright_published_article_desktop.png: (1440, 900) -> (420, 263) (43688 bytes)
-2026-11-24 09:07:42,011 DEBUG STREAM b'IHDR' 16 13
-2026-11-24 09:07:42,011 DEBUG STREAM b'IDAT' 41 4096
-2026-11-24 09:07:42,018 DEBUG STREAM b'IDAT' 68076 6
-2026-11-24 09:07:42,073 INFO Resized images/audit_captures/07_playwright_published_article_mobile.png: (412, 915) -> (189, 420) (52610 bytes)
-2026-11-24 09:07:42,075 DEBUG STREAM b'IHDR' 16 13
-2026-11-24 09:07:42,075 DEBUG STREAM b'IDAT' 41 4096
-2026-11-24 09:07:42,098 DEBUG STREAM b'IDAT' 208182 6
-2026-11-24 09:07:42,164 INFO Resized images/audit_captures/category_projects_desktop.png: (1440, 900) -> (420, 263) (48070 bytes)
-2026-11-24 09:07:42,167 DEBUG STREAM b'IHDR' 16 13
-2026-11-24 09:07:42,167 DEBUG STREAM b'IDAT' 41 4096
-2026-11-24 09:07:42,189 DEBUG STREAM b'IDAT' 173309 6
-2026-11-24 09:07:42,258 INFO Resized images/audit_captures/home_feed_desktop.png: (1440, 900) -> (420, 263) (46624 bytes)
-2026-11-24 09:07:42,263 DEBUG STREAM b'IHDR' 16 13
-2026-11-24 09:07:42,263 DEBUG STREAM b'IDAT' 41 4096
-2026-11-24 09:07:42,286 DEBUG STREAM b'IDAT' 143875 6
-2026-11-24 09:07:42,352 INFO Resized images/audit_captures/persona_hub_desktop_initial.png: (1440, 900) -> (420, 263) (49450 bytes)
-2026-11-24 09:07:42,356 DEBUG STREAM b'IHDR' 16 13
-2026-11-24 09:07:42,356 DEBUG STREAM b'IDAT' 41 4096
-2026-11-24 09:07:42,379 DEBUG STREAM b'IDAT' 185367 6
-2026-11-24 09:07:42,452 INFO Resized images/audit_captures/persona_hub_desktop_tab_preview.png: (1440, 900) -> (420, 263) (71925 bytes)
-2026-11-24 09:07:42,455 DEBUG STREAM b'IHDR' 16 13
-2026-11-24 09:07:42,455 DEBUG STREAM b'IDAT' 41 4096
-2026-11-24 09:07:42,462 DEBUG STREAM b'IDAT' 66507 6
-2026-11-24 09:07:42,509 INFO Resized images/audit_captures/persona_hub_mobile_catalog.png: (412, 915) -> (189, 420) (49306 bytes)
-2026-11-24 09:07:42,512 DEBUG STREAM b'IHDR' 16 13
-2026-11-24 09:07:42,512 DEBUG STREAM b'IDAT' 41 4096
-2026-11-24 09:07:42,519 DEBUG STREAM b'IDAT' 70822 6
-2026-11-24 09:07:42,570 INFO Resized images/audit_captures/persona_hub_mobile_editor.png: (412, 915) -> (189, 420) (54717 bytes)
-2026-11-24 09:07:42,574 DEBUG STREAM b'IHDR' 16 13
-2026-11-24 09:07:42,574 DEBUG STREAM b'IDAT' 41 4096
-2026-11-24 09:07:42,581 DEBUG STREAM b'IDAT' 70822 6
-2026-11-24 09:07:42,632 INFO Resized images/audit_captures/persona_hub_mobile_initial.png: (412, 915) -> (189, 420) (54717 bytes)
-2026-11-24 09:07:42,635 DEBUG STREAM b'IHDR' 16 13
-2026-11-24 09:07:42,635 DEBUG STREAM b'IDAT' 41 4096
-2026-11-24 09:07:42,658 DEBUG STREAM b'IDAT' 99187 6
-2026-11-24 09:07:42,720 INFO Resized images/audit_captures/post_105_desktop_full.png: (1440, 900) -> (420, 263) (43688 bytes)
-2026-11-24 09:07:42,724 DEBUG STREAM b'IHDR' 16 13
-2026-11-24 09:07:42,724 DEBUG STREAM b'IDAT' 41 4096
-2026-11-24 09:07:42,731 DEBUG STREAM b'IDAT' 68076 6
-2026-11-24 09:07:42,787 INFO Resized images/audit_captures/post_105_mobile_hero.png: (412, 915) -> (189, 420) (52610 bytes)
-2026-11-24 09:07:42,787 INFO === COMPLETED: 33 screenshots regenerated ===
-2026-11-24 09:09:36,366 INFO [CMS] Logging initialized. debug_import_logging=True -> level=DEBUG
-2026-11-24 09:09:42,390 DEBUG STREAM b'IHDR' 16 13
-2026-11-24 09:09:42,391 DEBUG STREAM b'IDAT' 41 2732
-2026-11-24 09:09:42,612 WARNING [FB] thumbnail failed for bad.png: cannot identify image file '/data/data/com.termux/files/usr/tmp/pytest-of-u0_a327/pytest-4/test_corrupt_image_thumbnail_d0/storage_root/bad.png'
-2026-11-24 09:09:46,027 ERROR Live 'Category' schema has no field(s) cat_bogus -- refusing to write, CMSCore would drop them silently. Is the taxonomy migration (tools/migrate_taxonomy.py) applied?
-2026-11-24 09:09:46,087 ERROR [CMSCore] get_field_map Error (NoSuchEntity): Entity 'NoSuchEntity' not found in manifest: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a327/pytest-4/test_refuses_entity_missing_fr0/storage/mfdb/site_master/104a.mfdb.bejson
-Traceback (most recent call last):
-  File "/storage/emulated/0/Admin/Dev/Repos/BEJSON_CMS/tests/../src/lib/lib_bejson_CMS_cms_core.py", line 178, in get_field_map
-    doc = MFDB.mfdb_core_get_entity_doc(self.manifest_path, entity_name)
-  File "/storage/emulated/0/Admin/Dev/Repos/BEJSON_CMS/tests/../src/lib/lib_bejson_Core_mfdb_core.py", line 643, in mfdb_core_get_entity_doc
-    return _load_entity_doc(manifest_path, entity_name)
-  File "/storage/emulated/0/Admin/Dev/Repos/BEJSON_CMS/tests/../src/lib/lib_bejson_Core_mfdb_core.py", line 142, in _load_entity_doc
-    entity_path = _get_entity_path(manifest_path, entity_name)
-  File "/storage/emulated/0/Admin/Dev/Repos/BEJSON_CMS/tests/../src/lib/lib_bejson_Core_mfdb_core.py", line 135, in _get_entity_path
-    entry = _get_manifest_entry(manifest_path, entity_name)
-  File "/storage/emulated/0/Admin/Dev/Repos/BEJSON_CMS/tests/../src/lib/lib_bejson_Core_mfdb_core.py", line 99, in _get_manifest_entry
-    raise MFDBCoreError(
-    ...<2 lines>...
-    )
-lib_bejson_Core_mfdb_core.MFDBCoreError: Entity 'NoSuchEntity' not found in manifest: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a327/pytest-4/test_refuses_entity_missing_fr0/storage/mfdb/site_master/104a.mfdb.bejson
-2026-11-24 09:09:46,093 ERROR Cannot read the live 'NoSuchEntity' schema -- refusing to write.
-2026-11-24 09:09:46,211 ERROR Live 'PageRecord' schema has no field(s) page_bogus -- refusing to write, CMSCore would drop them silently. Is the taxonomy migration (tools/migrate_taxonomy.py) applied?
-2026-11-24 09:09:46,238 WARNING Author 'Tester' has no AuthorProfile -- the page will show the name only, with no author card or page. Create it with 'author add'.
-2026-11-24 09:09:46,239 WARNING Category 'Uncategorized' does not exist -- imported pages will not resolve to a category until it is created ('category add').
-2026-11-24 09:09:46,289 WARNING Author 'Tester' has no AuthorProfile -- the page will show the name only, with no author card or page. Create it with 'author add'.
-2026-11-24 09:09:46,290 WARNING Category 'Uncategorized' does not exist -- imported pages will not resolve to a category until it is created ('category add').
-2026-11-24 09:09:46,615 WARNING Category 'Uncategorized' does not exist -- imported pages will not resolve to a category until it is created ('category add').
-2026-11-24 09:09:46,666 WARNING Author 'Leethaxor69' has no AuthorProfile -- the page will show the name only, with no author card or page. Create it with 'author add'.
-2026-11-24 09:39:28,622 INFO [CMS] Logging initialized. debug_import_logging=True -> level=DEBUG
+2026-12-06 04:04:39,284 INFO [CMS] Logging initialized. debug_import_logging=True -> level=DEBUG
+2026-12-06 04:04:39,290 DEBUG Importing BlpImagePlugin
+2026-12-06 04:04:39,291 DEBUG Importing BmpImagePlugin
+2026-12-06 04:04:39,291 DEBUG Importing BufrStubImagePlugin
+2026-12-06 04:04:39,291 DEBUG Importing CurImagePlugin
+2026-12-06 04:04:39,291 DEBUG Importing DcxImagePlugin
+2026-12-06 04:04:39,291 DEBUG Importing DdsImagePlugin
+2026-12-06 04:04:39,293 DEBUG Importing EpsImagePlugin
+2026-12-06 04:04:39,294 DEBUG Importing FitsImagePlugin
+2026-12-06 04:04:39,295 DEBUG Importing FliImagePlugin
+2026-12-06 04:04:39,295 DEBUG Importing FpxImagePlugin
+2026-12-06 04:04:39,296 DEBUG Importing FtexImagePlugin
+2026-12-06 04:04:39,296 DEBUG Importing GbrImagePlugin
+2026-12-06 04:04:39,296 DEBUG Importing GifImagePlugin
+2026-12-06 04:04:39,296 DEBUG Importing GribStubImagePlugin
+2026-12-06 04:04:39,296 DEBUG Importing Hdf5StubImagePlugin
+2026-12-06 04:04:39,297 DEBUG Importing IcnsImagePlugin
+2026-12-06 04:04:39,298 DEBUG Importing IcoImagePlugin
+2026-12-06 04:04:39,299 DEBUG Importing ImImagePlugin
+2026-12-06 04:04:39,299 DEBUG Importing ImtImagePlugin
+2026-12-06 04:04:39,300 DEBUG Importing IptcImagePlugin
+2026-12-06 04:04:39,300 DEBUG Importing JpegImagePlugin
+2026-12-06 04:04:39,300 DEBUG Importing Jpeg2KImagePlugin
+2026-12-06 04:04:39,300 DEBUG Importing McIdasImagePlugin
+2026-12-06 04:04:39,300 DEBUG Importing MicImagePlugin
+2026-12-06 04:04:39,303 DEBUG Importing MpegImagePlugin
+2026-12-06 04:04:39,303 DEBUG Importing MpoImagePlugin
+2026-12-06 04:04:39,304 DEBUG Importing MspImagePlugin
+2026-12-06 04:04:39,304 DEBUG Importing PalmImagePlugin
+2026-12-06 04:04:39,304 DEBUG Importing PcdImagePlugin
+2026-12-06 04:04:39,305 DEBUG Importing PcxImagePlugin
+2026-12-06 04:04:39,305 DEBUG Importing PdfImagePlugin
+2026-12-06 04:04:39,308 DEBUG Importing PixarImagePlugin
+2026-12-06 04:04:39,308 DEBUG Importing PngImagePlugin
+2026-12-06 04:04:39,308 DEBUG Importing PpmImagePlugin
+2026-12-06 04:04:39,308 DEBUG Importing PsdImagePlugin
+2026-12-06 04:04:39,308 DEBUG Importing QoiImagePlugin
+2026-12-06 04:04:39,309 DEBUG Importing SgiImagePlugin
+2026-12-06 04:04:39,309 DEBUG Importing SpiderImagePlugin
+2026-12-06 04:04:39,309 DEBUG Importing SunImagePlugin
+2026-12-06 04:04:39,309 DEBUG Importing TgaImagePlugin
+2026-12-06 04:04:39,309 DEBUG Importing TiffImagePlugin
+2026-12-06 04:04:39,310 DEBUG Importing WebPImagePlugin
+2026-12-06 04:04:39,310 DEBUG Importing WmfImagePlugin
+2026-12-06 04:04:39,311 DEBUG Importing XbmImagePlugin
+2026-12-06 04:04:39,311 DEBUG Importing XpmImagePlugin
+2026-12-06 04:04:39,311 DEBUG Importing XVThumbImagePlugin
+2026-12-06 04:04:39,590 DEBUG tag: Orientation (274) - type: short (3) - value: b'\x01\x00'
+2026-12-06 04:04:39,591 DEBUG tag: Software (305) - type: string (2) Tag Location: 34 - Data Location: 62 - value: b'Picasa\x00'
+2026-12-06 04:04:39,591 DEBUG tag: YCbCrSubSampling (530) - type: short (3) - value: b'\x02\x00\x02\x00'
+2026-12-06 04:04:39,591 DEBUG tag: ExifIFD (34665) - type: long (4) - value: b'F\x00\x00\x00'
+2026-12-06 04:04:39,896 DEBUG STREAM b'IHDR' 16 13
+2026-12-06 04:04:39,896 DEBUG STREAM b'IDAT' 41 65536
+2026-12-06 04:11:25,180 INFO [CMS] Logging initialized. debug_import_logging=True -> level=DEBUG
+2026-12-06 04:16:37,067 INFO [CMS] Logging initialized. debug_import_logging=True -> level=DEBUG
+2026-12-06 04:16:58,102 INFO [CMS] Logging initialized. debug_import_logging=True -> level=DEBUG
+2026-12-06 04:16:58,135 DEBUG Importing BlpImagePlugin
+2026-12-06 04:16:58,136 DEBUG Importing BmpImagePlugin
+2026-12-06 04:16:58,136 DEBUG Importing BufrStubImagePlugin
+2026-12-06 04:16:58,136 DEBUG Importing CurImagePlugin
+2026-12-06 04:16:58,137 DEBUG Importing DcxImagePlugin
+2026-12-06 04:16:58,137 DEBUG Importing DdsImagePlugin
+2026-12-06 04:16:58,139 DEBUG Importing EpsImagePlugin
+2026-12-06 04:16:58,139 DEBUG Importing FitsImagePlugin
+2026-12-06 04:16:58,140 DEBUG Importing FliImagePlugin
+2026-12-06 04:16:58,140 DEBUG Importing FpxImagePlugin
+2026-12-06 04:16:58,141 DEBUG Importing FtexImagePlugin
+2026-12-06 04:16:58,141 DEBUG Importing GbrImagePlugin
+2026-12-06 04:16:58,141 DEBUG Importing GifImagePlugin
+2026-12-06 04:16:58,141 DEBUG Importing GribStubImagePlugin
+2026-12-06 04:16:58,142 DEBUG Importing Hdf5StubImagePlugin
+2026-12-06 04:16:58,142 DEBUG Importing IcnsImagePlugin
+2026-12-06 04:16:58,142 DEBUG Importing IcoImagePlugin
+2026-12-06 04:16:58,143 DEBUG Importing ImImagePlugin
+2026-12-06 04:16:58,143 DEBUG Importing ImtImagePlugin
+2026-12-06 04:16:58,143 DEBUG Importing IptcImagePlugin
+2026-12-06 04:16:58,144 DEBUG Importing JpegImagePlugin
+2026-12-06 04:16:58,144 DEBUG Importing Jpeg2KImagePlugin
+2026-12-06 04:16:58,144 DEBUG Importing McIdasImagePlugin
+2026-12-06 04:16:58,144 DEBUG Importing MicImagePlugin
+2026-12-06 04:16:58,147 DEBUG Importing MpegImagePlugin
+2026-12-06 04:16:58,147 DEBUG Importing MpoImagePlugin
+2026-12-06 04:16:58,147 DEBUG Importing MspImagePlugin
+2026-12-06 04:16:58,147 DEBUG Importing PalmImagePlugin
+2026-12-06 04:16:58,148 DEBUG Importing PcdImagePlugin
+2026-12-06 04:16:58,148 DEBUG Importing PcxImagePlugin
+2026-12-06 04:16:58,148 DEBUG Importing PdfImagePlugin
+2026-12-06 04:16:58,152 DEBUG Importing PixarImagePlugin
+2026-12-06 04:16:58,152 DEBUG Importing PngImagePlugin
+2026-12-06 04:16:58,152 DEBUG Importing PpmImagePlugin
+2026-12-06 04:16:58,152 DEBUG Importing PsdImagePlugin
+2026-12-06 04:16:58,152 DEBUG Importing QoiImagePlugin
+2026-12-06 04:16:58,152 DEBUG Importing SgiImagePlugin
+2026-12-06 04:16:58,152 DEBUG Importing SpiderImagePlugin
+2026-12-06 04:16:58,153 DEBUG Importing SunImagePlugin
+2026-12-06 04:16:58,153 DEBUG Importing TgaImagePlugin
+2026-12-06 04:16:58,153 DEBUG Importing TiffImagePlugin
+2026-12-06 04:16:58,153 DEBUG Importing WebPImagePlugin
+2026-12-06 04:16:58,154 DEBUG Importing WmfImagePlugin
+2026-12-06 04:16:58,154 DEBUG Importing XbmImagePlugin
+2026-12-06 04:16:58,155 DEBUG Importing XpmImagePlugin
+2026-12-06 04:16:58,156 DEBUG Importing XVThumbImagePlugin
+2026-12-06 04:16:58,407 INFO [CMS] Migration: added missing entities ['MediaAsset', 'ExternalMedia']
+2026-12-06 04:18:55,000 INFO [CMS] Logging initialized. debug_import_logging=True -> level=DEBUG
+2026-12-06 04:19:14,376 INFO [CMS] Logging initialized. debug_import_logging=True -> level=DEBUG
+2026-12-06 04:19:14,398 INFO [CMS] Migration: added missing entities ['MediaAsset', 'ExternalMedia']

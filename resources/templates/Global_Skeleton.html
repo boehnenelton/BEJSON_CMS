@@ -50,6 +50,7 @@
     
     <div class="container main-layout">
         <main class="main-content">
+            <nav class="site-breadcrumbs" aria-label="Breadcrumb">{{breadcrumb_html}}</nav>
             {{main_content_injection}}
         </main>
         <aside class="sidebar">
@@ -90,7 +91,7 @@
                 <button class="collapse-trigger" onclick="toggleCollapse('collapse-social')">
                     Connect <span class="chevron">▼</span>
                 </button>
-                <div class="collapse-content" style="padding: 20px;">
+                <div class="collapse-content" style="padding: 10px 16px;">
                     <div class="social-links-sidebar">
                         {{social_media_links}}
                     </div>

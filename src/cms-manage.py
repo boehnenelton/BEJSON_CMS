@@ -8,11 +8,14 @@ Date:          2026-11-19
 Relational_ID: 9d410e7a-9fea-4f72-b9a9-dda303d1d4f4
 """
 
-VERSION = "18.14"
+VERSION = "18.15"
 
 
 import os
 import sys
+from pathlib import Path as _Path
+if str(_Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(_Path(__file__).resolve().parent))
 import argparse
 import json
 import shutil
@@ -52,6 +55,7 @@ except ImportError as e:
     print(f"FATAL: Missing dependencies. {e}")
     sys.path.append(str(SCRIPT_PATH.parent / "lib")) # Try parent lib
     from lib_bejson_CMS_cms_mfdb import MFDB_CMS_Manager
+    import lib_bejson_Core_bejson_core as BEJSONCore
     import lib_bejson_CMS_cms_core as CMSCore
     from lib_bejson_Core_bejson_path_guard import safe_extract_zip
 
@@ -164,7 +168,9 @@ def cmd_publish(args=None):
         web_dir = str(SCRIPT_PATH / "web")
         if web_dir not in sys.path:
             sys.path.insert(0, web_dir)
-        from BEJSON_CMS_Publisher import _execute, deploy_cloudflare
+        from services.svc_site_builder import SiteBuildManager as _SiteBuildManager
+        from services.svc_cloudflare_deploy import deploy_cloudflare
+        _execute = lambda: _SiteBuildManager().run_build()
         _execute()
         print("[✓] Static site successfully republished.")
         if getattr(args, "deploy", False):
@@ -178,7 +184,7 @@ def cmd_deploy_cf(args=None):
         web_dir = str(SCRIPT_PATH / "web")
         if web_dir not in sys.path:
             sys.path.insert(0, web_dir)
-        from BEJSON_CMS_Publisher import deploy_cloudflare
+        from services.svc_cloudflare_deploy import deploy_cloudflare
         deploy_cloudflare(project_name=getattr(args, "project", None))
     except Exception as err:
         print(f"[!] Cloudflare deployment error: {err}")
@@ -364,7 +370,15 @@ def cmd_page_add(args):
     else:
         html_body = f"<h2>{args.title}</h2><p>Start writing your content here...</p>"
 
-    featured_img = getattr(args, "featured_img", None) or DEFAULT_FEATURED_IMAGE
+    featured_img = getattr(args, "featured_img", None)
+    if not featured_img or featured_img == DEFAULT_FEATURED_IMAGE:
+        try:
+            import lib_bejson_CMS_feed_generator as feed_gen
+            assets_dir = Path(get_live_storage_root()) / "mfdb" / "assets"
+            featured_img = feed_gen.generate_feed_image(title=args.title, category=args.category, slug=slug, out_dir=assets_dir)
+            feed_gen.register_media_asset(db, featured_img, assets_dir / featured_img)
+        except Exception:
+            featured_img = DEFAULT_FEATURED_IMAGE
 
     if _create_page(db, {
         "page_uuid": new_uuid, "page_title": args.title, "page_slug": slug,
@@ -456,7 +470,15 @@ def cmd_quick_post(args):
     else:
         html_body = f"<h2>{args.title}</h2><p>Content body...</p>"
 
-    featured_img = getattr(args, "featured_img", None) or DEFAULT_FEATURED_IMAGE
+    featured_img = getattr(args, "featured_img", None)
+    if not featured_img or featured_img == DEFAULT_FEATURED_IMAGE:
+        try:
+            import lib_bejson_CMS_feed_generator as feed_gen
+            assets_dir = Path(get_live_storage_root()) / "mfdb" / "assets"
+            featured_img = feed_gen.generate_feed_image(title=args.title, category=args.category, slug=slug, out_dir=assets_dir)
+            feed_gen.register_media_asset(db, featured_img, assets_dir / featured_img)
+        except Exception:
+            featured_img = DEFAULT_FEATURED_IMAGE
     author_name = _author_or_anonymous(db, getattr(args, "author", None))
     post_type = getattr(args, "type", None) or "blog"
 
@@ -550,18 +572,53 @@ def cmd_page_update(args):
 
 
 def cmd_page_feed_image(args):
-    """Generate or update minimalist 840x420 feed card image for page(s)."""
-    tools_dir = SCRIPT_PATH.parent / "tools"
-    if str(tools_dir) not in sys.path:
-        sys.path.insert(0, str(tools_dir))
-    import asyncio
+    """Generate or update Library 105 styled feed card image for page(s)."""
+    db = get_db()
     try:
-        import generate_minimalist_post_feed_webp as feed_gen
-        asyncio.run(feed_gen.build_graphics(target_uuid=getattr(args, "uuid", None)))
-        if getattr(args, "publish", False):
-            cmd_publish(args)
-    except Exception as err:
-        print(f"Error generating feed image: {err}")
+        import lib_bejson_CMS_feed_generator as feed_gen
+    except ImportError:
+        sys.path.insert(0, str(SCRIPT_PATH / "lib"))
+        import lib_bejson_CMS_feed_generator as feed_gen
+
+    target_uuid = getattr(args, "uuid", None)
+    target_all = getattr(args, "all", False)
+
+    pages = db.get_records("PageRecord")
+    if target_uuid:
+        target = target_uuid.strip()
+        pages = [p for p in pages if p.get("page_uuid") == target or p.get("page_slug") == target]
+        if not pages:
+            print(f"[!] Page not found: {target_uuid}")
+            return
+    elif not target_all:
+        pages = [p for p in pages if not p.get("page_featured_img") or p.get("page_featured_img") in ("default_page_image.webp", "none", "")]
+        if not pages:
+            print("All pages already have dedicated feed images. Use --all to regenerate.")
+            return
+
+    assets_dir = Path(get_live_storage_root()) / "mfdb" / "assets"
+    assets_dir.mkdir(parents=True, exist_ok=True)
+    generated_count = 0
+
+    for page in pages:
+        p_uuid = page.get("page_uuid")
+        p_title = page.get("page_title", "Untitled")
+        p_slug = page.get("page_slug", p_uuid)
+        p_cat = page.get("page_cat_name", "BEJSON")
+        filename = feed_gen.generate_feed_image(
+            title=p_title,
+            category=p_cat,
+            slug=p_slug,
+            out_dir=assets_dir
+        )
+        feed_gen.register_media_asset(db, filename, assets_dir / filename)
+        db.update_record("PageRecord", "page_uuid", p_uuid, {"page_featured_img": filename})
+        print(f"[✓] Generated Library 105 feed card '{filename}' for '{p_title}' ({p_uuid})")
+        generated_count += 1
+
+    print(f"Generated {generated_count} feed image(s).")
+    if getattr(args, "publish", False):
+        cmd_publish(argparse.Namespace(deploy=False, project=None))
 
 def cmd_page_set_author(args):
     """Bulk re-author: point existing pages at an existing AuthorProfile."""
@@ -602,14 +659,84 @@ def cmd_page_set_author(args):
 
 def cmd_page_delete(args):
     db = get_db()
-    deleted = db.delete_record("PageRecord", "page_uuid", args.uuid)
+    target = args.uuid.strip()
+    page = next((p for p in db.get_records("PageRecord") if p.get("page_uuid") == target or p.get("page_slug") == target), None)
+    target_uuid = page.get("page_uuid") if page else target
+    page_slug = page.get("page_slug") if page else None
+    page_type = page.get("page_type", "blog") if page else "blog"
+    page_cat = page.get("page_cat_name", "Uncategorized") if page else "Uncategorized"
+    
+    deleted = db.delete_record("PageRecord", "page_uuid", target_uuid)
     if deleted:
-        pfile = os.path.join(get_pages_db_dir(), f"{args.uuid}.json")
+        pfile = os.path.join(get_pages_db_dir(), f"{target_uuid}.json")
         if os.path.exists(pfile):
             os.remove(pfile)
-        print(f"Page deleted: {args.uuid}")
+        if page_slug:
+            build_root = Path(get_live_storage_root()) / "builds"
+            cat_slug = re.sub(r'[^a-z0-9]', '-', page_cat.lower()).strip('-')
+            for candidate in [
+                build_root / page_type / cat_slug / page_slug,
+                build_root / page_type / page_slug,
+                build_root / "page" / cat_slug / page_slug,
+                build_root / "article" / cat_slug / page_slug,
+                build_root / "blog" / cat_slug / page_slug,
+                build_root / "projects" / page_slug,
+            ]:
+                if candidate.exists() and candidate.is_dir():
+                    shutil.rmtree(candidate, ignore_errors=True)
+        print(f"Page deleted: {target_uuid}")
+        if getattr(args, "publish", False):
+            cmd_publish(argparse.Namespace(deploy=False, project=None))
     else:
-        print(f"Page not found: {args.uuid}")
+        print(f"Page not found: {target}")
+
+def cmd_page_info(args):
+    db = get_db()
+    target = args.uuid.strip()
+    page = next((p for p in db.get_records("PageRecord") if p.get("page_uuid") == target or p.get("page_slug") == target), None)
+    if not page:
+        print(f"[!] Page not found: {target}")
+        return
+    uuid_str = page.get("page_uuid", "")
+    print(f"Page Details & Metadata:")
+    print(f"  UUID:             {uuid_str}")
+    print(f"  Title:            {page.get('page_title')}")
+    print(f"  Slug:             {page.get('page_slug')}")
+    print(f"  Type:             {page.get('page_type')}")
+    print(f"  Category:         {page.get('page_cat_name')}")
+    print(f"  Author:           {page.get('page_author_name')}")
+    print(f"  Created:          {page.get('page_created_at')}")
+    print(f"  Featured Image:   {page.get('page_featured_img') or '(none)'}")
+    print(f"  Featured Video:   {page.get('page_featured_video_url') or '(none)'}")
+    print(f"  Featured Diagram: {page.get('page_featured_diagram') or '(none)'}")
+    if page.get("page_external_url"):
+        print(f"  External URL:     {page.get('page_external_url')}")
+    
+    pfile = os.path.join(get_pages_db_dir(), f"{uuid_str}.json")
+    if os.path.exists(pfile):
+        try:
+            with open(pfile, "r", encoding="utf-8") as f:
+                content_doc = json.load(f)
+            field_map = BEJSONCore.bejson_core_get_field_map(content_doc)
+            h_idx = field_map.get("html_body", -1)
+            m_idx = field_map.get("markdown_body", -1)
+            body = ""
+            for row in content_doc.get("Values", []):
+                if h_idx != -1 and isinstance(row[h_idx], str) and row[h_idx]:
+                    body = row[h_idx]
+                    break
+                elif m_idx != -1 and isinstance(row[m_idx], str) and row[m_idx]:
+                    body = row[m_idx]
+                    break
+            print(f"  Content Size:     {len(body)} chars ({len(body.splitlines())} lines)")
+            snippet = body.strip()[:180].replace("\n", " ")
+            if len(body) > 180:
+                snippet += "..."
+            print(f"  Preview:          {snippet}")
+        except Exception as e:
+            print(f"  Content Read Err: {e}")
+    else:
+        print(f"  Content File:     [MISSING: {pfile}]")
 
 def cmd_page_import(args):
     if args.html:
@@ -621,7 +748,7 @@ def cmd_page_import(args):
             web_dir = str(SCRIPT_PATH / "web")
             if web_dir not in sys.path:
                 sys.path.insert(0, web_dir)
-            from BEJSON_CMS_Content import extract_from_html
+            from services.svc_import_pipeline import extract_from_html
             extracted_title, html_body, _ = extract_from_html(html_bytes)
             title = args.title or (extracted_title if extracted_title != "Imported Page" else "") or Path(args.html).stem
         except Exception:
@@ -821,7 +948,8 @@ def cmd_page_md_import(args):
             web_dir = str(SCRIPT_PATH / "web")
             if web_dir not in sys.path:
                 sys.path.insert(0, web_dir)
-            from BEJSON_CMS_Publisher import _execute
+            from services.svc_site_builder import SiteBuildManager as _SiteBuildManager
+            _execute = lambda: _SiteBuildManager().run_build()
             _execute()
             print("[✓] Static site successfully republished.")
         except Exception as err:
@@ -861,6 +989,22 @@ def cmd_author_list(args):
     db = get_db()
     print(json.dumps(db.get_records("AuthorProfile"), indent=2))
 
+def cmd_author_info(args):
+    db = get_db()
+    target = args.name.strip()
+    author = next((a for a in db.get_records("AuthorProfile") if a.get("author_display_name") == target), None)
+    if not author:
+        print(f"Author not found: {target}")
+        return
+    pages = [p for p in db.get_records("PageRecord") if p.get("page_author_name") == author.get("author_display_name")]
+    print(f"Author Details:")
+    print(f"  Name:             {author.get('author_display_name')}")
+    print(f"  Bio:              {author.get('author_bio') or '(none)'}")
+    print(f"  Avatar:           {author.get('author_avatar_url') or '(none)'}")
+    print(f"  Published Pages:  {len(pages)}")
+    for p in pages:
+        print(f"    - [{p.get('page_type')}] {p.get('page_title')} ({p.get('page_slug')})")
+
 def cmd_category_add(args):
     db = get_db()
     if getattr(args, "desc", None) or getattr(args, "type", None):
@@ -896,6 +1040,21 @@ def cmd_category_list(args):
     db = get_db()
     print(json.dumps(db.get_records("Category"), indent=2))
 
+def cmd_category_info(args):
+    db = get_db()
+    target = args.name.strip()
+    cat = next((c for c in db.get_records("Category") if c.get("cat_name") == target or c.get("cat_slug") == target), None)
+    if not cat:
+        print(f"Category not found: {target}")
+        return
+    pages = [p for p in db.get_records("PageRecord") if p.get("page_cat_name") == cat.get("cat_name")]
+    print(f"Category Details:")
+    print(f"  Name:             {cat.get('cat_name')}")
+    print(f"  Slug:             {cat.get('cat_slug')}")
+    print(f"  Assigned Pages:   {len(pages)}")
+    for p in pages:
+        print(f"    - [{p.get('page_type')}] {p.get('page_title')} ({p.get('page_slug')})")
+
 def cmd_nav_add(args):
     db = get_db()
     if args.order:
@@ -904,6 +1063,27 @@ def cmd_nav_add(args):
         print(f"Nav link added: {args.label}")
     else:
         print(f"Failed to add nav link: {args.label}")
+
+def cmd_nav_update(args):
+    db = get_db()
+    existing = next((n for n in db.get_records("NavLink") if n.get("nav_display_label") == args.label), None)
+    if not existing:
+        print(f"Nav link not found: {args.label}")
+        return
+    updates = {}
+    if getattr(args, "new_label", None):
+        updates["nav_display_label"] = args.new_label.strip()
+    if getattr(args, "url", None):
+        updates["nav_target_url"] = args.url.strip()
+    if updates:
+        if db.update_record("NavLink", "nav_display_label", args.label, updates):
+            print(f"[✓] Nav link updated: {args.label}")
+            if getattr(args, "publish", False):
+                cmd_publish(argparse.Namespace(deploy=False, project=None))
+        else:
+            print(f"[!] Failed to update nav link: {args.label}")
+    else:
+        print("No updates specified.")
 
 def cmd_nav_delete(args):
     db = get_db()
@@ -915,6 +1095,16 @@ def cmd_nav_delete(args):
 def cmd_nav_list(args):
     db = get_db()
     print(json.dumps(db.get_records("NavLink"), indent=2))
+
+def cmd_nav_info(args):
+    db = get_db()
+    existing = next((n for n in db.get_records("NavLink") if n.get("nav_display_label") == args.label), None)
+    if not existing:
+        print(f"Nav link not found: {args.label}")
+        return
+    print(f"Nav Link Details:")
+    print(f"  Label:            {existing.get('nav_display_label')}")
+    print(f"  Target URL:       {existing.get('nav_target_url')}")
 
 def cmd_ad_add(args):
     db = get_db()
@@ -1291,6 +1481,63 @@ def cmd_app_list(args):
     db = get_db()
     print(json.dumps(db.get_records("StandaloneApp"), indent=2))
 
+def cmd_app_update(args):
+    db = get_db()
+    target = args.uuid.strip()
+    app = next((a for a in db.get_records("StandaloneApp") if a.get("app_uuid") == target or a.get("app_slug") == target), None)
+    if not app:
+        print(f"App not found: {target}")
+        return
+    uuid_str = app.get("app_uuid")
+    updates = {}
+    if getattr(args, "name", None):
+        updates["app_name"] = args.name.strip()
+        updates["app_slug"] = re.sub(r'[^a-z0-9]', '-', args.name.lower()).strip('-')
+    if getattr(args, "desc", None) is not None:
+        updates["app_description"] = args.desc.strip()
+    if getattr(args, "image", None) is not None:
+        updates["app_featured_img"] = args.image.strip()
+    if getattr(args, "entry", None):
+        src = Path(args.entry)
+        if not src.exists():
+            print(f"Error: entry file not found: {src}")
+            return
+        app_dir = Path(get_live_apps_dir()) / uuid_str
+        app_dir.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, app_dir / src.name)
+        updates["app_entry_file"] = src.name
+    if updates:
+        if db.update_record("StandaloneApp", "app_uuid", uuid_str, updates):
+            print(f"[✓] App updated: {uuid_str}")
+            if getattr(args, "publish", False):
+                cmd_publish(argparse.Namespace(deploy=False, project=None))
+        else:
+            print(f"[!] Failed to update app: {uuid_str}")
+    else:
+        print("No updates specified.")
+
+def cmd_app_info(args):
+    db = get_db()
+    target = args.uuid.strip()
+    app = next((a for a in db.get_records("StandaloneApp") if a.get("app_uuid") == target or a.get("app_slug") == target), None)
+    if not app:
+        print(f"App not found: {target}")
+        return
+    uuid_str = app.get("app_uuid")
+    print(f"Standalone App Details:")
+    print(f"  UUID:             {uuid_str}")
+    print(f"  Name:             {app.get('app_name')}")
+    print(f"  Slug:             {app.get('app_slug')}")
+    print(f"  Description:      {app.get('app_description') or '(none)'}")
+    print(f"  Entry File:       {app.get('app_entry_file')}")
+    print(f"  Featured Image:   {app.get('app_featured_img') or '(none)'}")
+    app_dir = Path(get_live_apps_dir()) / uuid_str
+    print(f"  Directory:        {app_dir} ({'exists' if app_dir.exists() else 'missing'})")
+    linking = [p for p in db.get_records("PageRecord") if p.get("page_type") == "app" and (uuid_str in str(p.get("page_external_url", "")) or app.get("app_slug", "") in str(p.get("page_slug", "")))]
+    print(f"  Linked Pages ({len(linking)}):")
+    for lp in linking:
+        print(f"    - [{lp.get('page_uuid')}] {lp.get('page_title')} ({lp.get('page_slug')})")
+
 # Bootstrap data that the live site requires to function.
 # Matches BEJSON_CMS_System.py's ensure_uncategorized_exists() and the
 # default SiteConfig keys expected by Publisher + Admin UI.
@@ -1358,7 +1605,13 @@ def cmd_reset(args):
     print("Step 1/3: Taking mandatory safety backup before wiping...")
     cmd_backup(argparse.Namespace(dir=os.path.join(storage_root, "exports")))
 
-    # Step 2: wipe live data directories
+    # Step 2: snapshot live schema blueprint BEFORE wiping (anti-regression guard)
+    web_dir = str(SCRIPT_PATH / "web")
+    if web_dir not in sys.path:
+        sys.path.insert(0, web_dir)
+    from domain.dom_schema_blueprint import snapshot_live_schema_to_blueprint, verify_reset_schema_parity
+    pre_wipe_blueprint = snapshot_live_schema_to_blueprint()
+
     print()
     print("Step 2/3: Wiping live data...")
     for sub in _LIVE_BACKUP_DIRS:
@@ -1381,7 +1634,9 @@ def cmd_reset(args):
     os.makedirs(site_master_dir, exist_ok=True)
     os.makedirs(os.path.join(mfdb_root, "pages_db"), exist_ok=True)
     os.makedirs(os.path.join(mfdb_root, "assets"), exist_ok=True)
+    os.makedirs(os.path.join(mfdb_root, "assets", "_thumbs"), exist_ok=True)
     os.makedirs(os.path.join(mfdb_root, "standalone_apps"), exist_ok=True)
+    os.makedirs(os.path.join(storage_root, "builds"), exist_ok=True)
 
     # Step 3: bootstrap minimum schema
     print()
@@ -1389,14 +1644,27 @@ def cmd_reset(args):
     web_dir = str(SCRIPT_PATH / "web")
     if web_dir not in sys.path:
         sys.path.insert(0, web_dir)
-    import BEJSON_CMS_System
-    BEJSON_CMS_System.init_master_db()
-    BEJSON_CMS_System._migrate_db()
+    from services.svc_system_lifecycle import (
+        init_master_db,
+        migrate_db,
+        ensure_uncategorized_category,
+        seed_default_site_config,
+        seed_default_brand_and_author,
+    )
+    init_master_db()
+    migrate_db()
+    ensure_uncategorized_category()
+    seed_default_site_config()
+    seed_default_brand_and_author()
     try:
         from lib_bejson_CMS_bks_blog_jobs import cms_bks_bootstrap
         cms_bks_bootstrap(SCRIPT_PATH.parent)
     except Exception:
         pass
+    parity_issues = verify_reset_schema_parity(pre_wipe_blueprint)
+    if parity_issues:
+        print(f"WARNING: Schema parity issues detected after reset: {parity_issues}")
+    snapshot_live_schema_to_blueprint()
     db = get_db()
     _bootstrap_live_schema(db)
 
@@ -1485,13 +1753,22 @@ def cmd_config_delete(args):
     else:
         print(f"Config key not found: {args.key}")
 
+def cmd_config_get(args):
+    db = get_db()
+    recs = db.get_records("SiteConfig")
+    entry = next((r for r in recs if r.get("sys_key") == args.key), None)
+    if entry:
+        print(f"{entry.get('sys_key')}: {entry.get('sys_value')}")
+    else:
+        print(f"Config key not found: {args.key}")
+
 def cmd_serve(args):
     scripts = {
         "cms": "BEJSON_CMS_Admin.py",
         "editor": "BEJSON_CMS_PageEditor.py",
         "editorv2": "BEJSON_CMS_PageEditorV2.py",
         "profiles": "BEJSON_CMS_ProfileManager.py",
-        "publisher": "BEJSON_CMS_Publisher.py"
+        "publisher": "BEJSON_CMS_Admin.py"
     }
     script_name = scripts.get(args.service)
     script_path = SCRIPT_PATH / "web" / script_name
@@ -1619,8 +1896,8 @@ def cmd_job_approve(args):
     if getattr(args, "publish", False):
         try:
             sys.path.insert(0, str(SCRIPT_PATH / "web"))
-            import BEJSON_CMS_Publisher as Publisher
-            Publisher._execute()
+            from services.svc_site_builder import SiteBuildManager as _SiteBuildManager
+            _SiteBuildManager().run_build()
             res["published"] = True
         except Exception as pub_err:
             res["publish_error"] = str(pub_err)
@@ -1653,7 +1930,7 @@ def _read_project_meta_doc(page_uuid):
     try:
         with open(content_file, "r", encoding="utf-8") as file_handle:
             doc = json.load(file_handle)
-        field_map = Core.bejson_core_get_field_map(doc)
+        field_map = BEJSONCore.bejson_core_get_field_map(doc)
         idx_parent = field_map.get("Record_Type_Parent", 0)
         idx_html = field_map.get("html_body", -1)
         for row in doc.get("Values", []):
@@ -1825,6 +2102,72 @@ def cmd_project_add_featured_link(args):
         cmd_publish(argparse.Namespace(deploy=False, project=None))
 
 
+def cmd_project_delete(args):
+    db = get_db()
+    target = args.uuid.strip()
+    page = next((p for p in db.get_records("PageRecord") if (p.get("page_uuid") == target or p.get("page_slug") == target) and p.get("page_type") == "project"), None)
+    if not page:
+        print(f"[!] Project page not found: {target}")
+        return
+    uuid_str = page.get("page_uuid")
+    title = page.get("page_title", "")
+    slug = page.get("page_slug", "")
+    if db.delete_record("PageRecord", "page_uuid", uuid_str):
+        pfile = os.path.join(get_pages_db_dir(), f"{uuid_str}.json")
+        if os.path.exists(pfile):
+            os.remove(pfile)
+        if slug:
+            build_dir = Path(get_live_storage_root()) / "builds" / "projects" / slug
+            if build_dir.exists() and build_dir.is_dir():
+                shutil.rmtree(build_dir, ignore_errors=True)
+        print(f"[✓] Deleted project page '{title}' ({uuid_str})")
+        if getattr(args, "publish", False):
+            cmd_publish(argparse.Namespace(deploy=False, project=None))
+    else:
+        print(f"[!] Failed to delete project page: {uuid_str}")
+
+
+def cmd_project_info(args):
+    db = get_db()
+    target = args.uuid.strip()
+    page = next((p for p in db.get_records("PageRecord") if (p.get("page_uuid") == target or p.get("page_slug") == target) and p.get("page_type") == "project"), None)
+    if not page:
+        print(f"[!] Project page not found: {target}")
+        return
+    uuid_str = page.get("page_uuid")
+    meta = _read_project_meta_doc(uuid_str)
+    print(f"Project Details & Metadata:")
+    print(f"  UUID:             {uuid_str}")
+    print(f"  Title:            {page.get('page_title')}")
+    print(f"  Slug:             {page.get('page_slug')}")
+    print(f"  Category:         {page.get('page_cat_name')}")
+    print(f"  Author:           {page.get('page_author_name')}")
+    print(f"  Created:          {page.get('page_created_at')}")
+    print(f"  Featured Image:   {page.get('page_featured_img') or '(none)'}")
+    print(f"  Featured Video:   {page.get('page_featured_video_url') or '(none)'}")
+    print(f"  GitHub URL:       {meta.get('project_github_url') or '(none)'}")
+    print(f"  Gemini Notepad:   {meta.get('project_gemini_notepad_url') or '(none)'}")
+    print(f"  BEJSON Era:       {meta.get('project_bejson_era') or '(none)'}")
+    feat_links = [l.strip() for l in (meta.get("project_featured_links") or "").splitlines() if l.strip()]
+    print(f"  Featured Links ({len(feat_links)}):")
+    for fl in feat_links:
+        print(f"    - {fl}")
+    yt_links = [l.strip() for l in (meta.get("project_youtube_links") or "").splitlines() if l.strip()]
+    print(f"  YouTube Links ({len(yt_links)}):")
+    for yl in yt_links:
+        print(f"    - {yl}")
+    asset_links = [l.strip() for l in (meta.get("project_asset_links") or "").splitlines() if l.strip()]
+    print(f"  Asset Links ({len(asset_links)}):")
+    for al in asset_links:
+        print(f"    - {al}")
+    body = meta.get("html_body") or ""
+    print(f"  Body Size:        {len(body)} chars ({len(body.splitlines())} lines)")
+    snippet = body.strip()[:180].replace("\n", " ")
+    if len(body) > 180:
+        snippet += "..."
+    print(f"  Preview:          {snippet}")
+
+
 def main():
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     parser = argparse.ArgumentParser(description=f"BEJSON_CMS CLI Toolkit v{VERSION}")
@@ -1933,6 +2276,9 @@ def main():
 
     page_sub.add_parser("list", help="List pages")
 
+    p_pinfo = page_sub.add_parser("info", help="Show page details, metadata, and preview")
+    p_pinfo.add_argument("uuid", help="Page UUID or slug")
+
     # BKS-1 Standardized 4-Part Blog Post Job Management
     p_job = subparsers.add_parser("job", help="BKS-1 Standardized 4-Part Blog Post Job operations (CLI_AI 48)")
     job_sub = p_job.add_subparsers(dest="op")
@@ -1989,6 +2335,9 @@ def main():
     
     author_sub.add_parser("list", help="List authors")
 
+    p_ainfo = author_sub.add_parser("info", help="Show author details and page list")
+    p_ainfo.add_argument("name", help="Author name")
+
     # Category Management
     p_cat = subparsers.add_parser("category", help="Category operations")
     cat_sub = p_cat.add_subparsers(dest="op")
@@ -2009,6 +2358,9 @@ def main():
     
     cat_sub.add_parser("list", help="List categories")
 
+    p_cinfo = cat_sub.add_parser("info", help="Show category details and page list")
+    p_cinfo.add_argument("name", help="Category name or slug")
+
     # NavLink Management
     p_nav = subparsers.add_parser("navlink", help="Navigation link operations")
     nav_sub = p_nav.add_subparsers(dest="op")
@@ -2017,11 +2369,20 @@ def main():
     p_nadd.add_argument("label", help="Link label")
     p_nadd.add_argument("url", help="Link URL")
     p_nadd.add_argument("--order", type=int, default=0, help="Display order")
+
+    p_navupd = nav_sub.add_parser("update", help="Update a navigation link")
+    p_navupd.add_argument("label", help="Existing nav link display label")
+    p_navupd.add_argument("--new-label", help="Updated display label")
+    p_navupd.add_argument("--url", help="Updated target URL")
+    p_navupd.add_argument("--publish", action="store_true", help="Trigger static republish after update")
     
     p_ndel = nav_sub.add_parser("delete", help="Delete a nav link")
     p_ndel.add_argument("label", help="Link label")
     
     nav_sub.add_parser("list", help="List nav links")
+
+    p_navinfo = nav_sub.add_parser("info", help="Show navigation link details")
+    p_navinfo.add_argument("label", help="Nav link display label")
 
     # Ad Management
     p_ad = subparsers.add_parser("ad", help="Advertisement operations")
@@ -2090,6 +2451,17 @@ def main():
     
     app_sub.add_parser("list", help="List apps")
 
+    p_apupd = app_sub.add_parser("update", help="Update a standalone app")
+    p_apupd.add_argument("uuid", help="App UUID or slug")
+    p_apupd.add_argument("--name", help="App name")
+    p_apupd.add_argument("--desc", help="Description")
+    p_apupd.add_argument("--image", help="Featured image URL/filename")
+    p_apupd.add_argument("--entry", help="New entry file path")
+    p_apupd.add_argument("--publish", action="store_true", help="Trigger static republish after update")
+
+    p_apinfo = app_sub.add_parser("info", help="Show standalone app details")
+    p_apinfo.add_argument("uuid", help="App UUID or slug")
+
     # Config Management
     p_config = subparsers.add_parser("config", help="Configuration operations")
     config_sub = p_config.add_subparsers(dest="op")
@@ -2100,6 +2472,9 @@ def main():
     p_cset.add_argument("--desc", help="Config description")
     
     config_sub.add_parser("list", help="List configs")
+
+    p_cget = config_sub.add_parser("get", help="Get a specific config value")
+    p_cget.add_argument("key", help="Config key")
 
     p_cdel = config_sub.add_parser("delete", help="Delete a config value")
     p_cdel.add_argument("key", help="Config key")
@@ -2187,6 +2562,13 @@ def main():
     p_proj_fl.add_argument("url", help="Target URL")
     p_proj_fl.add_argument("--publish", action="store_true", help="Trigger static publish after adding link")
 
+    p_proj_del = proj_sub.add_parser("delete", help="Delete a project page")
+    p_proj_del.add_argument("uuid", help="Project page UUID or slug")
+    p_proj_del.add_argument("--publish", action="store_true", help="Trigger static publish after deletion")
+
+    p_proj_info = proj_sub.add_parser("info", help="Show project page details and metadata")
+    p_proj_info.add_argument("uuid", help="Project page UUID or slug")
+
     # Static Publish
     p_pub = subparsers.add_parser("publish", help="Compile and publish static site to storage/builds")
     p_pub.add_argument("--deploy", action="store_true", help="Deploy immediately to Cloudflare Pages after compilation")
@@ -2213,17 +2595,18 @@ def main():
         "publish": cmd_publish,
         "deploy-cf": cmd_deploy_cf,
         "quick-post": cmd_quick_post,
-        "project": lambda a: {"list": cmd_project_list, "add": cmd_project_add, "update": cmd_project_update, "add-featured-link": cmd_project_add_featured_link}.get(a.op, lambda _: p_proj.print_help())(a) if a.op else p_proj.print_help(),
-        "page": lambda a: {"add": cmd_page_add, "append": cmd_page_append, "update": cmd_page_update, "delete": cmd_page_delete, "set-author": cmd_page_set_author, "import": cmd_page_import, "md-import": cmd_page_md_import, "feed-image": cmd_page_feed_image, "list": lambda _: cmd_db_list(argparse.Namespace(entity="pages", filter=None))}.get(a.op, lambda _: p_page.print_help())(a) if a.op else p_page.print_help(),
+        "project": lambda a: {"list": cmd_project_list, "add": cmd_project_add, "update": cmd_project_update, "add-featured-link": cmd_project_add_featured_link, "delete": cmd_project_delete, "info": cmd_project_info, "get": cmd_project_info}.get(a.op, lambda _: p_proj.print_help())(a) if a.op else p_proj.print_help(),
+        "page": lambda a: {"add": cmd_page_add, "append": cmd_page_append, "update": cmd_page_update, "delete": cmd_page_delete, "set-author": cmd_page_set_author, "import": cmd_page_import, "md-import": cmd_page_md_import, "feed-image": cmd_page_feed_image, "list": lambda _: cmd_db_list(argparse.Namespace(entity="pages", filter=None)), "info": cmd_page_info, "get": cmd_page_info}.get(a.op, lambda _: p_page.print_help())(a) if a.op else p_page.print_help(),
         "job": lambda a: {"templates": cmd_job_templates, "list": cmd_job_list, "create": cmd_job_create, "run": cmd_job_run, "merge": cmd_job_merge, "approve": cmd_job_approve}.get(a.op, lambda _: p_job.print_help())(a) if a.op else p_job.print_help(),
-        "author": lambda a: {"add": cmd_author_add, "update": cmd_author_update, "delete": cmd_author_delete, "list": cmd_author_list}.get(a.op, lambda _: p_author.print_help())(a) if a.op else p_author.print_help(),
-        "category": lambda a: {"add": cmd_category_add, "update": cmd_category_update, "delete": cmd_category_delete, "list": cmd_category_list}.get(a.op, lambda _: p_cat.print_help())(a) if a.op else p_cat.print_help(),
-        "navlink": lambda a: {"add": cmd_nav_add, "delete": cmd_nav_delete, "list": cmd_nav_list}.get(a.op, lambda _: p_nav.print_help())(a) if a.op else p_nav.print_help(),
+        "author": lambda a: {"add": cmd_author_add, "update": cmd_author_update, "delete": cmd_author_delete, "list": cmd_author_list, "info": cmd_author_info, "get": cmd_author_info}.get(a.op, lambda _: p_author.print_help())(a) if a.op else p_author.print_help(),
+        "category": lambda a: {"add": cmd_category_add, "update": cmd_category_update, "delete": cmd_category_delete, "list": cmd_category_list, "info": cmd_category_info, "get": cmd_category_info}.get(a.op, lambda _: p_cat.print_help())(a) if a.op else p_cat.print_help(),
+        "navlink": lambda a: {"add": cmd_nav_add, "update": cmd_nav_update, "delete": cmd_nav_delete, "list": cmd_nav_list, "info": cmd_nav_info, "get": cmd_nav_info}.get(a.op, lambda _: p_nav.print_help())(a) if a.op else p_nav.print_help(),
         "ad": lambda a: {"add": cmd_ad_add, "update": cmd_ad_update, "delete": cmd_ad_delete, "list": cmd_ad_list}.get(a.op, lambda _: p_ad.print_help())(a) if a.op else p_ad.print_help(),
         "asset": lambda a: {"add": cmd_asset_add, "delete": cmd_asset_delete, "optimize": cmd_asset_optimize, "list": lambda _: cmd_db_list(argparse.Namespace(entity="assets", filter=None)), "add-external": cmd_asset_add_external, "delete-external": cmd_asset_delete_external, "list-external": cmd_asset_list_external}.get(a.op, lambda _: p_asset.print_help())(a) if a.op else p_asset.print_help(),
         "diagram": lambda a: {"validate": cmd_diagram_validate, "import": cmd_diagram_import, "list": cmd_diagram_list}.get(a.op, lambda _: p_diag.print_help())(a) if a.op else p_diag.print_help(),
-        "app": lambda a: {"add": cmd_app_add, "delete": cmd_app_delete, "list": cmd_app_list}.get(a.op, lambda _: p_app.print_help())(a) if a.op else p_app.print_help(),
-        "config": lambda a: {"set": cmd_config_set, "list": cmd_config_list, "delete": cmd_config_delete}.get(a.op, lambda _: p_config.print_help())(a) if a.op else p_config.print_help(),
+        "app": lambda a: {"add": cmd_app_add, "update": cmd_app_update, "delete": cmd_app_delete, "list": cmd_app_list, "info": cmd_app_info, "get": cmd_app_info}.get(a.op, lambda _: p_app.print_help())(a) if a.op else p_app.print_help(),
+        "config": lambda a: {"set": cmd_config_set, "get": cmd_config_get, "list": cmd_config_list, "delete": cmd_config_delete}.get(a.op, lambda _: p_config.print_help())(a) if a.op else p_config.print_help(),
+
         "serve": cmd_serve,
         "db": lambda a: cmd_db_list(a) if a.op == "list" else p_db.print_help()
     }

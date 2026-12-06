@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BEJSON 104 Core Polyglot Guide Part 1 | boehnenelton2024</title>
+    <meta name="description" content="[LEETHAXOR69 ROOT ACCESS GRANTED] What's up script-kiddies and single-language fanboys. You think you're hot stuff because you know how to write a Python script? Real software architects don't live in...">
+    <meta name="author" content="Leethaxor69">
+    <meta property="og:title" content="BEJSON 104 Core Polyglot Guide Part 1">
+    <meta property="og:description" content="[LEETHAXOR69 ROOT ACCESS GRANTED] What's up script-kiddies and single-language fanboys. You think you're hot stuff because you know how to write a Python script? Real software architects don't live in...">
+    <meta property="og:image" content="https://boehnenelton2024.pages.dev/assets/polyglot_part_1_hero.webp">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://boehnenelton2024.pages.dev/blog/bejson/polyglot-part-1-bejson-104-core-across-python-js-ts-and-bash/index.html">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Source+Code+Pro&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="nav-wrap">
+                <a href="../../../index.html" class="logo">boehnenelton2024</a>
+                <nav>
+                    <ul class="nav-menu" id="main-nav">
+                        <li><a href="../../../index.html">Home</a></li>
+                        <li class="nav-dropdown">
+                            <a href="#" onclick="return toggleNavDropdown(this, event);">Categories <span class="chevron">▼</span></a>
+                            <ul class="dropdown-content">
+                                <li><a href="../../../category/uncategorized/index.html">Uncategorized</a></li><li><a href="../../../category/bejson/index.html">BEJSON</a></li><li><a href="../../../category/projects/index.html">Projects</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-dropdown">
+                            <a href="#" onclick="return toggleNavDropdown(this, event);">Applications <span class="chevron">▼</span></a>
+                            <ul class="dropdown-content">
+                                <li><a href="../../../apps/index.html">All Applications</a></li><li><a href="../../../apps/bejson-web-editor/BEJSON_Editor_JS.html">BEJSON Web Editor</a></li><li><a href="../../../apps/bejson-benchmark-suite/BEJSON_Interactive_Benchmark_Suite.html">BEJSON Benchmark Suite</a></li><li><a href="../../../apps/sword-slasher--shadow-link-s-awakening/standalone-game.html">Sword Slasher: Shadow Link&#x27;s Awakening</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-dropdown">
+                            <a href="#" onclick="return toggleNavDropdown(this, event);">Projects <span class="chevron">▼</span></a>
+                            <ul class="dropdown-content">
+                                <li><a href="../../../projects/index.html">All Projects</a></li><li><a href="../../../projects/shadow-link-awakening/index.html">Shadow Link&#x27;s Awakening</a></li><li><a href="../../../projects/bejson-104/index.html">BEJSON_104 (Libraries_104)</a></li><li><a href="../../../projects/bejson-105/index.html">BEJSON_105 (Libraries_105)</a></li>
+                            </ul>
+                        </li>
+                        <li><a href='../../../page/bejson/bejson-mfdb-crash-course-23/index.html'>Crash Course 23</a></li><li><a href='../../../page/projects/github/index.html'>GitHub</a></li>
+                    </ul>
+                </nav>
+                <button class="mobile-menu-toggle" onclick="toggleMenu()">&#9776;</button>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container main-layout">
+        <main class="main-content">
+            <nav class="site-breadcrumbs" aria-label="Breadcrumb"><a href="../../../index.html" class="crumb-link">Home</a><span class="crumb-sep" aria-hidden="true">/</span><a href="../../../index.html" class="crumb-link">Posts</a><span class="crumb-sep" aria-hidden="true">/</span><a href="../../../category/bejson/index.html" class="crumb-link">BEJSON</a><span class="crumb-sep" aria-hidden="true">/</span><span class="crumb-current" aria-current="page">BEJSON 104 Core Polyglot Guide Part 1</span></nav>
+            <article>
+    <header class="article-header">
+        <div class="article-meta">BEJSON &bull; 2026-11-06 • Leethaxor69</div>
+        <h1 class="article-title">BEJSON 104 Core Polyglot Guide Part 1</h1>
+    </header>
+    <img src='../../../assets/polyglot_part_1_hero.webp' class='article-featured-image'>
+<nav class="project-link-strip" aria-label="Linked Project Resources" style="display:flex;flex-wrap:nowrap;align-items:center;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:8px 2px 10px;margin:0 0 22px;border-bottom:1px solid var(--border-color,#E5E5E5);"><span style="flex:0 0 auto;white-space:nowrap;padding:5px 9px;border-radius:4px;background:var(--badge-bg,#FFFFFF);color:var(--badge-fg,#DE2626);border:1px solid var(--badge-border,transparent);font-family:monospace;font-size:0.74rem;font-weight:700;">BEJSON 104</span><a href="../../../projects/bejson-104/index.html" style="flex:0 0 auto;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:3px;background:var(--badge-bg,#FFFFFF);color:var(--badge-fg,#DE2626);border:1px solid var(--badge-border,transparent);text-decoration:none;font-size:0.78rem;font-weight:700;">&#128736; BEJSON_104 (Libraries_104)</a><a href="https://github.com/boehnenelton/BEJSON_104-Libraries" target="_blank" rel="noopener noreferrer" style="flex:0 0 auto;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:3px;background:var(--bg-card,#F4F4F4);color:var(--text-color,#111111);border:1px solid var(--border-color,#DDDDDD);text-decoration:none;font-size:0.78rem;font-weight:600;">&#128187; GitHub</a><a href="https://boehnenelton2024.pages.dev/apps/bejson-benchmark-suite/BEJSON_Interactive_Benchmark_Suite.html" target="_blank" rel="noopener noreferrer" style="flex:0 0 auto;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:3px;background:var(--bg-card,#F4F4F4);color:var(--primary-color,#DE2626);border:1px solid var(--primary-color,#DE2626);text-decoration:none;font-size:0.78rem;font-weight:600;">&#11088; BEJSON Benchmark Suite</a></nav>
+    
+    <div class="article-body"><div class="bejson-cms-article">
+<div class="callout callout-important">
+<p><strong>[LEETHAXOR69 ROOT ACCESS GRANTED]</strong> What's up script-kiddies and single-language fanboys. You think you're hot stuff because you know how to write a Python script? Real software architects don't live in a single-language silo. When you build distributed infrastructures, bash scripts talk to Node microservices, Python daemons crunch backend data, and TypeScript frontends render state. If your serialization format behaves differently across languages, your distributed cluster goes down in flames. Today, we dissect the crown jewel: <strong>Elton Boehnen's 104 Core Polyglot Parity Family (<code>libraries_104</code>)</strong>. Four runtimes — <strong>Python, JavaScript, TypeScript, Bash</strong> — running with 100% byte-for-byte behavioral parity, zero external dependencies, and atomic Linux guarantees. Let's pwn.</p>
+
+<div class="behtml-featured-header" style="text-align: center; margin: 36px 0;">
+  <img src="/assets/polyglot_part_1_slide_diff.webp" alt="Polyglot 104 Runtime Parity Matrix Slide" style="max-width: 100%; height: auto; border: 1px solid #DE2626; border-radius: 0px; box-shadow: 0 6px 28px rgba(222,38,38,0.25);" />
+  <div style="font-size: 11px; font-family: monospace; color: #71717A; margin-top: 8px; letter-spacing: 1px;">CANONICAL BEJSON SLIDE ARCHITECTURE · POLYGLOT 104 RUNTIME PARITY MATRIX SLIDE</div>
+</div>
+
+
+</div>
+
+<h2>Table of Contents</h2>
+<ol>
+  <li><a href="#chapter-1">Chapter 1: The Polyglot Parity Architecture — 4 Runtimes, 1 Immutable Spec</a></li>
+  <li><a href="#chapter-2">Chapter 2: Subsystem A (<code>bejson_core</code>) — Memory I/O, Atomic Swaps &amp; Vector Mutations</a></li>
+  <li><a href="#chapter-3">Chapter 3: Subsystem B — The O(1) Field-Map Cache &amp; Boundary Sanitization Engine</a></li>
+  <li><a href="#chapter-4">Chapter 4: Subsystem C (<code>bejson_validator</code>) — 20-Point Deterministic Stage Gates &amp; Error Registry</a></li>
+  <li><a href="#chapter-5">Chapter 5: Subsystem D (<code>mfdb_core</code>) — Multi-File Database Federation Engine</a></li>
+  <li><a href="#chapter-6">Chapter 6: Subsystem E (<code>bejson_core_nesting</code>) — In-Cell Hierarchical Nesting &amp; Dotted Queries</a></li>
+  <li><a href="#chapter-7">Chapter 7: Subsystems F &amp; G — Chunking Archives, PathGuard Defense &amp; Transaction Journals</a></li>
+  <li><a href="#chapter-8">Chapter 8: Subsystems H &amp; I — The 4-Language API Parity Matrix &amp; Token Economics</a></li>
+</ol>
+<hr>
+
+</div>
+<section id="chapter-1">
+<h2>Chapter 1: The Polyglot Parity Architecture — 4 Runtimes, 1 Immutable Spec</h2>
+
+<p>Ayo noobs, look at the disaster that is modern enterprise software. Company A writes their backend ingestion in Python, their microservices in Node.js, their frontend in TypeScript, and their infrastructure deployment in Bash. What happens? Python dumps an object, JavaScript parses it with dynamic key coercion, TypeScript complains about untyped properties, and the Bash script mangles quotes with <code>sed</code> and <code>awk</code> until production crashes at 3:00 AM. Total amateur hour.</p>
+
+<p>If your serialization format doesn't have <strong>100% strict cross-language behavioral parity</strong>, your distributed architecture is built on sand. That is the exact engineering challenge Elton Boehnen solved with the <strong>BEJSON 104 Core Polyglot Parity Family (<code>libraries_104</code>)</strong>.</p>
+
+<h3>The Four Runtimes of the Apocalypse</h3>
+<p>The Core family is not a set of loose translations. It is an identical, synchronized engine implemented natively in four primary language environments:</p>
+<ol>
+  <li><strong>Python (<code>Lib_PY/Core</code>):</strong> The reference engine. 100% zero-dependency Python standard library (<code>json</code>, <code>os</code>, <code>sys</code>, <code>pathlib</code>, <code>hashlib</code>, <code>typing</code>). Pure POSIX compliance, executed across standard Linux and Android Termux ARM64.</li>
+  <li><strong>JavaScript (<code>Lib_JS/Core</code>):</strong> CommonJS / Node.js 18+ runtime. Zero npm dependencies. Implements identical memory caching, validation algorithms, and atomic write pipelines.</li>
+  <li><strong>TypeScript (<code>Lib_TS/Core</code>):</strong> Type-safe implementation featuring strict interfaces (<code>BEJSONDocument</code>, <code>FieldDefinition</code>, <code>ValidationReport</code>). Provides compile-time contract enforcement while maintaining identical runtime behavior.</li>
+  <li><strong>Bash / Shell (<code>Lib_SH/Core</code>):</strong> The sysadmin's dream. Pure POSIX shell functions leveraging standard core utilities (<code>jq</code>, <code>sed</code>, <code>grep</code>, <code>awk</code>). Allows low-level daemon automation without requiring Python or Node runtimes!</li>
+</ol>
+
+<h3>The Zero-Dependency POSIX Law</h3>
+<p>Notice what all four runtimes share: <strong>ZERO EXTERNAL DEPENDENCIES</strong>. There are no <code>pip install</code> requirements, no <code>node_modules</code> folders with 40,000 untrusted third-party dependencies, and no compiled C-libraries. You can clone <code>libraries_104</code> onto an air-gapped server, a minimal Docker container, or an Android phone in Termux, and the entire database engine bootstraps in under 5 milliseconds. That's real engineering.</p>
+
+<div class="callout callout-tip">
+<p><strong>The Universal Conformance Harness:</strong> How do we prove parity? The ecosystem maintains an automated conformance test harness under <code>dev/conformance/</code>. A single master test corpus generates 82 single-document validation tests, 98 MFDB multi-file database suites, and 11 foreign-key audit suites. Every test case is replayed identically through Python, JS, TS, and Bash. The result across all engines? <strong>0 behavioral differences</strong>. The same error codes (<code>[1]</code> through <code>[159]</code>), the same boundary gates, and the same verdicts everywhere.</p>
+</div>
+</section>
+<hr>
+
+
+<section id="chapter-2">
+<h2>Chapter 2: Subsystem A (<code>bejson_core</code>) — Memory I/O, Atomic Swaps &amp; Vector Mutations</h2>
+
+<p>Every database engine lives or dies by its low-level memory primitives. If your I/O layer corrupts memory buffers or writes partial files to disk during an unexpected reboot, everything upstream dies. In the 104 Core family, all low-level memory allocation, file parsing, vector manipulation, and atomic commits are governed by <strong>Subsystem A: <code>bejson_core</code></strong>.</p>
+
+<h3>Core Functional Primitives</h3>
+<p>Whether you are calling Python (<code>lib_bejson_Core_bejson_core.py</code>), JavaScript (<code>lib_bejson_Core_bejson_core.js</code>), TypeScript (<code>lib_bejson_Core_bejson_core.ts</code>), or Bash (<code>lib_bejson_Core_bejson_core.sh</code>), you have access to the exact same operational verbs:</p>
+
+<ul>
+  <li><code>bejson_core_load_file(path)</code>: Reads UTF-8 bytes from disk, parses JSON syntax, audits root dictionary bounds, and primes the in-memory field-map cache.</li>
+  <li><code>bejson_core_parse_bejson(str)</code>: Parses an in-memory string payload into a live BEJSON document structure.</li>
+  <li><code>bejson_core_insert_record(doc, values)</code>: Validates that <code>len(values) == len(Fields)</code> <em>before</em> mutating memory. Appends the row vector to <code>Values</code>. Returns the new total row count.</li>
+  <li><code>bejson_core_update_record(doc, row_idx, values)</code>: Verifies zero-based bounds (bash \le 	ext{row\_idx} < 	ext{len(Values)}$), audits vector length parity, and updates the row in-place.</li>
+  <li><code>bejson_core_delete_record(doc, row_idx)</code>: Safely removes the target row vector from the <code>Values</code> matrix.</li>
+  <li><code>bejson_core_find_records(doc, field_name, value)</code>: Fast query routine utilizing the (1)$ field-map cache to return all matching <code>(row_index, row_values)</code> tuples.</li>
+</ul>
+
+<h3>The Two-Phase Atomic Persistence Protocol</h3>
+<p>Skids use <code>open(path, 'w').write()</code>. Real hackers know that writing directly to an active file on disk is an invitation for disaster. If the process is killed mid-write, or Termux runs out of battery, your database file is truncated to 0 bytes and destroyed forever.</p>
+
+<p>Every core runtime strictly enforces <strong>Two-Phase POSIX Atomic Persistence</strong>:</p>
+<pre><code class="language-text">[In-Memory Document]
+         &boxv;
+         &dtrif;
+1. Strip runtime memory keys ('_bejson_field_map')
+         &boxv;
+         &dtrif;
+2. Write serialized JSON to staging file (&lt;target&gt;.tmp)
+         &boxv;
+         &dtrif;
+3. Flush OS Kernel Buffers (fsync)
+         &boxv;
+         &dtrif;
+4. Atomic POSIX Filesystem Replace (os.replace / rename)
+         &boxv;
+         &dtrif;
+[Final Target File on Disk] (Zero partial write risk!)</code></pre>
+
+<p>Because POSIX <code>rename()</code> is atomic at the filesystem inode level, the switch happens instantaneously. Readers either see the complete previous version or the complete new version. Zero partial writes, zero corrupt states.</p>
+</section>
+<hr>
+
+
+<section id="chapter-3">
+<h2>Chapter 3: Subsystem B — The O(1) Field-Map Cache &amp; Boundary Sanitization Engine</h2>
+
+<p>Here is where amateur coders write software that chokes on large datasets. Suppose you have a table with 50,000 rows and 20 columns. An amateur writes a helper function that loops through <code>Fields</code> to find the index of <code>"ip_address"</code> on every single row iteration. That’s <strong>1,000,000 string comparisons</strong> in Python or JavaScript just to read one column! Your CPU cache lines are constantly thrashing. Lmao.</p>
+
+<p>In the 104 Core family, this anti-pattern is eradicated at the engine level by <strong>Subsystem B: The O(1) Field-Map Cache</strong>.</p>
+
+<h3>How the Field-Map Cache Works</h3>
+<pre><code class="language-python">def bejson_core_get_field_map(document: dict) -> dict:
+    # 1. Check if cached map is already attached in memory:
+    if "_bejson_field_map" in document:
+        return document["_bejson_field_map"]
+        
+    # 2. Compile hash map: field_name -> column index
+    fields = document.get("Fields", [])
+    field_map = {field_def["name"]: idx for idx, field_def in enumerate(fields)}
+    
+    # 3. Cache directly on document object for subsequent lookups
+    document["_bejson_field_map"] = field_map
+    return field_map</code></pre>
+
+<p>When you call <code>bejson_core_get_field_map()</code>, the runtime compiles the field map once in (K)$ time and caches it in memory under the private key <code>_bejson_field_map</code>. Subsequent lookups in tight loops execute in guaranteed <strong>(1)$ constant time</strong>.</p>
+
+<h3>Automatic Invalidation via FNV-1a Hashing</h3>
+<p>What happens if your code adds or reorders columns in memory? If you kept reading with a stale cache, you'd corrupt data. The Core engine computes a 64-bit <strong>FNV-1a hash</strong> over the <code>Fields</code> schema structure. If the schema fingerprint mutates, the runtime automatically invalidates the old map and recompiles a fresh cache on the next access. Zero manual cache management required.</p>
+
+<h3>Boundary Sanitization Protocol (Policy &sect;10.9)</h3>
+<p>Raw data ingested from CSVs, external APIs, or user input is often dirty. The Core engine provides <code>bejson_core_sanitize_data()</code> as an automated sanitization gate:</p>
+<ol>
+  <li><strong>Key Sanitization:</strong> Strips trailing whitespace, non-printable ASCII bytes, and null characters from field names.</li>
+  <li><strong>Value Sanitization:</strong> Trims boundary whitespace from string cells unless explicitly preserved as raw code blocks.</li>
+  <li><strong>Ragged Row Normalization:</strong> Incomplete rows missing trailing columns are automatically padded with declared schema defaults or <code>null</code>, preventing array out-of-bounds crashes.</li>
+</ol>
+</section>
+<hr>
+
+
+<section id="chapter-4">
+<h2>Chapter 4: Subsystem C (<code>bejson_validator</code>) — 20-Point Deterministic Stage Gates &amp; Error Registry</h2>
+
+<p>You know what makes most database drivers unreliable? Vague error messages. You get a generic <code>"SyntaxError: Unexpected token at row 42"</code> and spend 3 hours guessing what field failed. In the BEJSON 104 Core family, validation is not an afterthought—it is a deterministic <strong>20-Point Stage-Gate Pipeline</strong> governed by <strong>Subsystem C: <code>bejson_validator</code></strong>.</p>
+
+<h3>The 5 Validation Stages</h3>
+<table class="table">
+  <thead>
+    <tr>
+      <th>Stage</th>
+      <th>Validation Scope</th>
+      <th>Engine Checks</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Stage 1</strong></td>
+      <td>File &amp; Syntax</td>
+      <td>Verifies file readability, permissions, and raw JSON parsing.</td>
+    </tr>
+    <tr>
+      <td><strong>Stage 2</strong></td>
+      <td>Identity Headers</td>
+      <td>Audits <code>Format == "BEJSON"</code>, <code>Format_Version</code> in (104, 104a, 104db), and <code>Format_Creator == "Elton Boehnen"</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>Stage 3</strong></td>
+      <td>Schema Structure</td>
+      <td>Checks that <code>Fields</code> is an array of objects, verifies name uniqueness, and bans duplicate columns.</td>
+    </tr>
+    <tr>
+      <td><strong>Stage 4</strong></td>
+      <td>Matrix Alignment</td>
+      <td>Audits <code>Values</code> as a 2D array, ensuring every row vector exactly matches <code>len(Fields)</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>Stage 5</strong></td>
+      <td>Primitive Typing</td>
+      <td>Offset-aware verification that each cell matches its declared type (<code>string</code>, <code>integer</code>, <code>number</code>, <code>boolean</code>, <code>array</code>, <code>object</code>).</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Master Core Error Code Registry (Codes 1&ndash;29)</h3>
+<p>Every failure maps to an exact integer code and symbolic token across all four language implementations:</p>
+
+<ul>
+  <li><strong>Code 1 (<code>E_FILE_NOT_FOUND</code>):</strong> Target file does not exist on disk or path traversal attempted.</li>
+  <li><strong>Code 2 (<code>E_JSON_PARSE_FAILED</code>):</strong> Malformed JSON syntax in source file.</li>
+  <li><strong>Code 3 / 4 (<code>E_MISSING_FORMAT</code> / <code>E_INVALID_FORMAT</code>):</strong> Missing or invalid <code>"Format"</code> key (must equal <code>"BEJSON"</code>).</li>
+  <li><strong>Code 5 / 6 (<code>E_MISSING_VERSION</code> / <code>E_INVALID_VERSION</code>):</strong> Version key missing or not in approved format list.</li>
+  <li><strong>Code 7 / 8 (<code>E_MISSING_CREATOR</code> / <code>E_INVALID_CREATOR</code>):</strong> Creator header missing or does not equal <code>"Elton Boehnen"</code>.</li>
+  <li><strong>Code 9 (<code>E_MISSING_RECORDS_TYPE</code>):</strong> Entity definition array missing or empty.</li>
+  <li><strong>Code 12 (<code>E_DUPLICATE_FIELD</code>):</strong> Duplicate column name declared in <code>Fields</code>.</li>
+  <li><strong>Code 16 (<code>E_ROW_LENGTH_MISMATCH</code>):</strong> Ragged row detected! Row element count deviates from <code>len(Fields)</code>.</li>
+  <li><strong>Code 17 (<code>E_CELL_TYPE_MISMATCH</code>):</strong> Cell value violates declared schema type (e.g. text passed in an integer column).</li>
+  <li><strong>Code 19 (<code>E_ATOMIC_WRITE_FAILED</code>):</strong> Disk full or permission denied during atomic staging swap.</li>
+</ul>
+
+<div class="callout callout-important">
+<p><strong>Stage-Gate Principle:</strong> In the BEJSON ecosystem, validators are hard security boundaries. A database file that emits an error code is rejected unconditionally before touching any operational state. No partial commits, no silent recovery guessing.</p>
+</div>
+</section>
+<hr>
+
+
+<section id="chapter-5">
+<h2>Chapter 5: Subsystem D (<code>mfdb_core</code>) — Multi-File Database Federation Engine</h2>
+
+<p>When you have 50 different data models (users, sessions, payments, articles, categories), stuffing them into one giant file is a terrible idea. In the 104 Core family, multi-file domain partitioning is coordinated by <strong>Subsystem D: <code>mfdb_core</code></strong> and audited by <code>mfdb_validator</code>.</p>
+
+<h3>The Architecture of an MFDB (v1.31 / v1.39)</h3>
+<p>An MFDB on disk is structured as an authoritative root manifest coordinating dense entity files:</p>
+<pre><code class="language-text">site_master/
+  104a.mfdb.bejson         &larr; Central Manifest (Format 104a)
+  data/
+    category.bejson        &larr; Entity File (Format 104, Dense)
+    pagerecord.bejson      &larr; Entity File (Format 104, Dense)
+    authorprofile.bejson   &larr; Entity File (Format 104, Dense)</code></pre>
+
+<ul>
+  <li><strong>Manifest Specification:</strong> Always named <code>104a.mfdb.bejson</code>. <code>Format_Version</code> is strictly <code>"104a"</code>, and <code>Records_Type</code> is strictly <code>["mfdb"]</code>. Mandatory headers include <code>MFDB_Version</code> and <code>DB_Name</code>.</li>
+  <li><strong>Dense Entity Files:</strong> Each entity file stores exactly one domain model. Unlike 104db, there is zero null-padding across entities. Data is dense, lean, and cache-friendly.</li>
+</ul>
+
+<h3>Bidirectional Hierarchy Resolution (The Anti-Orphan Invariant)</h3>
+<p>In traditional databases, deleting a table from your schema leaves stray data files rotting on disk. In MFDB, orphan files are physically impossible due to <strong>Bidirectional Hierarchy Resolution</strong>:</p>
+<ol>
+  <li>The manifest declares the entity with a relative path: <code>["Pages", "data/pages.bejson"]</code>.</li>
+  <li>The entity file in <code>data/pages.bejson</code> MUST contain a <code>Parent_Hierarchy</code> header pointing directly back to the manifest: <code>"Parent_Hierarchy": "../104a.mfdb.bejson"</code>.</li>
+  <li>The validator checks both directions. If the manifest lists a file that doesn't point back, OR if an entity file points to a manifest that doesn't list it, validation fails immediately with <strong>Code 38 (Bidirectional Path Mismatch)</strong> or <strong>Code 36 (Parent Hierarchy Unresolved)</strong>!</li>
+</ol>
+
+<h3>Master MFDB Error Codes (Codes 30&ndash;60)</h3>
+<ul>
+  <li><strong>Code 30 (<code>E_MFDB_MANIFEST_NOT_FOUND</code>):</strong> Root <code>104a.mfdb.bejson</code> is missing.</li>
+  <li><strong>Code 31 (<code>E_MFDB_MANIFEST_INVALID</code>):</strong> Manifest fails 104a schema validation.</li>
+  <li><strong>Code 32 / 33 (<code>E_MFDB_ENTITY_NOT_FOUND</code> / <code>E_MFDB_ENTITY_INVALID</code>):</strong> Entity file missing on disk or fails 104 validation.</li>
+  <li><strong>Code 34 (<code>E_MFDB_DUPLICATE_ENTITY</code>):</strong> Duplicate entity name declared in manifest.</li>
+  <li><strong>Code 35 (<code>E_MFDB_INVALID_ROLE</code>):</strong> <code>Network_Role</code> header must strictly be <code>"Master"</code>, <code>"Slave"</code>, or <code>"Standalone"</code>.</li>
+  <li><strong>Code 36 (<code>E_MFDB_PARENT_HIERARCHY_UNRESOLVED</code>):</strong> Entity's <code>Parent_Hierarchy</code> relative path is broken.</li>
+  <li><strong>Code 37 (<code>E_MFDB_CIRCULAR_HIERARCHY</code>):</strong> Circular parent-child containment detected across databases.</li>
+</ul>
+</section>
+<hr>
+
+
+<section id="chapter-6">
+<h2>Chapter 6: Subsystem E (<code>bejson_core_nesting</code>) — In-Cell Hierarchical Nesting &amp; Dotted Queries</h2>
+
+<p>Complex systems don't fit into flat 2D grids. When you model security access control lists (ACLs), container process trees, or compiler abstract syntax trees (ASTs), data is inherently hierarchical. In MongoDB or raw JSON, developers just dump arbitrary nested objects with zero schema contracts, creating an untyped nightmare.</p>
+
+<p>In the 104 Core family, hierarchical nesting is solved mathematically by <strong>Subsystem E: <code>bejson_core_nesting</code></strong>.</p>
+
+<h3>The <code>NestAddress</code> Coordinate Standard</h3>
+<p>Every nested child document embedded inside a parent cell is referenced by a deterministic 4-dimensional coordinate tuple:</p>
+<pre><code class="language-text">NestAddress = (parent_file_path, row_index, col_index, depth)</code></pre>
+<p>Example: <code>("/storage/logs.bejson", 12, 4, 1)</code> uniquely pinpoints the child BEJSON table embedded at row 12, column 4 of <code>logs.bejson</code> at recursion depth 1. No synthetic foreign key columns required!</p>
+
+<h3>The Uniform Column-Schema Gate (The Anti-Chaos Rule)</h3>
+<p>If you designate column 4 to hold nested process tables, the engine enforces <strong>Uniform Column-Schema Contracts</strong>:</p>
+<ul>
+  <li>Every child document in that column must possess an identical <code>Fields</code> array with matching names, types, and sequence order.</li>
+  <li>If row 0 stores child records with <code>["pid", "comm"]</code>, row 1 cannot embed <code>["name", "status"]</code>. Violating this triggers <strong>Code 131 (<code>E_NESTING_SCHEMA_MISMATCH</code>)</strong>!</li>
+  <li><strong>The 16-Depth Hard Ceiling:</strong> To prevent stack overflows or recursive zip-bomb attacks, recursion is capped at 16 levels (<code>NESTING_MAX_DEPTH</code>). Exceeding depth 16 triggers <strong>Code 132 (<code>E_NESTING_MAX_DEPTH_EXCEEDED</code>)</strong>.</li>
+</ul>
+
+<h3>Dotted-Path Navigation Engine</h3>
+<p>You traverse multi-level nested tables using the <code>bejson_nesting_query()</code> engine, implemented with identical syntax in Python, JS, TS, and Bash:</p>
+<pre><code class="language-python"># Extracts all target process names from nested tables across all hosts:
+running_pids = bejson_nesting_query(cluster_doc, "host_processes[*].pid")
+# Returns: [1, 284, 512, 1337]</code></pre>
+
+<h3>Nesting Error Registry (Codes 130&ndash;159)</h3>
+<ul>
+  <li><strong>Code 130 (<code>E_NESTING_INVALID_CHILD</code>):</strong> Cell payload is not a valid BEJSON child document.</li>
+  <li><strong>Code 131 (<code>E_NESTING_SCHEMA_MISMATCH</code>):</strong> Child document schema deviates from the column contract.</li>
+  <li><strong>Code 132 (<code>E_NESTING_MAX_DEPTH_EXCEEDED</code>):</strong> Nesting exceeds safety limit of 16 levels.</li>
+  <li><strong>Code 133 (<code>E_NESTING_CIRCULAR_REFERENCE</code>):</strong> Circular reference detected (child references parent).</li>
+  <li><strong>Code 134 (<code>E_NESTING_ADDRESS_INVALID</code>):</strong> <code>NestAddress</code> coordinate out of bounds.</li>
+</ul>
+</section>
+<hr>
+
+
+<section id="chapter-7">
+<h2>Chapter 7: Subsystems F &amp; G — Chunking Archives, PathGuard Defense &amp; Transaction Journals</h2>
+
+<p>A true production database ecosystem doesn't stop at table reads and writes. You need tools to transport entire repositories, protect against directory traversal security exploits, and manage transaction rollbacks when an autonomous agent makes a mistake. The 104 Core family packages these into specialized submodules.</p>
+
+<h3>Subsystem F: Single-File Container Chunking (<code>bejson_chunking</code>)</h3>
+<p>Ever tried to send a 2,000-file codebase to an AI model or across an air-gapped network? Zip files are binary blobs that LLMs can't read natively. <strong><code>bejson_chunking</code></strong> collapses entire directory trees, MFDB databases, and repositories into a <strong>single portable text file</strong> (Format 104a):</p>
+<ul>
+  <li><strong>The Chunked-104a Schema:</strong> The container uses a strict schema with columns: <code>file_path</code>, <code>file_size_bytes</code>, <code>file_sha256</code>, <code>file_encoding</code> (<code>"utf-8"</code> or <code>"base64"</code>), and <code>file_content</code>.</li>
+  <li><strong>Virtual Mounting:</strong> The runtime mounts the chunked archive in memory. Applications read files virtually without having to extract thousands of loose files onto physical disk!</li>
+  <li><strong>Atomic Scoop-and-Wipe (<code>--scoop</code>):</strong> When packaging projects, the chunker reconciles the SHA-256 hash of every single archived file against the source before pruning the source directory. Byte-level integrity guaranteed.</li>
+</ul>
+
+<h3>Subsystem G: PathGuard Defense &amp; Transaction State</h3>
+<p>When autonomous agents or CLI tools dynamically resolve paths, malicious actors love to inject path traversal attacks (like <code>../../../../etc/shadow</code> or symlink escapes). The Core family defends against this via <strong><code>bejson_path_guard</code></strong>:</p>
+<ul>
+  <li><strong>Strict Sandbox Boundaries:</strong> Validates all file targets against an approved root sandbox anchor.</li>
+  <li><strong>Symlink Resolution:</strong> Traces canonical symlink targets. If a symlink points outside the sandbox boundary, the operation is blocked and raises <strong>Code 24 (<code>E_PATH_TRAVERSAL_DETECTED</code>)</strong>!</li>
+</ul>
+
+<p>Meanwhile, <strong><code>bejson_state_management</code></strong> provides an in-memory commit journal. If an agent performs a 5-step mutation and fails on step 4, <code>bejson_state_rollback()</code> restores the document to its pre-transaction state without requiring a disk re-read.</p>
+</section>
+<hr>
+
+
+<section id="chapter-8">
+<h2>Chapter 8: Subsystems H &amp; I — The 4-Language API Parity Matrix &amp; Token Economics</h2>
+
+<p>We’ve covered every layer of the architecture: low-level memory, atomic disk persistence, O(1) field maps, 20-point validation, MFDB federation, in-cell nesting, and security sandboxing. Now, let’s bring it all together into the definitive <strong>4-Language API Reference Matrix</strong> and analyze the <strong>Token Economics</strong> that make BEJSON 104 the undefeated champion for AI-native architectures.</p>
+
+<h3>The Universal 4-Language API Parity Matrix</h3>
+<p>Every single core operational primitive is mapped 1:1 across Python, JavaScript, TypeScript, and Bash:</p>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Operational Primitive</th>
+      <th>Python (<code>Lib_PY/Core</code>)</th>
+      <th>JavaScript (<code>Lib_JS/Core</code>)</th>
+      <th>TypeScript (<code>Lib_TS/Core</code>)</th>
+      <th>Bash (<code>Lib_SH/Core</code>)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Load File from Disk</strong></td>
+      <td><code>bejson_core_load_file()</code></td>
+      <td><code>bejsonCoreLoadFile()</code></td>
+      <td><code>bejsonCoreLoadFile()</code></td>
+      <td><code>bejson_core_load_file()</code></td>
+    </tr>
+    <tr>
+      <td><strong>Parse In-Memory String</strong></td>
+      <td><code>bejson_core_parse_bejson()</code></td>
+      <td><code>bejsonCoreParse()</code></td>
+      <td><code>bejsonCoreParse()</code></td>
+      <td><code>bejson_core_parse_json()</code></td>
+    </tr>
+    <tr>
+      <td><strong>Two-Phase Atomic Write</strong></td>
+      <td><code>bejson_core_atomic_write()</code></td>
+      <td><code>bejsonCoreAtomicWrite()</code></td>
+      <td><code>bejsonCoreAtomicWrite()</code></td>
+      <td><code>bejson_core_atomic_write()</code></td>
+    </tr>
+    <tr>
+      <td><strong>Compile O(1) Field-Map</strong></td>
+      <td><code>bejson_core_get_field_map()</code></td>
+      <td><code>bejsonCoreGetFieldMap()</code></td>
+      <td><code>getFieldMap()</code></td>
+      <td><code>bejson_core_get_field_map()</code></td>
+    </tr>
+    <tr>
+      <td><strong>Document Validation</strong></td>
+      <td><code>validate_bejson()</code></td>
+      <td><code>bejsonValidatorValidate()</code></td>
+      <td><code>validate104()</code></td>
+      <td><code>bejson_validator_validate_file()</code></td>
+    </tr>
+    <tr>
+      <td><strong>Insert Row Vector</strong></td>
+      <td><code>bejson_core_insert_record()</code></td>
+      <td><code>bejsonCoreInsertRecord()</code></td>
+      <td><code>insertRecord()</code></td>
+      <td><code>bejson_core_insert_row()</code></td>
+    </tr>
+    <tr>
+      <td><strong>Boundary Sanitization</strong></td>
+      <td><code>bejson_core_sanitize_data()</code></td>
+      <td><code>bejsonCoreSanitizeData()</code></td>
+      <td><code>bejsonCoreSanitizeData()</code></td>
+      <td><code>bejson_core_sanitize()</code></td>
+    </tr>
+    <tr>
+      <td><strong>MFDB Database Validation</strong></td>
+      <td><code>mfdb_validator_validate()</code></td>
+      <td><code>mfdbValidatorValidate()</code></td>
+      <td><code>validateMfdb()</code></td>
+      <td><code>mfdb_validator_validate()</code></td>
+    </tr>
+    <tr>
+      <td><strong>In-Cell Nesting Query</strong></td>
+      <td><code>bejson_nesting_query()</code></td>
+      <td><code>bejsonNestingQuery()</code></td>
+      <td><code>bejsonNestingQuery()</code></td>
+      <td><code>bejson_nesting_query()</code></td>
+    </tr>
+    <tr>
+      <td><strong>Single-File Chunking</strong></td>
+      <td><code>bejson_core_chunk_dir()</code></td>
+      <td><code>bejsonCoreChunkDir()</code></td>
+      <td><code>bejsonCoreChunkDir()</code></td>
+      <td><code>bejson_core_chunk_dir()</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Subsystem H: The Canonical Self-Tracking Ledger</h3>
+<p>The 104 Core family practices what it preaches. Under <code>libraries_104/BEJSON/</code>, the entire library ecosystem tracks its own metadata using an internal MFDB database:</p>
+<ul>
+  <li><code>104a.mfdb.bejson</code>: Master ecosystem manifest.</li>
+  <li><code>data/families.bejson</code>: Definitive registry of all 35 library families across Python, JS, TS, and Bash.</li>
+  <li><code>data/errors.bejson</code>: Master catalog of all 490+ global error codes and diagnostic tokens.</li>
+  <li><code>data/dependencies.bejson</code>: Directed acyclic graph mapping 200+ cross-module import relationships.</li>
+</ul>
+
+<h3>The AI Token Economics: Why Traditional Databases Fail Local Agents</h3>
+<p>Why do autonomous AI agents (like Antigravity and Claude) perform 10x better on BEJSON than on standard JSON or SQL? The numbers don't lie:</p>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Production Dataset</th>
+      <th>Row Count</th>
+      <th>Standard JSON Context</th>
+      <th>BEJSON 104 Context</th>
+      <th>Context Reduction</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Error Registry</strong></td>
+      <td>500 rows</td>
+      <td>48,200 tokens</td>
+      <td>14,800 tokens</td>
+      <td><strong>69.3% Savings</strong></td>
+    </tr>
+    <tr>
+      <td><strong>Component Catalog</strong></td>
+      <td>1,000 rows</td>
+      <td>94,500 tokens</td>
+      <td>26,100 tokens</td>
+      <td><strong>72.4% Savings</strong></td>
+    </tr>
+    <tr>
+      <td><strong>CMS Page Index</strong></td>
+      <td>2,500 rows</td>
+      <td>242,000 tokens</td>
+      <td>64,500 tokens</td>
+      <td><strong>73.3% Savings</strong></td>
+    </tr>
+    <tr>
+      <td><strong>Telemetry Stream</strong></td>
+      <td>5,000 rows</td>
+      <td>485,000 tokens</td>
+      <td>128,000 tokens</td>
+      <td><strong>73.6% Savings</strong></td>
+    </tr>
+    <tr>
+      <td><strong>Global Audit Log</strong></td>
+      <td>10,000 rows</td>
+      <td>970,000 tokens</td>
+      <td>256,000 tokens</td>
+      <td><strong>73.6% Savings</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Because the schema is declared exactly once in <code>Fields</code>, schema overhead approaches 0% as rows grow. Autoregressive LLMs never suffer from <strong>attention drift</strong> or <strong>hallucinated dictionary keys</strong> because the AI only generates pure positional value vectors. Furthermore, the static header block integrates natively with <strong>Prefix Prompt Caching</strong> on Gemini and Claude, cutting inference costs by over 70%!</p>
+
+<div class="callout callout-note">
+<p><strong>The Final Word:</strong> You now possess the complete architectural blueprint of Elton Boehnen's 104 Core Polyglot Parity Family. Zero external dependencies, pure POSIX two-phase atomicity, $O(1)$ field-map caching, deterministic 20-point stage gates, and 100% behavioral parity across Python, JS, TS, and Bash. Now stop reading, open your terminal, and build something legendary.</p>
+</div>
+</section>
+<hr>
+<p><em>Post complete. All 8 chapters compiled and published by Leethaxor69.</em></p>
+</div>
+    
+    
+    
+    <hr style="border:0; border-top:1px solid #eee; margin:40px 0;">
+    <h3 style="margin-bottom:20px; font-weight:800; color:#333;">Related Content</h3>
+    <div class="grid"><a href="../../../blog/bejson/polyglot-part-2-bejson-105-core-and-mfdb-v1-40-across-python-js-ts-and-bash/index.html" class="card"><div class="card-img-container card-theme-dark"><img src="../../../assets/polyglot_part_2_hero.webp" class="card-img" style="" alt="BEJSON 105 Core Polyglot Guide Part 2" onerror="this.onerror=null;this.src='../../../assets/feed_img_dark.webp';this.parentElement.classList.add('card-default-media','card-overlay-visible')"><div class="card-text-overlay card-text-overlay-fallback"><span class="card-overlay-title">BEJSON 105 Core Polyglot Guide Part 2</span><span class="card-overlay-accent"></span><span class="card-overlay-meta">BEJSON</span></div></div><div class="card-content"><span class="card-type">BLOG</span><h3>BEJSON 105 Core Polyglot Guide Part 2</h3><div class="card-meta">2026-11-06 06:11:40</div></div></a><a href="../../../blog/bejson/polyglot-part-3-inside-the-bejson-104-core-ai-family/index.html" class="card"><div class="card-img-container card-theme-dark"><img src="../../../assets/polyglot_part_3_hero.webp" class="card-img" style="" alt="Inside the BEJSON 104 AI Family" onerror="this.onerror=null;this.src='../../../assets/feed_img_dark.webp';this.parentElement.classList.add('card-default-media','card-overlay-visible')"><div class="card-text-overlay card-text-overlay-fallback"><span class="card-overlay-title">Inside the BEJSON 104 AI Family</span><span class="card-overlay-accent"></span><span class="card-overlay-meta">BEJSON</span></div></div><div class="card-content"><span class="card-type">BLOG</span><h3>Inside the BEJSON 104 AI Family</h3><div class="card-meta">2026-11-06 06:18:07</div></div></a><a href="../../../blog/bejson/intro-to-bejson-and-mfdb-part-1/index.html" class="card"><div class="card-img-container card-theme-dark"><img src="../../../assets/intro_to_bejson_and_mfdb_part_1_feed.webp" class="card-img" style="" alt="Intro to BEJSON and MFDB Part 1" onerror="this.onerror=null;this.src='../../../assets/feed_img_dark.webp';this.parentElement.classList.add('card-default-media','card-overlay-visible')"><div class="card-text-overlay card-text-overlay-fallback"><span class="card-overlay-title">Intro to BEJSON and MFDB Part 1</span><span class="card-overlay-accent"></span><span class="card-overlay-meta">BEJSON</span></div></div><div class="card-content"><span class="card-type">BLOG</span><h3>Intro to BEJSON and MFDB Part 1</h3><div class="card-meta">2026-11-19</div></div></a></div>
+    
+</article>
+        </main>
+        <aside class="sidebar">
+            <div class="sidebar-collapsible active" id="collapse-explore">
+                <button class="collapse-trigger" onclick="toggleCollapse('collapse-explore')">
+                    Explore <span class="chevron">▼</span>
+                </button>
+                <div class="collapse-content">
+                    <ul class="category-list">
+                        <li><a href="../../../category/uncategorized/index.html">Uncategorized</a></li><li><a href="../../../category/bejson/index.html">BEJSON</a></li><li><a href="../../../category/projects/index.html">Projects</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sidebar-collapsible" id="collapse-apps">
+                <button class="collapse-trigger" onclick="toggleCollapse('collapse-apps')">
+                    Applications <span class="chevron">▼</span>
+                </button>
+                <div class="collapse-content">
+                    <ul class="category-list">
+                        <li><a href="../../../apps/index.html">All Applications</a></li><li><a href="../../../apps/bejson-web-editor/BEJSON_Editor_JS.html">BEJSON Web Editor</a></li><li><a href="../../../apps/bejson-benchmark-suite/BEJSON_Interactive_Benchmark_Suite.html">BEJSON Benchmark Suite</a></li><li><a href="../../../apps/sword-slasher--shadow-link-s-awakening/standalone-game.html">Sword Slasher: Shadow Link&#x27;s Awakening</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sidebar-collapsible" id="collapse-projects">
+                <button class="collapse-trigger" onclick="toggleCollapse('collapse-projects')">
+                    Projects <span class="chevron">▼</span>
+                </button>
+                <div class="collapse-content">
+                    <ul class="category-list">
+                        <li><a href="../../../projects/index.html">All Projects</a></li><li><a href="../../../projects/shadow-link-awakening/index.html">Shadow Link&#x27;s Awakening</a></li><li><a href="../../../projects/bejson-104/index.html">BEJSON_104 (Libraries_104)</a></li><li><a href="../../../projects/bejson-105/index.html">BEJSON_105 (Libraries_105)</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sidebar-collapsible" id="collapse-social">
+                <button class="collapse-trigger" onclick="toggleCollapse('collapse-social')">
+                    Connect <span class="chevron">▼</span>
+                </button>
+                <div class="collapse-content" style="padding: 10px 16px;">
+                    <div class="social-links-sidebar">
+                        <a href='https://github.com/boehnenelton' target='_blank' class='social-btn'>GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="copyright">&copy; 2026 <strong>boehnenelton2024</strong></div>
+                <div class="footer-links" style="display:flex; gap:20px;">
+                    <a href="../../../index.html">Home</a>
+                    <a href="../../../projects/index.html">Projects</a>
+                    <a href="../../../apps/index.html">Apps</a>
+                </div>
+            </div>
+            <div class="footer-bottom-notice" style="text-align:center; font-size:0.75rem; margin-top:25px; color:var(--text-muted);">
+                Polyform Non Commercial - <a href="https://github.com/boehnenelton/BEJSON_CMS" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:underline;">BEJSON_CMS</a>
+            </div>
+        </div>
+    </footer>
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <img class="lightbox-content" id="lightbox-img">
+    </div>
+    <script>
+        function toggleMenu() {
+            const nav = document.getElementById('main-nav');
+            nav.classList.toggle('active');
+        }
+
+        function toggleNavDropdown(anchorEl, ev) {
+            if (ev) ev.preventDefault();
+            const parentLi = anchorEl.closest('.nav-dropdown');
+            if (parentLi) parentLi.classList.toggle('open');
+            return false;
+        }
+
+        function toggleCollapse(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('active');
+        }
+
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const closeBtn = document.querySelector('.lightbox-close');
+        document.querySelectorAll('.article-body img, .article-featured-image, .card-img').forEach(img => {
+            img.onclick = function(){
+                lightbox.style.display = "flex";
+                lightboxImg.src = this.src;
+            }
+        });
+        closeBtn.onclick = function() { lightbox.style.display = "none"; }
+        lightbox.onclick = function(e) { if(e.target !== lightboxImg) lightbox.style.display = "none"; }
+    </script>
+</body>
+</html>

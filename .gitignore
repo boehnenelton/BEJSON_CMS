@@ -1,22 +1,12 @@
 __pycache__/
-*.pyc
-config.json
-storage/exports/*.zip
-storage/tmp/logs/*
-storage/tmp/html_imports/*
-storage/builds/*
-storage/logs/*
-launcher_registry.json
-*.zip
-
-# wrangler files
-.wrangler
-.dev.vars*
-!.dev.vars.example
-.env*
-!.env.example
-
-# Runtime temporary and process files
-storage/tmp/.*.pid
-storage/tmp/playwright_shots/
-.nomedia
+*.py[cod]
+*.pyo
+.pytest_cache/
+*.tmp
+*.bak
+.server.pid
+.preview_server.pid
+.publisher_server.pid
+storage/tmp/
+storage/logs/
+.DS_Store

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code as a Biological Substrate: The Self-Regulating Ecosystem of Antigravity CLI | My BEJSON Site</title>
+    <meta name="description" content="Author: boehnenelton2024 • Category: BEJSON • Date: 2026-10-25 Code as a Biological Substrate: The Self-Regulating Ecosystem of Antigravity CLI Category : BEJSON Author : boehnenelton2024 Featured Image : antigravity_biological_substrate_hero.svg 1....">
+    <meta name="author" content="boehnenelton2024">
+    <meta property="og:title" content="Code as a Biological Substrate: The Self-Regulating Ecosystem of Antigravity CLI">
+    <meta property="og:description" content="Author: boehnenelton2024 • Category: BEJSON • Date: 2026-10-25 Code as a Biological Substrate: The Self-Regulating Ecosystem of Antigravity CLI Category : BEJSON Author : boehnenelton2024 Featured Image : antigravity_biological_substrate_hero.svg 1....">
+    <meta property="og:image" content="https://example.com/assets/antigravity_biological_substrate_hero.svg">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Source+Code+Pro&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="nav-wrap">
+                <a href="../../../index.html" class="logo">My BEJSON Site</a>
+                <nav>
+                    <ul class="nav-menu" id="main-nav">
+                        <li><a href="../../../index.html">Home</a></li>
+                        <li class="nav-dropdown">
+                            <a href="#">Categories <span class="chevron">▼</span></a>
+                            <ul class="dropdown-content">
+                                <li><a href="../../../category/uncategorized/index.html">Uncategorized</a></li><li><a href="../../../category/bejson/index.html">BEJSON</a></li><li><a href="../../../category/projects/index.html">Projects</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="../../../apps/index.html">Applications</a></li>
+                        
+                    </ul>
+                </nav>
+                <button class="mobile-menu-toggle" onclick="toggleMenu()">&#9776;</button>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container main-layout">
+        <main class="main-content">
+            <article>
+    <header class="article-header">
+        <div class="article-meta">BEJSON &bull; 2026-10-25 • boehnenelton2024</div>
+        <h1 class="article-title">Code as a Biological Substrate: The Self-Regulating Ecosystem of Antigravity CLI</h1>
+    </header>
+    <img src='../../../assets/antigravity_biological_substrate_hero.svg' class='article-featured-image'>
+    <div class="article-body"><div class="behtml-meta-bar" style="border-left: 4px solid #DE2626; padding-left: 12px; margin-bottom: 24px;">
+<p style="margin: 0; font-size: 0.9em; color: #777;">
+<strong>Author:</strong> boehnenelton2024 • <strong>Category:</strong> BEJSON • <strong>Date:</strong> 2026-10-25
+  </p>
+</div>
+<article class="bejson-cms-post-body">
+<h1>Code as a Biological Substrate: The Self-Regulating Ecosystem of Antigravity CLI</h1>
+<p><strong>Category</strong>: BEJSON
+<strong>Author</strong>: boehnenelton2024
+<strong>Featured Image</strong>: antigravity_biological_substrate_hero.svg</p>
+<h2>1. Introduction: Reimagining Software as Living Organisms</h2>
+<p>Traditional software architectures are fundamentally brittle. Built as static assemblies of scripts, configuration files, and tightly coupled modules, legacy codebases inevitably suffer from software entropy, structural degradation, and security decay over time. As codebases scale, unmaintained dependencies accrue, dead code accumulates, non-atomic persistence creates data corruption, and manual patching fails to scale alongside system complexity.</p>
+<p>When biological controls are absent in software design, computational systems experience distinct systemic failure modes:</p>
+<ul>
+<li><strong>Autoimmune Collapse</strong>: Uncontrolled circular imports and bidirectional cross-layer dependencies cause higher-level volatile transport code to corrupt lower-level invariant primitives, collapsing system state.</li>
+<li><strong>Cell Wall Rupture</strong>: Execution without strict container isolation allows unverified agentic code modifications to escape project boundaries, contaminating host operating system configurations.</li>
+<li><strong>Metabolic Fever</strong>: Unthrottled background loops spawn repeated subshells or execute redundant file I/O within tight loops, starving CPU resources and thrashing disk POSIX locks.</li>
+</ul>
+<p>The Google Antigravity CLI (<code>agy</code>) prompt automation framework introduces a paradigm shift: treating codebases not as static, inanimate files, but as dynamic, self-regulating biological substrates. Under this architecture, software functions as an autonomous organism capable of maintaining steady-state operational health. By incorporating structured cellular layering, minute-based metabolic cycles, host-level immune auditing (where AST parsing acts as antigen detection, and file quarantine in <code>dev/dead_code.md</code> acts as cellular phagocytosis), and enclosed sandboxed compartmentation, the <code>agy</code> ecosystem continuously monitors, audits, and self-heals its own infrastructure. This post explores how the Antigravity CLI framework realizes this living software architecture to establish fully self-sustaining digital systems.</p>
+<hr/>
+<h2>2. The 6-Tier Layered Substrate: Cellular Anatomy of System Architecture</h2>
+<p>To prevent architectural collapse and cross-layer contamination, the <code>arch-layered-refactor</code> framework establishes a strict cellular structure across a 6-tier hierarchy. System components are ranked from the innermost invariant core (Layer 0) to the outermost volatile runtime (Layer 5).</p>
+<p>A fundamental rule governs this substrate, expressed as the <strong>strict inward/downward unidirectional dependency invariant</strong>:</p>
+<blockquote>
+<p><strong>The Unidirectional Dependency Invariant</strong>: Dependencies must flow strictly inward/downward: Layer $N$ may depend on Layer $N-1$, but Layer $N-1$ must NEVER depend on Layer $N$. Higher layers may import lower layers, but lower layers are strictly prohibited from referencing or importing higher layers, preventing circular references and state leakage.</p>
+</blockquote>
+<p>Furthermore, the architecture distinguishes between open substrates and closed layers:</p>
+<ul>
+<li><strong>Open Substrate (Layer 0)</strong>: Accessible by any higher layer across the system to share pure constants, invariant assertions, custom error registries, and atomic I/O primitives without violating layer encapsulation.</li>
+<li><strong>Closed Layers (Layers 3 &amp; 4)</strong>: Enforce strict encapsulation. Layer 4 presentation controllers cannot bypass Layer 3 application services to interact directly with Layer 2 persistence adapters; all execution paths must route sequentially through established business use cases.</li>
+</ul>
+<p>| Layer Level | Layer Name | Architectural Scope | Biological System Analogy |
+|---|---|---|---|
+| <strong>Layer 0</strong> | Substrate &amp; Core Primitives | Pure constants, primitive types, invariant assertions, custom error registries, atomic I/O. Open layer; zero external dependencies. | DNA / Genetic Invariants |
+| <strong>Layer 1</strong> | Domain Entities &amp; Schemas | Business entity definitions, BEJSON 104/104a schemas, field maps, domain validation logic. | Organelles &amp; Cellular Components |
+| <strong>Layer 2</strong> | Persistence &amp; Infrastructure Adapters | Repositories, MFDB manifest managers, atomic storage handlers, external adapters. | Metabolic Storage &amp; Nutrient Transport |
+| <strong>Layer 3</strong> | Application Services &amp; Use Cases | Business workflow orchestration, transactional units, domain event dispatching. Closed layer. | Organ Systems / Physiological Workflows |
+| <strong>Layer 4</strong> | Presentation &amp; Transport Adapters | Web/CLI route controllers, UI templates (BEHTML/BECSS), background job dispatchers. Closed layer. | Sensory Organs &amp; Epidermal Boundary |
+| <strong>Layer 5</strong> | Composition Root &amp; Runtime Bootstrap | Entry points (<code>main.py</code>), environment config loading, dependency injection, process lifecycle. | Whole Organism Neural Activation |</p>
+<hr/>
+<h2>3. Metabolic Heartbeat Daemons: Minute-Based Autonomic Rhythms</h2>
+<p>A living organism requires dynamic metabolic rhythms to maintain vitality and process environmental demands. The <code>agy</code> ecosystem establishes an autonomic nervous system using specialized background automation daemons that execute continuous system maintenance, report generation, and targeted audits:</p>
+<ul>
+<li><code>agy_project_randomizer.py</code>: Discovers project roots via marker identification (<code>.bejson_project.json</code>, <code>.git</code>, <code>src/</code>, <code>lib/</code>) and rotates automated tasks across distinct workflow categories (<code>reports</code>, <code>audits</code>, <code>ideas</code>, <code>schemas_instructions</code>).</li>
+<li><code>agy_random_auditor.py</code>: Targets specific project subfolders while enforcing strict directory exclusions (<code>.git</code>, <code>__pycache__</code>, <code>.pytest_cache</code>, <code>node_modules</code>) and mapping specialized audit types from the <code>AUDIT_TYPES</code> taxonomy.</li>
+<li><code>agy_subject_list_automator.py</code>: Drives subject-domain generation across specialized fields (<code>bejson_data_architecture</code>, <code>android_termux_systems</code>, <code>spatial_ui_and_becss</code>, <code>local_first_security_crypto</code>), outputting modular code and specifications directly into <code>lib/</code>, <code>ideas/</code>, and <code>schemas/</code>.</li>
+</ul>
+<p>To prevent process starvation, subshell thrashing, resource exhaustion, and execution collisions across concurrent tasks, timing cadences are explicitly parameterized in integer minutes rather than hardcoded raw second delays. Standard timing parameters include:</p>
+<ul>
+<li><code>INTERVAL_MINUTES</code>: Nominal cycle delay (e.g., 5 minutes).</li>
+<li><code>MIN_MINUTES</code>: Lower jitter bound for randomized execution windows.</li>
+<li><code>MAX_MINUTES</code>: Upper jitter bound for randomized execution windows.</li>
+<li><code>HEARTBEAT_MINUTES</code>: Background health-check and telemetry pulse interval.</li>
+</ul>
+<p>Randomized jitter is injected into every loop pass, calculating dynamic minute delays, logging telemetry, and converting values before sleeping (<code>sleep "${DELAY_MINS}m"</code>).</p>
+<p>On mobile Linux environments such as Android Termux, background process persistence requires explicit power management. Daemons must utilize the Termux Bash shebang (<code>#!/data/data/com.termux/files/usr/bin/bash</code>), acquire host wake-locks via <code>termux-wake-lock</code>, and register signal traps (<code>trap 'termux-wake-unlock; exit 0' SIGINT SIGTERM</code>) to release hardware wake-locks gracefully upon process termination, preventing battery drain on mobile nodes.</p>
+<pre><code class="language-bash">#!/data/data/com.termux/files/usr/bin/bash
+# ==============================================================================
+# Autonomic Minute-Based Heartbeat Daemon with Dynamic Jitter
+# ==============================================================================
+MIN_MINUTES=3
+MAX_MINUTES=8
+OUTPUT_DIR="./reports/audits"
+mkdir -p "$OUTPUT_DIR"
+
+# Acquire host hardware lock for continuous mobile background processing
+if command -v termux-wake-lock &gt;/dev/null 2&gt;&amp;1; then
+  termux-wake-lock
+  trap 'termux-wake-unlock; exit 0' SIGINT SIGTERM
+fi
+
+while true; do
+  # Calculate randomized minute delay, convert to seconds, and log telemetry
+  DELAY_MINS=$(( MIN_MINUTES + RANDOM % (MAX_MINUTES - MIN_MINUTES + 1) ))
+  DELAY_SECS=$(( DELAY_MINS * 60 ))
+  TIMESTAMP=$(date +'%Y%m%d_%H%M%S')
+
+  echo "[$(date +'%T')] Initiating metabolic audit pass. Next cycle in ${DELAY_MINS}m (${DELAY_SECS}s)..."
+
+  # Execute sandboxed headless audit routine
+  agy --sandbox --mode=plan -p \
+    "[HOSTILE-AUDIT] Inspect project structure and verify structural invariants. Output findings to ${OUTPUT_DIR}/health_audit_${TIMESTAMP}.md."
+
+  echo "[$(date +'%T')] Metabolic cycle complete. Sleeping for ${DELAY_MINS} minutes (${DELAY_SECS} seconds)..."
+  sleep "${DELAY_MINS}m"
+done
+</code></pre>
+<hr/>
+<h2>4. Immune Audits: Hostile Verification and Autonomous Self-Healing</h2>
+<p>The system maintains structural health through an adaptive immune response. In this biological metaphor, AST parsing within static analysis routines functions as antigen detection, identifying malformed structures and inefficiencies. Candidate dead code or insecure logic is quarantined via phagocytosis into <code>dev/dead_code.md</code> and <code>dev/security-notes.md</code> before degradation spreads across the substrate.</p>
+<p>Audit prompts sent to <code>agy</code> begin with operational directive tags that calibrate the AI reasoning profile and mandate output routing to canonical project paths:</p>
+<ul>
+<li><code>[HOSTILE-AUDIT]</code>: Maximum security skepticism targeting credential leaks, shell injection, and path traversal. Routes formal findings to <code>reports/audits/security_audit_${TIMESTAMP}.md</code> and appends entries to <code>dev/security-notes.md</code>.</li>
+<li><code>[DEAD-CODE-PURGE]</code>: Call-graph tracing to detect unreferenced routines, dead imports, and obsolete variables. Logs candidates to <code>dev/dead_code.md</code>.</li>
+<li><code>[BEJSON-104]</code>: Validates tabular schema integrity, positional parity, 6 mandatory top-level keys (<code>Format</code>, <code>Format_Version</code>, <code>Format_Creator</code>, <code>Records_Type</code>, <code>Fields</code>, <code>Values</code>), <code>Format_Creator='Elton Boehnen'</code>, and $O(1)$ field map caching.</li>
+<li><code>[BEJSON-104A]</code>: Enforces flat configuration contracts using primitive types, PascalCase metadata, and key-value pairs written to <code>target/schemas/*.104a.bejson</code>.</li>
+<li><code>[BECSS-BEM]</code>: Enforces UI layout integrity, the Tri-Color Law (<code>#000000</code>, <code>#FFFFFF</code>, <code>#DE2626</code>), 8-lane grid geometry, $R_y=32\text{px}$ vertical quantization, and BEM syntax (<code>block__element--modifier</code>).</li>
+<li><code>[SURGICAL]</code>: Code modifications producing minimal diffs that preserve existing styles without introducing external dependencies.</li>
+<li><code>[PLAN]</code>: Non-mutating analysis producing step-by-step impact blueprints and Markdown plans.</li>
+</ul>
+<p>To eliminate positional fragility in tabular BEJSON stores, the immune system prohibits direct <code>row[i]</code> array access, enforcing dynamic $O(1)$ field map cache compilation:</p>
+<pre><code class="language-python">def bejson_get_field_map(doc: dict) -&gt; dict[str, int]:
+    return {f["name"]: i for i, f in enumerate(doc.get("Fields", []))}
+
+fmap = bejson_get_field_map(doc)
+value = row[fmap["target_field"]]
+</code></pre>
+<p>Deep system verification is driven by <code>probe_efficiency.py</code>, which executes a multi-pass probing strategy with intentional pacing pauses (default 0.5s, configurable via <code>--delay</code>) between passes to settle filesystem I/O and minimize process thrashing:</p>
+<ol>
+<li><strong>Pass 1 (Surface Discovery &amp; AST Inventory)</strong>: Sweeps target filesystem trees, catalogs all source files (<code>.py</code>, <code>.sh</code>, <code>.bejson</code>, <code>.md</code>), computes SHA-256 binary asset digests, parses Python AST structures, builds the global symbol registry, and enforces line-budget ceilings ($\le 500$ lines) on skill manifests (<code>SKILL.md</code>) via 3-Stage Progressive Disclosure.</li>
+<li><strong>Pass 2 (Deep Algorithmic Flow &amp; Cross-Reference Audit)</strong>: Re-evaluates target files against the global symbol catalog to cross-reference call graphs, identify unreferenced private helpers, analyze duplicate function bodies, probe for direct positional row lookups, and detect loop I/O or subprocess thrashing.</li>
+<li><strong>Pass 3+ (Synthesis &amp; Convergence Verification)</strong>: Validates candidate findings against architectural exclusion contracts, verifies line numbers, calculates convergence across passes, filters false positives, and automatically writes <code>efficiency_report.md</code> to the target root directory.</li>
+</ol>
+<p>The immune system classifies inefficiencies using the complete eight-code diagnostic taxonomy:</p>
+<ul>
+<li><code>EFF_01_DEAD_CODE</code>: Identification of unreferenced helper routines or obsolete imports for quarantine in <code>dev/dead_code.md</code>.</li>
+<li><code>EFF_02_DUPLICATE_CODE_BLOCKS</code>: Detection of identical function bodies duplicated across modules, requiring consolidation into canonical shared <code>lib/</code> modules.</li>
+<li><code>EFF_03_LINEAR_BEJSON_LOOKUP</code>: Detection of prohibited direct positional <code>row[i]</code> indexing lacking $O(1)$ <code>field_map</code> dynamic cache compilation.</li>
+<li><code>EFF_04_REDUNDANT_IO_CHURN</code>: Flags repeated file read/write operations executed inside loops rather than batched in-memory for single-pass atomic POSIX writes.</li>
+<li><code>EFF_05_SUBPROCESS_THRASHING</code>: Detection of shell command spawning (<code>jq</code>, <code>cat</code>, <code>curl</code>, <code>agy</code>) inside iterative loops, requiring single-pass streaming or internal native execution.</li>
+<li><code>EFF_06_CONTEXT_PROMPT_BLOAT</code>: Enforcement of strict line-budget ceilings ($\le 500$ lines) on skill manifests (<code>SKILL.md</code>) via 3-Stage Progressive Disclosure.</li>
+<li><code>EFF_07_DUPLICATE_ASSET_STORAGE</code>: Identification of identical SHA-256 byte digests across target directory trees to deduplicate binary storage.</li>
+<li><code>EFF_08_UNNORMALIZED_DATA_REPETITION</code>: Detection of repetitive string values in BEJSON tables exceeding 40% column frequency, triggering relational normalization using <code>_fk</code> foreign key pointers.</li>
+</ul>
+<hr/>
+<h2>5. Sandboxed Mutational Safety: Enclosed Cellular Compartmentation</h2>
+<p>Biological systems rely on cell membranes to contain biochemical reactions and protect the organism from uncontrolled external contamination. Similarly, autonomous software mutation requires rigorous compartmentation boundaries to prevent erratic code edits from breaching project borders and damaging host environments.</p>
+<p>Every automated execution within <code>agy</code> enforces a strict, non-negotiable rule: <strong>mandatory container isolation via the <code>--sandbox</code> flag</strong>. Unsandboxed execution in automated pipelines risks host filesystem contamination and cell wall rupture.</p>
+<p>To guarantee mutational safety, code modification follows a strict two-phase operational pipeline:</p>
+<ol>
+<li><strong>Phase 1: Read-Only Inspection (<code>--mode=plan</code>)</strong>: The system performs AST parsing, impact assessments, diff generation, and report synthesis without modifying source code.</li>
+<li><strong>Phase 2: Authorized Code Mutation (<code>--mode=accept-edits</code>)</strong>: File edits and refactoring are applied strictly within the isolated <code>--sandbox</code> workspace after the plan has been generated and validated.</li>
+</ol>
+<p>System operations calibrate model tiering to balance metabolic energy consumption with reasoning capability:</p>
+<ul>
+<li><strong>Fast / High-Frequency Tiers (Gemini 3.5 Flash, Gemini 3.7 Flash)</strong>: Assigned to high-frequency heartbeat loops, initial triage, and 25 to 50 point list generation.</li>
+<li><strong>Deep Reasoning Tiers (Gemini 3.1 Pro, Claude Sonnet 4.6 Thinking)</strong>: Reserved for hostile security audits, complex AST transformations, and multi-file code refactoring.</li>
+</ul>
+<p>All system operations, background daemons, and CLI probes communicate health states through standardized, deterministic exit codes:</p>
+<ul>
+<li><code>0</code>: Clean execution; all architectural, efficiency, and safety invariants satisfied.</li>
+<li><code>10</code>: Process lock contention, missing directory path, or skipped execution cycle.</li>
+<li><code>20</code>: Sandbox boundary violation, missing environment variables, or permission denial.</li>
+<li><code>30</code>: Upstream API timeout, AST parse failure, or schema validation error.</li>
+</ul>
+<hr/>
+<h2>6. Conclusion: The Future of Living Software Infrastructure</h2>
+<p>Transitioning software engineering from manual patching to orchestrating autonomous, self-sustaining ecosystems requires treating codebases as living biological substrates. By combining structured 6-tier architectural layering, minute-based metabolic rhythms, continuous immune auditing, and strict sandboxed safety controls, the Antigravity CLI framework provides the foundation for self-regulating software infrastructure.</p>
+<p>When designing modern autonomous AI frameworks, architects should adhere to three cardinal takeaways:</p>
+<ol>
+<li><strong>Strict Layer Decoupling Protects the Invariant Core</strong>: Lower layers must remain frozen and insulated from higher-level transport volatility using unidirectional dependency rules.</li>
+<li><strong>Continuous Heartbeats Prevent Structural Entropy</strong>: Minute-based background loops maintain steady-state health through randomized, non-colliding audit passes.</li>
+<li><strong>Containment is the Prerequisite for Autonomy</strong>: Autonomous mutation can only be safely granted when restricted to containerized <code>--sandbox</code> boundaries and explicit plan-first operational modes.</li>
+</ol>
+</article>
+<footer class="behtml-footer-credits" style="margin-top: 48px; padding-top: 16px; border-top: 1px solid #333; font-size: 0.85em; color: #888;">
+<p>Published via BEJSON CMS • Author: Elton Boehnen • boehnenelton2024@gmail.com • boehnenelton2024.pages.dev • github.com/boehnenelton</p>
+</footer></div>
+    
+    
+    <hr style="border:0; border-top:1px solid #eee; margin:40px 0;">
+    <h3 style="margin-bottom:20px; font-weight:800; color:#333;">Related Content</h3>
+    <div class="grid"><a href="../../../blog/bejson/code-as-biological-substrate--the-living-architecture-of-resilient-autonomous-systems/index.html" class="card"><div class="card-img-container"><img src="../../../assets/code_as_biological_substrate_hero.svg" class="card-img" style="" alt="Code as Biological Substrate: The Living Architecture of Resilient Autonomous Systems" onerror="this.src='../../../assets/default_page_image.webp'"></div><div class="card-content"><span class="card-type">BLOG</span><h3>Code as Biological Substrate: The Living Architecture of Resilient Autonomous Systems</h3><div class="card-meta">2026-10-25</div></div></a><a href="../../../blog/bejson/autonomous-tooling-on-linux--dissecting-newagent-s-runtime-engine/index.html" class="card"><div class="card-img-container"><img src="../../../assets/newagent_runtime_hero.svg" class="card-img" style="" alt="Autonomous Tooling on Linux: Dissecting NewAgent's Runtime Engine" onerror="this.src='../../../assets/default_page_image.webp'"></div><div class="card-content"><span class="card-type">BLOG</span><h3>Autonomous Tooling on Linux: Dissecting NewAgent's Runtime Engine</h3><div class="card-meta">2026-10-25</div></div></a><a href="../../../blog/bejson/ai-agentic-loops/index.html" class="card"><div class="card-img-container"><img src="../../../assets/default_page_image.webp" class="card-img" style="" alt="AI Agentic Loops" onerror="this.src='../../../assets/default_page_image.webp'"></div><div class="card-content"><span class="card-type">BLOG</span><h3>AI Agentic Loops</h3><div class="card-meta">2026-11-03</div></div></a></div>
+    
+</article>
+        </main>
+        <aside class="sidebar">
+            <div class="sidebar-collapsible active" id="collapse-explore">
+                <button class="collapse-trigger" onclick="toggleCollapse('collapse-explore')">
+                    Explore <span class="chevron">▼</span>
+                </button>
+                <div class="collapse-content">
+                    <ul class="category-list">
+                        <li><a href="../../../category/uncategorized/index.html">Uncategorized</a></li><li><a href="../../../category/bejson/index.html">BEJSON</a></li><li><a href="../../../category/projects/index.html">Projects</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sidebar-collapsible" id="collapse-social">
+                <button class="collapse-trigger" onclick="toggleCollapse('collapse-social')">
+                    Connect <span class="chevron">▼</span>
+                </button>
+                <div class="collapse-content" style="padding: 20px;">
+                    <div class="social-links-sidebar">
+                        
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="copyright">&copy; 2026 <strong>My BEJSON Site</strong></div>
+                <div class="footer-links" style="display:flex; gap:20px;">
+                    <a href="../../../index.html">Home</a>
+                    <a href="../../../apps/index.html">Apps</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <img class="lightbox-content" id="lightbox-img">
+    </div>
+    <script>
+        function toggleMenu() {
+            const nav = document.getElementById('main-nav');
+            nav.classList.toggle('active');
+        }
+
+        function toggleCollapse(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('active');
+        }
+
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const closeBtn = document.querySelector('.lightbox-close');
+        document.querySelectorAll('.article-body img, .article-featured-image, .card-img').forEach(img => {
+            img.onclick = function(){
+                lightbox.style.display = "flex";
+                lightboxImg.src = this.src;
+            }
+        });
+        closeBtn.onclick = function() { lightbox.style.display = "none"; }
+        lightbox.onclick = function(e) { if(e.target !== lightboxImg) lightbox.style.display = "none"; }
+    </script>
+</body>
+</html>

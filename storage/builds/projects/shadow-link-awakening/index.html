@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shadow Link's Awakening | boehnenelton2024</title>
+    <meta name="description" content="Architecture Specification & Engineering Study PKG162 · BEJSON 105 · MULTI-ENGINE Comprehensive technical disassembly and implementation breakdown of Shadow Link's Awakening (Sword Slasher RPG). This study documents the zero-hardcoded spatial...">
+    <meta name="author" content="Elton Boehnen">
+    <meta property="og:title" content="Shadow Link's Awakening">
+    <meta property="og:description" content="Architecture Specification & Engineering Study PKG162 · BEJSON 105 · MULTI-ENGINE Comprehensive technical disassembly and implementation breakdown of Shadow Link's Awakening (Sword Slasher RPG). This study documents the zero-hardcoded spatial...">
+    <meta property="og:image" content="https://boehnenelton2024.pages.dev/assets/Project_Image.jpg">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://boehnenelton2024.pages.dev/projects/shadow-link-awakening/index.html">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Source+Code+Pro&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="nav-wrap">
+                <a href="../../index.html" class="logo">boehnenelton2024</a>
+                <nav>
+                    <ul class="nav-menu" id="main-nav">
+                        <li><a href="../../index.html">Home</a></li>
+                        <li class="nav-dropdown">
+                            <a href="#" onclick="return toggleNavDropdown(this, event);">Categories <span class="chevron">▼</span></a>
+                            <ul class="dropdown-content">
+                                <li><a href="../../category/uncategorized/index.html">Uncategorized</a></li><li><a href="../../category/bejson/index.html">BEJSON</a></li><li><a href="../../category/projects/index.html">Projects</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-dropdown">
+                            <a href="#" onclick="return toggleNavDropdown(this, event);">Applications <span class="chevron">▼</span></a>
+                            <ul class="dropdown-content">
+                                <li><a href="../../apps/index.html">All Applications</a></li><li><a href="../../apps/bejson-web-editor/BEJSON_Editor_JS.html">BEJSON Web Editor</a></li><li><a href="../../apps/bejson-benchmark-suite/BEJSON_Interactive_Benchmark_Suite.html">BEJSON Benchmark Suite</a></li><li><a href="../../apps/sword-slasher--shadow-link-s-awakening/standalone-game.html">Sword Slasher: Shadow Link&#x27;s Awakening</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-dropdown">
+                            <a href="#" onclick="return toggleNavDropdown(this, event);">Projects <span class="chevron">▼</span></a>
+                            <ul class="dropdown-content">
+                                <li><a href="../../projects/index.html">All Projects</a></li><li><a href="../../projects/shadow-link-awakening/index.html">Shadow Link&#x27;s Awakening</a></li><li><a href="../../projects/bejson-104/index.html">BEJSON_104 (Libraries_104)</a></li><li><a href="../../projects/bejson-105/index.html">BEJSON_105 (Libraries_105)</a></li>
+                            </ul>
+                        </li>
+                        <li><a href='../../page/bejson/bejson-mfdb-crash-course-23/index.html'>Crash Course 23</a></li><li><a href='../../page/projects/github/index.html'>GitHub</a></li>
+                    </ul>
+                </nav>
+                <button class="mobile-menu-toggle" onclick="toggleMenu()">&#9776;</button>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container main-layout">
+        <main class="main-content">
+            <nav class="site-breadcrumbs" aria-label="Breadcrumb"><a href="../../index.html" class="crumb-link">Home</a><span class="crumb-sep" aria-hidden="true">/</span><a href="../../projects/index.html" class="crumb-link">Projects</a><span class="crumb-sep" aria-hidden="true">/</span><span class="crumb-current" aria-current="page">Shadow Link&#x27;s Awakening</span></nav>
+            <article>
+    <header class="article-header">
+        <div class="article-meta">Projects &bull; 2026-11-24 • Elton Boehnen</div>
+        <h1 class="article-title">Shadow Link's Awakening</h1>
+    </header>
+    <img src='../../assets/Project_Image.jpg' class='article-featured-image'>
+    
+    <div class="article-body">
+<div class="bej-video-wrap" style="max-width:800px;margin:0 auto 32px;">
+  <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:var(--border-radius,4px);border:1px solid var(--border-color,#E0E0E0);background:#000;">
+    <iframe
+      src="https://www.youtube.com/embed/MJPcbN8C4lM"
+      title="Shadow Link&#x27;s Awakening"
+      frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen
+      style="position:absolute;top:0;left:0;width:100%;height:100%;">
+    </iframe>
+  </div>
+</div><div class="shadow-link-project-study" style="font-family:var(--font-sans,Inter,sans-serif);line-height:1.7;color:var(--text-color,#111111);">
+
+<div style="background:var(--bg-card,#F8F8F8);border:1px solid var(--card-border,var(--border-color,#E0E0E0));border-radius:var(--border-radius,4px);padding:22px 26px;margin-bottom:34px;">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
+    <span style="font-size:0.75rem;text-transform:uppercase;letter-spacing:1px;color:var(--primary-color,#DE2626);font-weight:700;">Architecture Specification &amp; Engineering Study</span>
+    <span style="font-family:monospace;font-size:0.72rem;background:#111111;color:#FFFFFF;padding:3px 9px;border-radius:3px;">PKG162 &middot; BEJSON 105 &middot; MULTI-ENGINE</span>
+  </div>
+  <p style="margin:0;font-size:0.95rem;color:var(--text-muted,#555555);">
+    Comprehensive technical disassembly and implementation breakdown of <strong>Shadow Link's Awakening</strong> (Sword Slasher RPG). This study documents the zero-hardcoded spatial world architecture, power-of-two bit-shift coordinate math, dual-grid overworld/underworld partitioning, 3-layer compositing, and context-sensitive world map overlay.
+  </p>
+</div>
+
+<h2>1. Executive Architectural Overview &amp; Blank Canvas Mandate</h2>
+<p>
+  <strong>Shadow Link's Awakening</strong> is a high-performance 2D top-down action-RPG engine built around the architectural discipline of <strong>BEJSON 105</strong> (Integrity Era positional datasets). Traditional web and mobile 2D action games suffer from severe architectural entanglement: tile coordinates, collision masks, enemy placements, loot tables, and room transitions are routinely hardcoded directly into game loop scripts, component state files, or unvalidated ad-hoc JSON blobs.
+</p>
+<p>
+  By contrast, the Sword Slasher engine decouples data definition entirely from rendering and physics execution. The entire game state is defined by strictly validated BEJSON 105 schemas:
+</p>
+<ul>
+  <li><code>levels.105.bejson</code> &mdash; Defines global sectors, underworld supertiles, dimensions, and quadrant topologies.</li>
+  <li><code>portals.105.bejson</code> &mdash; Relational transition triggers linking doorways, thresholds, stairs, and phase-shifts.</li>
+  <li><code>entities.105.bejson</code> &mdash; Spawn tables, bounding boxes, health pools, and behavior scripts for actors and enemies.</li>
+  <li><code>items.105.bejson</code> &mdash; Collectibles, weapons, inventory slots, and equipment action bindings.</li>
+</ul>
+
+<h3>The Blank Canvas Policy</h3>
+<p>
+  In traditional RPG development, early world data is frequently contaminated with temporary test rooms, developer cheats, and incomplete towns that break production coordinate continuity. To prevent this architectural drift, the engine enforces a strict <strong>Blank Canvas Policy</strong>:
+</p>
+<ul>
+  <li><strong>Overworld Grid (4096 &times; 4096 px)</strong>: An 8 &times; 8 matrix of 64 sectors (<code>0x00</code> through <code>0x3F</code>). All 64 sectors are initialized as pure, empty spatial containers with clean coordinate grids, camera clamps, and portal hooks ready for systematic world expansion.</li>
+  <li><strong>Sole Campaign Starting Point &mdash; Shadow Cave (<code>shadow_cave</code>)</strong>: Occupies Underworld Supertile <code>0x00</code>. Shadow Cave serves as Shadow Link's home base, starting sanctuary, and initial campaign anchor.</li>
+  <li><strong>Exterior Threshold</strong>: Shadow Cave's south exit doorway opens directly onto Sector <code>0x1B</code> (Column 3, Row 3) of the Overworld canvas at world coordinates $(X = 1792, Y = 1808)$. Stepping back into the threshold doorway seamlessly returns Shadow Link inside Shadow Cave.</li>
+  <li><strong>Isolated Debug Domain (<code>debug_chamber</code>)</strong>: The interactive item and feature test room exists entirely outside the campaign coordinate grid (assigned sector ID <code>0xFF</code> and supertile ID <code>0xFFFF</code>). It cannot be reached via physical game portals and is accessible exclusively via the in-game <code>SELECT</code> debug toggle.</li>
+</ul>
+
+<hr style="border:0;border-top:1px solid var(--border-color,#E0E0E0);margin:36px 0;">
+
+<h2>2. Spatial Scale Hierarchy &amp; Bit-Shift Coordinate Mathematics</h2>
+<p>
+  To guarantee maximum runtime velocity and eliminate floating-point division drift on low-power mobile hardware, all spatial units, sector dimensions, and tile boundaries conform strictly to power-of-two pixel scales. Every spatial query&mdash;from metatile collision lookups to camera clamps and minimap projections&mdash;is resolved via $O(1)$ bit-shift arithmetic.
+</p>
+
+<div style="overflow-x:auto;margin:24px 0;">
+  <table style="width:100%;border-collapse:collapse;font-size:0.85rem;border:1px solid var(--border-color,#E0E0E0);">
+    <thead>
+      <tr style="background:var(--bg-card,#F4F4F4);text-align:left;">
+        <th style="padding:10px 14px;border:1px solid var(--border-color,#E0E0E0);">Spatial Tier</th>
+        <th style="padding:10px 14px;border:1px solid var(--border-color,#E0E0E0);">Base Unit Composition</th>
+        <th style="padding:10px 14px;border:1px solid var(--border-color,#E0E0E0);">Pixel Dimensions</th>
+        <th style="padding:10px 14px;border:1px solid var(--border-color,#E0E0E0);">Hexadecimal Span</th>
+        <th style="padding:10px 14px;border:1px solid var(--border-color,#E0E0E0);">Bit-Shift Operation</th>
+        <th style="padding:10px 14px;border:1px solid var(--border-color,#E0E0E0);">World Capacity</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);font-weight:600;">Sub-Tile (Atomic)</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);">1 &times; 1 micro-unit</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);">8 &times; 8 px</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);font-family:monospace;">0x08 &times; 0x08</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);font-family:monospace;">&gt;&gt; 3</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);">262,144 in Overworld</td>
+      </tr>
+      <tr style="background:var(--bg-card,#FAFAFA);">
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);font-weight:600;">Gameplay Metatile</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);">2 &times; 2 sub-tiles</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);">16 &times; 16 px</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);font-family:monospace;">0x10 &times; 0x10</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);font-family:monospace;">&gt;&gt; 4</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);">65,536 in Overworld</td>
+      </tr>
+      <tr>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);font-weight:600;">Structural Megatile</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);">2 &times; 2 metatiles</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);">32 &times; 32 px</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);font-family:monospace;">0x20 &times; 0x20</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);font-family:monospace;">&gt;&gt; 5</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);">16,384 in Overworld</td>
+      </tr>
+      <tr style="background:var(--bg-card,#FAFAFA);">
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);font-weight:600;">Indoor Quadrant</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);">16 &times; 16 metatiles</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);">256 &times; 256 px</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);font-family:monospace;">0x0100 &times; 0x0100</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);font-family:monospace;">&gt;&gt; 8</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);">4 per Supertile</td>
+      </tr>
+      <tr>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);font-weight:600;">Standard Sector / Supertile</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);">32 &times; 32 metatiles</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);">512 &times; 512 px</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);font-family:monospace;">0x0200 &times; 0x0200</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);font-family:monospace;">&gt;&gt; 9</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);">64 Sectors / 256 Supertiles</td>
+      </tr>
+      <tr style="background:var(--bg-card,#FAFAFA);">
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);font-weight:600;">2&times;2 Linked Mega-Sector</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);">64 &times; 64 metatiles</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);">1024 &times; 1024 px</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);font-family:monospace;">0x0400 &times; 0x0400</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);font-family:monospace;">&gt;&gt; 10</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);">Contiguous multi-sector union</td>
+      </tr>
+      <tr>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);font-weight:600;">Full Overworld Canvas</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);">256 &times; 256 metatiles</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);">4096 &times; 4096 px</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);font-family:monospace;">0x1000 &times; 0x1000</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);font-family:monospace;">&gt;&gt; 12</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);">16,777,216 px&sup2; (8 &times; 8 Sectors)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>Core Conversion Mathematical Equations</h3>
+<p>
+  Given Shadow Link's continuous position $(X, Y)$ within the 16-bit world space $[0, 4095] 	imes [0, 4095]$, the engine executes the following fast bit-shift and bitwise masking routines:
+</p>
+<pre style="background:#111111;color:#F0F0F0;padding:16px;border-radius:4px;overflow-x:auto;font-size:0.84rem;line-height:1.5;"><code>// 1. Global Metatile Coordinates (16x16 px cells)
+const tile_x = X &gt;&gt; 4;
+const tile_y = Y &gt;&gt; 4;
+
+// 2. Overworld Sector Indexing (8x8 grid of 512x512 px sectors)
+const sec_col   = (X &gt;&gt; 9) &amp; 0x07;
+const sec_row   = (Y &gt;&gt; 9) &amp; 0x07;
+const sector_id = (sec_row &lt;&lt; 3) | sec_col;   // Range: 0x00 to 0x3F (0..63)
+
+// 3. Sector-Local Pixel &amp; Metatile Offsets
+const local_px = X &amp; 0x01FF;                  // Range: 0..511 px
+const local_py = Y &amp; 0x01FF;
+const local_tx = (X &amp; 0x01FF) &gt;&gt; 4;           // Range: 0..31 metatiles
+const local_ty = (Y &amp; 0x01FF) &gt;&gt; 4;
+
+// 4. Sector-Local 1D Linear Buffer Index
+const cell_idx = (local_ty &lt;&lt; 5) | local_tx;  // Range: 0..1023 (32x32 array)</code></pre>
+
+<hr style="border:0;border-top:1px solid var(--border-color,#E0E0E0);margin:36px 0;">
+
+<h2>3. Overworld 8&times;8 Sector Grid, Multi-Sector Linking &amp; Camera Clamps</h2>
+<p>
+  The overworld surface is structured as 64 discrete $512 	imes 512	ext{ px}$ sectors arranged in an 8-column by 8-row grid. Each sector maintains its own collision matrix, elevation profile, and entity spawn tables.
+</p>
+
+<h3>Dynamic Multi-Sector Region Linking</h3>
+<p>
+  While standard classic engines restrict the player to rigid screen-by-screen scrolling, modern action-RPGs require open continuous fields, vast lakes, and expansive castle grounds. The Sword Slasher engine solves this through <strong>Multi-Sector Region Linking</strong>. Multiple adjacent sectors can be fused into contiguous scrollable domains using three metadata descriptors:
+</p>
+<ul>
+  <li><code>sec_root_sector_id</code> &mdash; The top-left anchor sector ID (<code>0x00..0x3F</code>) of the region.</li>
+  <li><code>sec_span_cols</code> &mdash; Horizontal extent in sectors (e.g. <code>2</code> for a double-wide field).</li>
+  <li><code>sec_span_rows</code> &mdash; Vertical extent in sectors (e.g. <code>2</code> for a quad-sector mega-region).</li>
+</ul>
+
+<h3>Dynamic Viewport Camera Scroll Clamps ($0600 SNES Register Emulation)</h3>
+<p>
+  When Shadow Link traverses within a linked region, the camera smoothly tracks the player without edge stutter. The camera clamp boundaries are computed dynamically based on the root sector's coordinates:
+</p>
+<pre style="background:#111111;color:#F0F0F0;padding:16px;border-radius:4px;overflow-x:auto;font-size:0.84rem;line-height:1.5;"><code>const root_col = sec_root_sector_id &amp; 0x07;
+const root_row = (sec_root_sector_id &gt;&gt; 3) &amp; 0x07;
+
+const region_min_x = root_col * 512;
+const region_min_y = root_row * 512;
+const region_max_x = (root_col + sec_span_cols) * 512;
+const region_max_y = (root_row + sec_span_rows) * 512;
+
+// Clamp camera within the region perimeter for logical viewport (Vw, Vh)
+camera_x = Math.max(region_min_x, Math.min(player_x - Vw / 2, region_max_x - Vw));
+camera_y = Math.max(region_min_y, Math.min(player_y - Vh / 2, region_max_y - Vh));</code></pre>
+
+<h3>Intra-Region vs. Inter-Region Boundary Transitions</h3>
+<ol>
+  <li><strong>Intra-Region Crossing (Same Root ID)</strong>:
+    When the player crosses a 512 px grid line between sectors sharing the same <code>sec_root_sector_id</code>, scrolling is completely seamless. No pauses, wipes, or entity flushes occur. <code>active_sector_id</code> updates in-place.
+  </li>
+  <li><strong>Inter-Region Crossing (Different Root ID)</strong>:
+    When the player's collision bounding box crosses the boundary of a linked region, the engine triggers a <strong>24-frame Inter-Region Transition Protocol</strong>:
+    <ul>
+      <li><strong>Step 1 (Frame 0)</strong>: Actor AI, enemy updates, and environmental timers are immediately paused.</li>
+      <li><strong>Step 2 (Frames 1&ndash;24)</strong>: The viewport camera linearly interpolates from the old region clamp to the new region clamp while translating the player sprite 16 pixels across the threshold.</li>
+      <li><strong>Step 3 (Frame 24)</strong>: Transient projectiles and dynamic particle pools are cleared, the new sector's camera clamps take effect, and the <code>BIT_VISITED</code> flag is permanently set in <code>RoomPersistenceFlags</code>.</li>
+    </ul>
+  </li>
+</ol>
+
+<hr style="border:0;border-top:1px solid var(--border-color,#E0E0E0);margin:36px 0;">
+
+<h2>4. Dual-Realm Shared-Coordinate Overlay Architecture</h2>
+<p>
+  Shadow Link's adventure incorporates a parallel reality: the <strong>Eclipse Rift Overworld</strong> (<code>realm_id = 1</code>) overlaid directly on top of the <strong>Base Overworld</strong> (<code>realm_id = 0</code>). Storing two independent 64-sector matrices would duplicate over 130,000 metatiles and inflate memory consumption. Instead, the engine implements a high-efficiency <strong>Delta Overlay Architecture</strong>:
+</p>
+<ul>
+  <li><strong>Unified Spatial Grid</strong>: Both the Base Overworld and the Eclipse Rift share identical $[0, 4095] 	imes [0, 4095]$ continuous pixel coordinates and 8 &times; 8 sector IDs.</li>
+  <li><strong>Sparse Delta Overrides</strong>: When rendering the Rift realm, the engine streams the base sector's geometry, applies the dark purple chromatic shift palette, and layers sparse metatile modifications from <code>sec_rift_delta_override_json</code>. Only altered walls, corrupted trees, and void pits require discrete storage.</li>
+  <li><strong>Phase-Shift Projection &amp; Solid-Tile Rebound</strong>:
+    Activating a Phase-Shift token transfers the player between realms at the exact same $(X, Y)$ coordinate. To prevent soft-locks, the engine evaluates destination collision before completing the shift: if the landing metatile at <code>(X &gt;&gt; 4, Y &gt;&gt; 4)</code> contains solid geometry, the shift is rejected, triggering a 12-frame particle rebound and returning the player safely to the origin realm.
+  </li>
+</ul>
+
+<hr style="border:0;border-top:1px solid var(--border-color,#E0E0E0);margin:36px 0;">
+
+<h2>5. Dual-Grid Underworld Architecture &amp; Interior Subsystems</h2>
+<p>
+  Indoor caverns, dungeons, and subterranean ruins require fundamentally different spatial rules than the expansive overworld. The engine completely isolates interior spaces into two dedicated systems:
+</p>
+
+<h3>System A: Primary 16&times;16 Underworld Supertile Grid (256 Supertiles)</h3>
+<p>
+  Large dungeons and multi-room complexes are mapped to a $16 	imes 16$ matrix comprising <strong>256 Supertiles</strong> (<code>0x00</code> through <code>0xFF</code>), where each supertile measures $512 	imes 512	ext{ px}$ ($32 	imes 32$ metatiles):
+</p>
+<ul>
+  <li><strong>Supertile 0x00 &mdash; Shadow Cave</strong>: Dedicated exclusively to Shadow Link's starting sanctuary and campaign headquarters. Supertiles <code>0x01</code> through <code>0xFF</code> remain empty slots ready for future multi-floor labyrinths.</li>
+  <li><strong>4-Quadrant Internal Subdivision</strong>: Every $512 	imes 512	ext{ px}$ supertile can be partitioned into four $256 	imes 256	ext{ px}$ quadrants (<code>NW = 0</code>, <code>NE = 1</code>, <code>SW = 2</code>, <code>SE = 3</code>) resolved via:
+    <code style="background:#222;color:#FFF;padding:2px 6px;border-radius:3px;">quadrant_id = ((local_y &gt;&gt; 8) &lt;&lt; 1) | (local_x &gt;&gt; 8)</code>.
+  </li>
+  <li><strong>Quadrant Layout Topologies</strong>:
+    <ul>
+      <li><code>FULL_4Q</code>: All four quadrants form a single unified $512 	imes 512	ext{ px}$ cavern room (used by Shadow Cave).</li>
+      <li><code>SPLIT_V_2X2Q</code>: Two vertical $256 	imes 512	ext{ px}$ chambers ({NW, SW} and {NE, SE}).</li>
+      <li><code>SPLIT_H_2X2Q</code>: Two horizontal $512 	imes 256	ext{ px}$ halls ({NW, NE} and {SW, SE}).</li>
+      <li><code>QUAD_4X1Q</code>: Four fully independent $256 	imes 256	ext{ px}$ single-screen rooms.</li>
+    </ul>
+  </li>
+  <li><strong>Supertile Cardinal Transitions</strong>:
+    North: <code>(id - 0x10) &amp; 0xFF</code> &middot; South: <code>(id + 0x10) &amp; 0xFF</code> &middot; West: <code>(id - 0x01) &amp; 0xFF</code> &middot; East: <code>(id + 0x01) &amp; 0xFF</code>.
+  </li>
+  <li><strong>Subtile vs. Supertile Transition Persistence</strong>:
+    Moving between quadrants within the same supertile updates the viewport camera clamp without resetting enemy states or cleared obstacles. Crossing between different supertiles triggers a complete entity purge and loads fresh room persistence state.
+  </li>
+</ul>
+
+<h3>System B: Secondary Interior Table &amp; Return Anchor Caching</h3>
+<p>
+  Isolated single-exit interiors (cottages, fairy shrines, item vaults) are held in a secondary index of 40 standalone rooms (<code>0x100</code> to <code>0x127</code>). Whenever Shadow Link steps across an interior threshold, the engine caches his exact exit point:
+</p>
+<pre style="background:#111111;color:#F0F0F0;padding:16px;border-radius:4px;overflow-x:auto;font-size:0.84rem;line-height:1.5;"><code>overworldReturnAnchor = {
+  realmId:  activeRealmId,
+  sectorId: activeSectorId,
+  worldX:   playerWorldX,
+  worldY:   playerWorldY + 16, // Drop 16 px south of doorway
+  facing:   'DOWN'
+};</code></pre>
+<p>
+  Stepping onto the interior's south exit mat immediately restores Shadow Link to <code>overworldReturnAnchor</code> on the overworld canvas (defaulting to Sector <code>0x1B</code> at $X = 1792, Y = 1808$ outside Shadow Cave when exiting at game start).
+</p>
+
+<hr style="border:0;border-top:1px solid var(--border-color,#E0E0E0);margin:36px 0;">
+
+<h2>6. 3-Layer Compositing, Occlusion &amp; Runtime Tile Mutation</h2>
+<p>
+  Visual rendering and depth sorting execute through a deterministic 3-layer compositing pipeline modeled after classic 16-bit arcade hardware:
+</p>
+
+<h3>Compositing Layers</h3>
+<ol>
+  <li><strong>BG1 &mdash; Base Terrain Layer</strong>:
+    Renders solid ground, rock faces, deep water, pit voids, floor tiles, and stair triggers. All standard physical obstacle collision is evaluated against BG1 metatile flags.
+  </li>
+  <li><strong>BG2 &mdash; Overhead Canopy &amp; Bridge Layer</strong>:
+    Contains tree branches, archways, and overhead footbridges. BG2 tiles incorporate two dynamic bits:
+    <ul>
+      <li><code>priority_bit</code> &mdash; When set to <code>1</code> and the player's <code>elevationLayer === 0</code>, the tile renders <strong>above</strong> the player sprite, creating realistic occlusion under arches.</li>
+      <li><code>elevationLayer</code> &mdash; When the player ascends stairs and switches to <code>elevationLayer === 1</code>, the player sprite renders <strong>above</strong> BG2 and collides against upper bridge railings.</li>
+    </ul>
+  </li>
+  <li><strong>BG3 &mdash; HUD &amp; Interactive Overlay Layer</strong>:
+    Renders the fixed viewport interface: heart containers, active Y-item box, magic meter, dialogue modals, and the full-screen spatial world map.
+  </li>
+</ol>
+
+<h3>TileMutationBuffer &amp; Permanent RoomPersistenceFlags</h3>
+<ul>
+  <li><strong>TileMutationBuffer</strong>:
+    When Shadow Link slashes a bush, lifts a jar, or bombs a cracked cavern wall, modifying the immutable BEJSON file would corrupt disk assets. Instead, all dynamic alterations are recorded in an in-memory $O(1)$ lookup table:
+    <code style="background:#222;color:#FFF;padding:2px 6px;border-radius:3px;">Map&lt;cell_idx, replacement_tile_id&gt;</code>.
+    The collision bitmask is immediately zeroed in RAM, enabling real-time environmental destruction without persistent file churn.
+  </li>
+  <li><strong>RoomPersistenceFlags (Uint32Array[320])</strong>:
+    Permanent world progression is tracked across 320 bitfield integers (indices <code>0..255</code> for Underworld Supertiles, <code>256..319</code> for Overworld Sectors):
+    <ul>
+      <li><code>Bits 0..3</code>: Unlocked cardinal doors (N, S, W, E).</li>
+      <li><code>Bits 4..7</code>: Blown-open bombable wall fissures.</li>
+      <li><code>Bits 8..13</code>: Opened treasure chests.</li>
+      <li><code>Bit 14</code>: Dungeon guardian / boss defeated state.</li>
+      <li><code>Bit 15</code>: Sector/supertile visited flag (reveals map sector).</li>
+    </ul>
+  </li>
+</ul>
+
+<hr style="border:0;border-top:1px solid var(--border-color,#E0E0E0);margin:36px 0;">
+
+<h2>7. Player Kinematics &amp; 7-State Movement State Machine</h2>
+<p>
+  Shadow Link's movement and physics are governed by a deterministic 7-state dispatch table (<code>PlayerMovementStateMachine</code>), ensuring that player state transitions are strictly isolated:
+</p>
+
+<div style="overflow-x:auto;margin:24px 0;">
+  <table style="width:100%;border-collapse:collapse;font-size:0.85rem;border:1px solid var(--border-color,#E0E0E0);">
+    <thead>
+      <tr style="background:var(--bg-card,#F4F4F4);text-align:left;">
+        <th style="padding:10px 14px;border:1px solid var(--border-color,#E0E0E0);">State Code</th>
+        <th style="padding:10px 14px;border:1px solid var(--border-color,#E0E0E0);">Identifier</th>
+        <th style="padding:10px 14px;border:1px solid var(--border-color,#E0E0E0);">Velocity</th>
+        <th style="padding:10px 14px;border:1px solid var(--border-color,#E0E0E0);">Kinematics &amp; Collision Rules</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);font-family:monospace;font-weight:700;">0x00</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);font-weight:600;">LNMOVE_WALK</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);">2.5 px/frame</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);">Standard 8-directional walking with 4 px corner-chamfer sliding and portal trigger detection.</td>
+      </tr>
+      <tr style="background:var(--bg-card,#FAFAFA);">
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);font-family:monospace;font-weight:700;">0x01</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);font-weight:600;">SWMOVE_SWIM</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);">1.8 px/frame</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);">Deep-water propulsion; requires <code>flippers_unlocked</code> flag, else rebounds player to shore.</td>
+      </tr>
+      <tr>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);font-family:monospace;font-weight:700;">0x02</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);font-weight:600;">JUMPMV_LEDGE</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);">Parabolic Arc</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);">One-way ledge leap; disables obstacle collision mid-air; clamps $(X, Y)$ within active region; $Z(t) = 12 \sin(\pi t / 18)$.</td>
+      </tr>
+      <tr style="background:var(--bg-card,#FAFAFA);">
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);font-family:monospace;font-weight:700;">0x03</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);font-weight:600;">DASHMV_BOOTS</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);">5.5 px/frame</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);">Axis-locked sprint; impacting solid obstacles triggers a 14-frame recoil state with camera screen shake.</td>
+      </tr>
+      <tr>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);font-family:monospace;font-weight:700;">0x04</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);font-weight:600;">HLDEMO_PITFALL</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);">Spiral Suction</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);">Pulls player toward tile center (20 frames, sprite scaling 1.0 &rarr; 0.15); warps to pit target or deducts 20 HP.</td>
+      </tr>
+      <tr style="background:var(--bg-card,#FAFAFA);">
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);font-family:monospace;font-weight:700;">0x05</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);font-weight:600;">BGISMV_CARRY</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);">2.0 px/frame</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);">Lifts interactive metatile from TileMutationBuffer; pins item sprite above player head; throws on action key.</td>
+      </tr>
+      <tr>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);font-family:monospace;font-weight:700;">0x06</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);font-weight:600;">ITMHKM_GRAPPLE</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);">7.0 px/frame</td>
+        <td style="padding:8px 14px;border:1px solid var(--border-color,#E0E0E0);">High-speed linear grapple pull toward target anchor post; suspends pitfall and water collision mid-flight.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<hr style="border:0;border-top:1px solid var(--border-color,#E0E0E0);margin:36px 0;">
+
+<h2>8. Context-Sensitive Interactive World Map Overlay (X Button)</h2>
+<p>
+  Pressing the <strong>X Button</strong> (or toggling the Map button on touchscreens) triggers the full-screen spatial world map overlay, adapting its projection automatically based on whether Shadow Link is outdoors or indoors:
+</p>
+
+<h3>Outdoors Projection &mdash; Overworld 8&times;8 Field Map</h3>
+<ul>
+  <li><strong>Downscaled Virtual Canvas</strong>: Projects the complete $4096 	imes 4096	ext{ px}$ overworld onto a $1024 	imes 1024	ext{ px}$ buffer using clean 1:4 coordinate downscaling:
+    <code style="background:#222;color:#FFF;padding:2px 6px;border-radius:3px;">map_x = world_x &gt;&gt; 2</code>, <code style="background:#222;color:#FFF;padding:2px 6px;border-radius:3px;">map_y = world_y &gt;&gt; 2</code>.
+  </li>
+  <li><strong>8&times;8 Sector Grid Display</strong>: Renders all 64 sector rectangles with high-contrast outlines, dynamically color-coding discovered sectors (based on <code>BIT_VISITED</code>) and highlighting <strong>Shadow Cave</strong> at Sector <code>0x1B</code>.</li>
+  <li><strong>Player Reticle &amp; Live Heading</strong>: Draws a pulsating scarlet marker at Shadow Link's exact screen-space coordinates $(S_x, S_y)$, indicating current facing orientation.</li>
+  <li><strong>Dual View Modes</strong>:
+    <ul>
+      <li><strong>Perspective Overview Mode</strong>: Tilts the full 8 &times; 8 canvas along a subtle 3D isometric plane, providing an expansive macro-view of the entire realm.</li>
+      <li><strong>Regional Zoom Mode</strong>: Magnifies the active sector and its adjacent neighbors by $2	imes$, allowing granular navigation through intricate mountain passes and forest labyrinths.</li>
+    </ul>
+  </li>
+</ul>
+
+<h3>Indoors Projection &mdash; Underworld Dungeon Supertile Map</h3>
+<ul>
+  <li><strong>16&times;16 Supertile Matrix</strong>: Displays the $16 	imes 16$ underworld floor plan with an interactive vertical floor selector (<code>B2</code> through <code>3F</code>).</li>
+  <li><strong>Quadrant Level Detail</strong>: Drills down into active supertiles to expose individual $256 	imes 256	ext{ px}$ quadrants (<code>NW, NE, SW, SE</code>), displaying locked doors, cracked bombable walls, and treasure chest states retrieved in real-time from <code>RoomPersistenceFlags</code>.</li>
+  <li><strong>Home Sanctuary Landmark</strong>: Prominently identifies Supertile <code>0x00</code> (Shadow Cave) with its southern threshold doorway connector, ensuring the player always maintains spatial orientation relative to home base.</li>
+</ul>
+
+<hr style="border:0;border-top:1px solid var(--border-color,#E0E0E0);margin:36px 0;">
+
+<h2>9. Cross-Engine Parity &amp; Deployment Topology</h2>
+<p>
+  A foundational invariant of the BEJSON 105 ecosystem is <strong>Multi-Engine Parity</strong>: the exact same data schema must run interchangeably across multiple client runtimes without modification:
+</p>
+<ol>
+  <li><strong>React TypeScript Runtime (<code>src/</code>)</strong>: Modern component-driven front-end featuring responsive canvas scaling, touch D-pad virtual controls, and audio synthesizers.</li>
+  <li><strong>Vanilla JavaScript Runtime (<code>Engines/JS/</code>)</strong>: Lightweight, zero-dependency browser implementation utilizing raw HTML5 Canvas 2D contexts, ideal for resource-constrained mobile web views.</li>
+  <li><strong>Experimental Native Single-File Standalone (<code>standalone-game.html</code>)</strong>: A fully compiled, self-contained single-file distribution embedding all game data, sprite matrices, and audio assets directly into HTML/JS, running 100% offline with zero external network requests.</li>
+</ol>
+<p>
+  All three targets boot natively in <strong>Shadow Cave</strong> (Supertile <code>0x00</code>), transition smoothly across the southern threshold into Overworld Sector <code>0x1B</code>, and execute identical bit-shift collision routines verified by headless Chromium Playwright test suites.
+</p>
+
+</div><div style="margin-top:28px;padding-top:18px;border-top:1px solid var(--border-color,#E0E0E0);"><h3 style="margin:0 0 10px;">Linked Articles &amp; Devlogs</h3><ul style="margin:0;padding-left:18px;"><li style="margin-bottom:6px;"><a href="../../app/bejson/sword-slasher-rpg--shadow-link-s-awakening/index.html" style="color:var(--primary-color,#DE2626);text-decoration:underline;font-weight:600;">Sword Slasher RPG: Shadow Link's Awakening</a> <span style="color:var(--text-muted,#666);font-size:0.82rem;">(2026-11-16)</span></li></ul></div></div>
+    
+    
+    
+    <hr style="border:0; border-top:1px solid #eee; margin:40px 0;">
+    <h3 style="margin-bottom:20px; font-weight:800; color:#333;">Related Content</h3>
+    <div class="grid"><a href="../../projects/bejson-104/index.html" class="card"><div class="card-img-container card-theme-dark"><img src="../../assets/legacy_bejson_104_libraries_polyglot_feed.webp" class="card-img" style="" alt="BEJSON_104 (Libraries_104)" onerror="this.onerror=null;this.src='../../assets/feed_img_dark.webp';this.parentElement.classList.add('card-default-media','card-overlay-visible')"><div class="card-text-overlay card-text-overlay-fallback"><span class="card-overlay-title">BEJSON_104 (Libraries_104)</span><span class="card-overlay-accent"></span><span class="card-overlay-meta">Projects</span></div></div><div class="card-content"><span class="card-type">PROJECT</span><h3>BEJSON_104 (Libraries_104)</h3><div class="card-meta">2026-11-24</div></div></a><a href="../../blog/projects/zero-sql-zero-orm-zero-saas-inside-the-bejson-cms-flat-file-engine/index.html" class="card"><div class="card-img-container card-theme-dark"><img src="../../assets/bejson_cms_engine_architecture_hero.webp" class="card-img" style="" alt="The Zero-SQL BEJSON CMS Architecture" onerror="this.onerror=null;this.src='../../assets/feed_img_dark.webp';this.parentElement.classList.add('card-default-media','card-overlay-visible')"><div class="card-text-overlay card-text-overlay-fallback"><span class="card-overlay-title">The Zero-SQL BEJSON CMS Architecture</span><span class="card-overlay-accent"></span><span class="card-overlay-meta">Projects</span></div></div><div class="card-content"><span class="card-type">BLOG</span><h3>The Zero-SQL BEJSON CMS Architecture</h3><div class="card-meta">2026-11-07 05:06:44</div></div></a><a href="../../page/projects/github/index.html" class="card"><div class="card-img-container card-theme-dark"><img src="../../assets/project_chunker_ecosystem_hero.webp" class="card-img" style="" alt="GitHub Ecosystem and Open Source Architecture" onerror="this.onerror=null;this.src='../../assets/feed_img_dark.webp';this.parentElement.classList.add('card-default-media','card-overlay-visible')"><div class="card-text-overlay card-text-overlay-fallback"><span class="card-overlay-title">GitHub Ecosystem and Open Source Architecture</span><span class="card-overlay-accent"></span><span class="card-overlay-meta">Projects</span></div></div><div class="card-content"><span class="card-type">PAGE</span><h3>GitHub Ecosystem and Open Source Architecture</h3><div class="card-meta">2026-11-10</div></div></a></div>
+    
+</article>
+        </main>
+        <aside class="sidebar">
+            <div class="sidebar-collapsible active" id="collapse-explore">
+                <button class="collapse-trigger" onclick="toggleCollapse('collapse-explore')">
+                    Explore <span class="chevron">▼</span>
+                </button>
+                <div class="collapse-content">
+                    <ul class="category-list">
+                        <li><a href="../../category/uncategorized/index.html">Uncategorized</a></li><li><a href="../../category/bejson/index.html">BEJSON</a></li><li><a href="../../category/projects/index.html">Projects</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sidebar-collapsible" id="collapse-apps">
+                <button class="collapse-trigger" onclick="toggleCollapse('collapse-apps')">
+                    Applications <span class="chevron">▼</span>
+                </button>
+                <div class="collapse-content">
+                    <ul class="category-list">
+                        <li><a href="../../apps/index.html">All Applications</a></li><li><a href="../../apps/bejson-web-editor/BEJSON_Editor_JS.html">BEJSON Web Editor</a></li><li><a href="../../apps/bejson-benchmark-suite/BEJSON_Interactive_Benchmark_Suite.html">BEJSON Benchmark Suite</a></li><li><a href="../../apps/sword-slasher--shadow-link-s-awakening/standalone-game.html">Sword Slasher: Shadow Link&#x27;s Awakening</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sidebar-collapsible" id="collapse-projects">
+                <button class="collapse-trigger" onclick="toggleCollapse('collapse-projects')">
+                    Projects <span class="chevron">▼</span>
+                </button>
+                <div class="collapse-content">
+                    <ul class="category-list">
+                        <li><a href="../../projects/index.html">All Projects</a></li><li><a href="../../projects/shadow-link-awakening/index.html">Shadow Link&#x27;s Awakening</a></li><li><a href="../../projects/bejson-104/index.html">BEJSON_104 (Libraries_104)</a></li><li><a href="../../projects/bejson-105/index.html">BEJSON_105 (Libraries_105)</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sidebar-collapsible" id="collapse-social">
+                <button class="collapse-trigger" onclick="toggleCollapse('collapse-social')">
+                    Connect <span class="chevron">▼</span>
+                </button>
+                <div class="collapse-content" style="padding: 10px 16px;">
+                    <div class="social-links-sidebar">
+                        <a href='https://github.com/boehnenelton' target='_blank' class='social-btn'>GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="copyright">&copy; 2026 <strong>boehnenelton2024</strong></div>
+                <div class="footer-links" style="display:flex; gap:20px;">
+                    <a href="../../index.html">Home</a>
+                    <a href="../../projects/index.html">Projects</a>
+                    <a href="../../apps/index.html">Apps</a>
+                </div>
+            </div>
+            <div class="footer-bottom-notice" style="text-align:center; font-size:0.75rem; margin-top:25px; color:var(--text-muted);">
+                Polyform Non Commercial - <a href="https://github.com/boehnenelton/BEJSON_CMS" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:underline;">BEJSON_CMS</a>
+            </div>
+        </div>
+    </footer>
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <img class="lightbox-content" id="lightbox-img">
+    </div>
+    <script>
+        function toggleMenu() {
+            const nav = document.getElementById('main-nav');
+            nav.classList.toggle('active');
+        }
+
+        function toggleNavDropdown(anchorEl, ev) {
+            if (ev) ev.preventDefault();
+            const parentLi = anchorEl.closest('.nav-dropdown');
+            if (parentLi) parentLi.classList.toggle('open');
+            return false;
+        }
+
+        function toggleCollapse(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('active');
+        }
+
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const closeBtn = document.querySelector('.lightbox-close');
+        document.querySelectorAll('.article-body img, .article-featured-image, .card-img').forEach(img => {
+            img.onclick = function(){
+                lightbox.style.display = "flex";
+                lightboxImg.src = this.src;
+            }
+        });
+        closeBtn.onclick = function() { lightbox.style.display = "none"; }
+        lightbox.onclick = function(e) { if(e.target !== lightboxImg) lightbox.style.display = "none"; }
+    </script>
+</body>
+</html>

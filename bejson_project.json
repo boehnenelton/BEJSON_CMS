@@ -4,7 +4,7 @@
   "Format_Creator": "Elton Boehnen",
   "Project_Name": "BEJSON_CMS",
   "Project_Version": "1901",
-  "Package_Version": "6",
+  "Package_Version": 7,
   "Project_Modified_Date": "2026-11-25T04:38:00+00:00",
   "Project_Description": "Personal BEJSON/MFDB-based CMS: Flask publisher, admin tooling, and exported static site (dark/light themes).",
   "Schema_Version": "1.8.0",
@@ -629,6 +629,7 @@
   ],
   "Type": "python",
   "Status": "Active",
-  "Versioned_UUID": "a22a0a10-9486-4724-8198-c7259ddb39a3",
-  "Archive_Filename": "BEJSON_CMS-V1901-PKG6.zip"
+  "Versioned_UUID": "62831e11-1cfb-403f-a394-1519f3c67408",
+  "Archive_Filename": "BEJSON_CMS-V1901-PKG6.zip",
+  "Last_Modified": "2026-12-06T18:36:10Z"
 }

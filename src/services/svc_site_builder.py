@@ -45,7 +45,7 @@ from domain.dom_card_renderer import (
     render_default_overlay_card_media,
 )
 from domain.dom_page_renderers import render_page, render_project_link_strip
-from domain.dom_seo_generator import write_sitemap_and_robots
+from domain.dom_seo_generator import build_seo_meta_tags, write_sitemap_and_robots, write_web_manifest
 from domain.dom_skeleton_engine import (
     SkeletonBuilder,
     apply_tags,
@@ -240,6 +240,22 @@ class SiteBuildManager:
             src_card = self._paths.brand_assets_dir / card_backdrop
             if not os.path.exists(dst_card) and src_card.exists():
                 shutil.copy2(str(src_card), dst_card)
+
+        seo_pack_dir = self._paths.brand_assets_dir / "seo"
+        if seo_pack_dir.exists():
+            icons_src = seo_pack_dir / "icons"
+            if icons_src.exists():
+                for icon_file in icons_src.iterdir():
+                    if icon_file.is_file():
+                        shutil.copy2(str(icon_file), os.path.join(output_dir, icon_file.name))
+            for sub in ("og", "rich"):
+                sub_src = seo_pack_dir / sub
+                if sub_src.exists():
+                    sub_dst = os.path.join(dst_assets, sub)
+                    os.makedirs(sub_dst, exist_ok=True)
+                    for asset_file in sub_src.iterdir():
+                        if asset_file.is_file():
+                            shutil.copy2(str(asset_file), os.path.join(sub_dst, asset_file.name))
 
         ensure_default_stylesheets(self._paths.styles_dir)
         allowed_sheets = set(list_stylesheets(self._paths.styles_dir))
@@ -504,10 +520,18 @@ class SiteBuildManager:
                     cat_name=page_item.get("page_cat_name", "Uncategorized"),
                     cat_slug=cat_slug,
                 ),
-                "seo_description": page_desc or build_ctx["site_desc"],
-                "seo_author": page_author,
-                "seo_image": f"{base_url.rstrip('/')}/assets/{featured_img if not is_missing_or_default_image(featured_img) else get_theme_default_card(selected_css)}" if base_url else "",
-                "current_url": f"{base_url.rstrip('/')}/{page_rel_link}" if base_url else "",
+                **build_seo_meta_tags(
+                    page_type=page_type,
+                    title=page_item.get("page_title", ""),
+                    description=page_desc or build_ctx["site_desc"],
+                    current_url=f"{base_url.rstrip('/')}/{page_rel_link}" if base_url else "",
+                    site_title=build_ctx["site_title"],
+                    base_url=base_url,
+                    og_image_url=self._resolve_social_og_image(output_dir, base_url, featured_img, selected_css)[0],
+                    og_image_type=self._resolve_social_og_image(output_dir, base_url, featured_img, selected_css)[1],
+                    date_published=page_date,
+                    author=page_author,
+                ),
                 "article_title": page_item.get("page_title", ""),
                 "category": page_item.get("page_cat_name", "Uncategorized"),
                 "article_body": rendered_body,
@@ -662,10 +686,17 @@ class SiteBuildManager:
             "recent_post_spotlight": generate_recent_post_spotlight_html(recent_post_entry, "", theme_stylesheet=selected_css),
             "newest_pages_link_list": generate_minimal_link_list_html(link_list_entries, limit=10),
             "breadcrumb_html": generate_breadcrumbs_html("home", rel_prefix=""),
-            "seo_description": build_ctx["site_desc"],
-            "seo_author": build_ctx["site_title"],
-            "seo_image": "",
-            "current_url": build_ctx["base_url"],
+            **build_seo_meta_tags(
+                page_type="home",
+                title=build_ctx["site_title"],
+                description=build_ctx["site_desc"],
+                current_url=f"{build_ctx['base_url'].rstrip('/')}/" if build_ctx["base_url"] else "",
+                site_title=build_ctx["site_title"],
+                base_url=build_ctx["base_url"],
+                og_image_url=self._resolve_social_og_image(output_dir, build_ctx["base_url"], None, selected_css)[0],
+                og_image_type="image/png",
+                author=build_ctx["default_author"],
+            ),
             "content_grid": home_grid + generate_ad_block(build_ctx["ad_units"], ""),
             "home_feed_display_style": "" if home_feed_enabled else "display:none;",
             "category_bar_above_html": category_bar_html if bar_pos == "above_bulletin" else "",
@@ -684,10 +715,17 @@ class SiteBuildManager:
         apps_tags.update({
             "page_title": "Applications",
             "breadcrumb_html": generate_breadcrumbs_html("app", title="Applications", rel_prefix="../", is_feed=True),
-            "seo_description": "Web Tools",
-            "seo_author": build_ctx["site_title"],
-            "seo_image": "",
-            "current_url": "",
+            **build_seo_meta_tags(
+                page_type="app",
+                title="Applications",
+                description="Interactive web tools, standalone utilities, and browser applications.",
+                current_url=f"{build_ctx['base_url'].rstrip('/')}/apps/" if build_ctx["base_url"] else "",
+                site_title=build_ctx["site_title"],
+                base_url=build_ctx["base_url"],
+                og_image_url=self._resolve_social_og_image(output_dir, build_ctx["base_url"], None, selected_css, "default_og_apps.png")[0],
+                og_image_type="image/png",
+                author=build_ctx["default_author"],
+            ),
             "content_grid": apps_grid + generate_ad_block(build_ctx["ad_units"], "../"),
         })
         self._write_feed_page(Path(output_dir, "apps", "index.html"), skel_cfg["active_apps_skeleton"], apps_tags, wrapper_skel)
@@ -707,10 +745,17 @@ class SiteBuildManager:
         projects_tags.update({
             "page_title": "Projects",
             "breadcrumb_html": generate_breadcrumbs_html("project", title="Projects", rel_prefix="../", is_feed=True),
-            "seo_description": "Technical projects, repositories, video walkthroughs, and public design notepads.",
-            "seo_author": build_ctx["site_title"],
-            "seo_image": f"{build_ctx['base_url'].rstrip('/')}/assets/{get_theme_default_card(selected_css)}" if build_ctx["base_url"] else "",
-            "current_url": f"{build_ctx['base_url'].rstrip('/')}/projects/index.html" if build_ctx["base_url"] else "",
+            **build_seo_meta_tags(
+                page_type="project_feed",
+                title="Projects",
+                description="Technical projects, repositories, video walkthroughs, and public design notepads.",
+                current_url=f"{build_ctx['base_url'].rstrip('/')}/projects/" if build_ctx["base_url"] else "",
+                site_title=build_ctx["site_title"],
+                base_url=build_ctx["base_url"],
+                og_image_url=self._resolve_social_og_image(output_dir, build_ctx["base_url"], None, selected_css, "default_og_projects.png")[0],
+                og_image_type="image/png",
+                author=build_ctx["default_author"],
+            ),
             "content_grid": projects_grid + generate_ad_block(build_ctx["ad_units"], "../"),
         })
         self._write_feed_page(Path(output_dir, "projects", "index.html"), skel_cfg["active_projects_skeleton"], projects_tags, wrapper_skel)
@@ -739,19 +784,76 @@ class SiteBuildManager:
             cat_tags.update({
                 "page_title": cat_name,
                 "breadcrumb_html": generate_breadcrumbs_html("category", title=cat_name, rel_prefix="../../", is_feed=True),
-                "seo_description": "",
-                "seo_author": build_ctx["site_title"],
-                "seo_image": "",
-                "current_url": "",
+                **build_seo_meta_tags(
+                    page_type="category",
+                    title=cat_name,
+                    description=f"Browsing all posts and projects in {cat_name}.",
+                    current_url=f"{build_ctx['base_url'].rstrip('/')}/category/{cat_slug}/" if build_ctx["base_url"] else "",
+                    site_title=build_ctx["site_title"],
+                    base_url=build_ctx["base_url"],
+                    og_image_url=self._resolve_social_og_image(output_dir, build_ctx["base_url"], None, selected_css)[0],
+                    og_image_type="image/png",
+                    author=build_ctx["default_author"],
+                ),
                 "category_name": cat_name,
                 "category_description": f"Browsing all items in {cat_name}.",
                 "content_grid": cat_grid + generate_ad_block(build_ctx["ad_units"], "../../"),
             })
             self._write_feed_page(Path(output_dir, "category", cat_slug, "index.html"), skel_cfg["active_category_skeleton"], cat_tags, wrapper_skel)
 
+    def _resolve_social_og_image(
+        self,
+        output_dir: str,
+        base_url: str,
+        featured_img: Optional[str],
+        selected_css: str,
+        default_og_filename: Optional[str] = None,
+    ) -> tuple[str, str]:
+        """Return (absolute_og_url, mime_type) for 1200x630 PNG/JPG social cards.
+
+        Auto-transcodes custom page images (including .webp) into 1200x630 sRGB JPEG
+        twins under assets/og/ so social crawlers never receive WebP or bad ratios.
+        """
+        base = (base_url or "").rstrip("/")
+        if not base:
+            return "", "image/png"
+
+        fallback_name = default_og_filename or (
+            "default_og_dark.png" if "dark" in (selected_css or "").lower() else "default_og_light.png"
+        )
+        og_dir = Path(output_dir) / "assets" / "og"
+        og_dir.mkdir(parents=True, exist_ok=True)
+
+        if featured_img and not is_missing_or_default_image(featured_img):
+            src_img = Path(output_dir) / "assets" / str(featured_img)
+            if src_img.exists() and src_img.is_file():
+                out_name = f"{src_img.stem}_og.jpg"
+                out_path = og_dir / out_name
+                if not out_path.exists():
+                    try:
+                        from PIL import Image, ImageOps
+                        with Image.open(src_img) as im:
+                            rgb = im.convert("RGB")
+                            fitted = ImageOps.fit(rgb, (1200, 630), method=Image.Resampling.LANCZOS)
+                            fitted.save(out_path, format="JPEG", quality=86, optimize=True)
+                    except Exception as exc:
+                        logging.debug("[SiteBuilder] OG transcode fallback for %s: %s", featured_img, exc)
+                if out_path.exists():
+                    return f"{base}/assets/og/{out_name}", "image/jpeg"
+
+        return f"{base}/assets/og/{fallback_name}", "image/png"
+
     def _finalize_seo_and_scrub(self, output_dir: str, build_ctx: dict[str, Any], feed_items: list[dict[str, Any]]) -> None:
-        self.log("Generating sitemap.xml and robots.txt...")
+        self.log("Generating sitemap.xml, robots.txt, and site.webmanifest...")
         write_sitemap_and_robots(output_dir, build_ctx["base_url"], feed_items, build_ctx["categories"])
+        is_dark = "dark" in (build_ctx["selected_css"] or "").lower()
+        write_web_manifest(
+            output_dir,
+            build_ctx["site_title"],
+            build_ctx["site_desc"],
+            theme_color="#DE2626",
+            background_color="#000000" if is_dark else "#FFFFFF",
+        )
         token = build_ctx["active_github_token"]
         if token:
             leaked_count = scrub_token_from_output(output_dir, token)

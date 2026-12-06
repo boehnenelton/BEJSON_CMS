@@ -6,11 +6,28 @@
     <title>{{page_title}} | {{site_title}}</title>
     <meta name="description" content="{{seo_description}}">
     <meta name="author" content="{{seo_author}}">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    {{canonical_link_html}}
+    <link rel="icon" href="{{rel_prefix}}favicon.ico" sizes="32x32">
+    <link rel="icon" href="{{rel_prefix}}favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="{{rel_prefix}}apple-touch-icon.png">
+    <link rel="manifest" href="{{rel_prefix}}site.webmanifest">
+    <meta property="og:site_name" content="{{site_title}}">
     <meta property="og:title" content="{{page_title}}">
     <meta property="og:description" content="{{seo_description}}">
     <meta property="og:image" content="{{seo_image}}">
-    <meta property="og:type" content="website">
+    <meta property="og:image:width" content="{{og_image_width}}">
+    <meta property="og:image:height" content="{{og_image_height}}">
+    <meta property="og:image:type" content="{{og_image_type}}">
+    <meta property="og:image:alt" content="{{og_image_alt}}">
+    <meta property="og:type" content="{{og_type}}">
     <meta property="og:url" content="{{current_url}}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{page_title}}">
+    <meta name="twitter:description" content="{{seo_description}}">
+    <meta name="twitter:image" content="{{seo_image}}">
+    <meta name="twitter:image:alt" content="{{og_image_alt}}">
+    {{json_ld_html}}
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Source+Code+Pro&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{rel_prefix}}style.css">
 </head>
@@ -50,7 +67,7 @@
     
     <div class="container main-layout">
         <main class="main-content">
-            <nav class="site-breadcrumbs" aria-label="Breadcrumb">{{breadcrumb_html}}</nav>
+            {{breadcrumb_html}}
             {{main_content_injection}}
         </main>
         <aside class="sidebar">

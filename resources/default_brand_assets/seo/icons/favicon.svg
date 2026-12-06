@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <style>
+    .cube-stroke { stroke: #000000; stroke-width: 1.5; stroke-linejoin: round; }
+    .face-top { fill: #FFFFFF; }
+    .face-top-cutout { fill: #E4E4E7; }
+    .face-left { fill: #000000; }
+    .face-right { fill: #DE2626; }
+    @media (prefers-color-scheme: dark) {
+      .cube-stroke { stroke: #FFFFFF; }
+      .face-top { fill: #FFFFFF; }
+      .face-top-cutout { fill: #18181B; }
+      .face-left { fill: #0E0E0E; }
+      .face-right { fill: #DE2626; }
+    }
+  </style>
+  <polygon class="face-top cube-stroke" points="16,4 26.4,10 16,16 5.6,10" />
+  <polygon class="face-top-cutout" points="16,7.3 21.2,10.3 16,13.3 10.8,10.3" />
+  <polygon class="face-left cube-stroke" points="16,16 5.6,10 5.6,22 16,28" />
+  <polygon class="face-right cube-stroke" points="16,16 26.4,10 26.4,22 16,28" />
+</svg>

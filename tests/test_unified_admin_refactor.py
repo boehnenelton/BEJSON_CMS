@@ -193,7 +193,10 @@ class TestBackwardCompatibilityShims(unittest.TestCase):
         self.assertIn(">BEJSON</span>", cat_bc)
 
         global_skel = (PROJECT_ROOT / "resources" / "templates" / "Global_Skeleton.html").read_text(encoding="utf-8")
-        self.assertIn('class="site-breadcrumbs"', global_skel)
+        self.assertEqual(generate_breadcrumbs_html("home", rel_prefix=""), "")
+        self.assertIn('class="site-breadcrumbs"', post_bc)
+        self.assertIn('class="site-breadcrumbs"', proj_bc)
+        self.assertIn('class="site-breadcrumbs"', cat_bc)
         self.assertIn("{{breadcrumb_html}}", global_skel)
 
 
@@ -360,3 +363,60 @@ class TestRedTeamRemediations(unittest.TestCase):
         self.assertIn("if cf_mgr.is_running:", pub_src)
         self.assertIn("if build_mgr.is_running:", pub_src)
         self.assertIn("port < 1024 or port > 65535 or port == admin_port", pub_src)
+
+    def test_seo_assets_meta_tags_and_manifest_pipeline(self):
+        seo_dir = Path(__file__).resolve().parent.parent / "resources" / "default_brand_assets" / "seo"
+        expected_assets = [
+            "og/default_og_dark.png",
+            "og/default_og_light.png",
+            "og/default_og_projects.png",
+            "og/default_og_apps.png",
+            "rich/default_rich_16x9.jpg",
+            "rich/default_rich_4x3.jpg",
+            "rich/default_rich_1x1.jpg",
+            "icons/favicon.ico",
+            "icons/favicon.svg",
+            "icons/favicon-16x16.png",
+            "icons/favicon-32x32.png",
+            "icons/apple-touch-icon.png",
+            "icons/icon-192.png",
+            "icons/icon-512.png",
+        ]
+        for rel in expected_assets:
+            self.assertTrue((seo_dir / rel).exists(), f"Missing SEO asset: {rel}")
+
+        from domain.dom_seo_generator import build_seo_meta_tags, write_web_manifest, write_sitemap_and_robots
+        import tempfile, json as _json
+
+        tags = build_seo_meta_tags(
+            page_type="news",
+            title="Launch Bulletin",
+            description="News release",
+            current_url="https://example.com/news/general/launch/index.html",
+            site_title="boehnenelton2024",
+            base_url="https://example.com",
+            og_image_url="https://example.com/assets/og/default_og_dark.png",
+            og_image_type="image/png",
+            date_published="2026-12-06",
+            author="Elton Boehnen",
+        )
+        self.assertEqual(tags["og_type"], "article")
+        self.assertEqual(tags["og_image_width"], "1200")
+        self.assertEqual(tags["og_image_height"], "630")
+        self.assertIn('rel="canonical"', tags["canonical_link_html"])
+        self.assertIn("NewsArticle", tags["json_ld_html"])
+        self.assertIn("default_rich_16x9.jpg", tags["json_ld_html"])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            m_path = write_web_manifest(tmp, "boehnenelton2024", "Zero-SQL CMS")
+            m_data = _json.loads(m_path.read_text(encoding="utf-8"))
+            self.assertEqual(len(m_data["icons"]), 2)
+            s_path, _ = write_sitemap_and_robots(
+                tmp,
+                "https://example.com",
+                [{"type": "news", "link": "news/general/launch/index.html", "date": "2026-12-06"}],
+                [{"cat_slug": "bejson"}],
+            )
+            s_xml = s_path.read_text(encoding="utf-8")
+            self.assertIn("https://example.com/projects/", s_xml)
+            self.assertIn("https://example.com/news/general/launch/", s_xml)

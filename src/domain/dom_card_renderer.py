@@ -392,7 +392,7 @@ def generate_breadcrumbs_html(
 ) -> str:
     """
     Build a semantic, type-anchored HTML breadcrumb trail:
-    - Home:           Home
+    - Home:           (omitted — returns empty string)
     - Post / Page:    Home / Posts (or Pages) / <Category> / <Title>
     - Project:        Home / Projects / <Title>
     - Projects Feed:  Home / Projects
@@ -404,7 +404,7 @@ def generate_breadcrumbs_html(
     crumbs: list[tuple[str, Optional[str]]] = []
 
     if norm_type == "home":
-        crumbs.append(("Home", None))
+        return ""
     else:
         crumbs.append(("Home", f"{safe_prefix}index.html"))
         type_label = TYPE_BREADCRUMB_LABELS.get(norm_type, norm_type.capitalize())
@@ -442,7 +442,7 @@ def generate_breadcrumbs_html(
             parts.append(f'<a href="{href}" class="crumb-link">{safe_label}</a>')
         else:
             parts.append(f'<span class="crumb-current" aria-current="page">{safe_label}</span>')
-    return "".join(parts)
+    return '<nav class="site-breadcrumbs" aria-label="Breadcrumb">' + "".join(parts) + "</nav>"
 
 
 

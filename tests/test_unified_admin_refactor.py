@@ -420,3 +420,72 @@ class TestRedTeamRemediations(unittest.TestCase):
             s_xml = s_path.read_text(encoding="utf-8")
             self.assertIn("https://example.com/projects/", s_xml)
             self.assertIn("https://example.com/news/general/launch/", s_xml)
+
+    def test_cli_and_dashboard_full_config_parity(self):
+        from infra.inf_config import SITE_CONFIG_SCHEMA_MAP
+        from domain.dom_skeleton_engine import DEFAULT_SKELETON_SITE_CONFIG
+
+        for skel_key in DEFAULT_SKELETON_SITE_CONFIG:
+            self.assertIn(skel_key, SITE_CONFIG_SCHEMA_MAP, f"Missing skeleton key in schema: {skel_key}")
+        for required_key in (
+            "title", "creator", "description", "base_url", "active_stylesheet",
+            "cf_project", "cf_account_pointer", "cf_token_pointer",
+            "github_username", "github_token_pointer", "github_stats_enabled", "github_post_strip_enabled",
+        ):
+            self.assertIn(required_key, SITE_CONFIG_SCHEMA_MAP)
+
+        bp_sys_src = (WEB_DIR / "blueprints" / "bp_system.py").read_text(encoding="utf-8")
+        self.assertIn("SITE_CONFIG_SCHEMA", bp_sys_src)
+        self.assertIn("save_ports", bp_sys_src)
+        self.assertIn("add_custom", bp_sys_src)
+
+        cli_src = (SRC_DIR / "cms-manage.py").read_text(encoding="utf-8")
+        for token in ("cmd_config_schema", "cmd_config_set_many", "cmd_config_ports", "--home-skeleton", "--stylesheet"):
+            self.assertIn(token, cli_src)
+
+    def test_rt11_to_rt16_remediations(self):
+        import tempfile
+        from domain.dom_seo_generator import build_seo_meta_tags, write_sitemap_and_robots
+        from infra.inf_config import set_service_port, get_service_ports
+        from infra.inf_paths import CMSPaths
+        from services.svc_site_builder import SiteBuildManager
+
+        # RT-11: _resolve_social_og_image blocks ../ traversal and falls back to default OG PNG
+        with tempfile.TemporaryDirectory() as tmp:
+            iso_paths = CMSPaths.from_project_root(Path(tmp))
+            mgr = SiteBuildManager(paths=iso_paths)
+            url, mime = mgr._resolve_social_og_image(tmp, "https://example.com", "../../etc/passwd", "dark.css")
+            self.assertEqual(url, "https://example.com/assets/og/default_og_dark.png")
+            self.assertEqual(mime, "image/png")
+
+        # RT-12 & RT-14: bp_system masks secrets and validates custom_key / skeleton routing
+        bp_sys_src = (WEB_DIR / "blueprints" / "bp_system.py").read_text(encoding="utf-8")
+        self.assertIn("is_secret_config_key", bp_sys_src)
+        self.assertIn("<REDACTED>", bp_sys_src)
+        self.assertIn("^[a-zA-Z0-9_.-]{1,64}$", bp_sys_src)
+
+        # RT-13: svc_site_builder sanitizes social links and escapes featured_img attribute
+        sb_src = (SRC_DIR / "services" / "svc_site_builder.py").read_text(encoding="utf-8")
+        self.assertIn('rel="noopener noreferrer"', sb_src)
+        self.assertIn("sanitize_href(", sb_src)
+
+        # RT-15: set_service_port blocks preview_port == admin_port collision (isolated sandbox)
+        with tempfile.TemporaryDirectory() as tmp_cfg:
+            iso_cfg_paths = CMSPaths.from_project_root(Path(tmp_cfg))
+            ports = get_service_ports(iso_cfg_paths)
+            ok, msg = set_service_port("preview_port", ports["admin_port"], paths=iso_cfg_paths)
+            self.assertFalse(ok)
+            self.assertIn("collides", msg)
+
+        # RT-16: robots.txt strips newline injection & blocks javascript: canonical URLs
+        with tempfile.TemporaryDirectory() as tmp:
+            _, robots_path = write_sitemap_and_robots(tmp, "https://evil.com\nDisallow: /", [], [])
+            robots_txt = robots_path.read_text(encoding="utf-8")
+            self.assertNotIn("Disallow: /", robots_txt)
+        bad_tags = build_seo_meta_tags(
+            page_type="page", title="T", description="D",
+            current_url="javascript:alert(1)", site_title="S",
+            base_url="javascript:alert(1)", og_image_url="javascript:alert(1)",
+        )
+        self.assertEqual(bad_tags["canonical_link_html"], "")
+        self.assertEqual(bad_tags["seo_image"], "")

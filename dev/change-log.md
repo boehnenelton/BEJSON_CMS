@@ -1,3 +1,10 @@
+## [19.3.1] - 2026-12-08 - BKS-1 V103 Writing, Job & AI Writing Call Compliance (PKG 7)
+- Replaced all 10 `src/lib/lib_bejson_Writing_bks_*.py` modules with the BKS-1 V103 (kit 1.1.6) compliant set from `libraries_104` v5.7.4.
+- Installed the 4 BKS-1 compliant `src/lib/lib_bejson_Job_*.py` modules (`bejson_errors` 1.0.0, `job_core` 1.0.2, `job_validator` 1.0.0, `job_runner` 1.0.1) and `src/lib/lib_bejson_AI_ai_writing_call.py` (1.0.0).
+- Updated `src/lib/lib_bejson_AI_ai_writing.py` (1.1.0 -> 1.2.0) to route `ai_writing_call()` through `lib_bejson_AI_ai_writing_call.ai_writing_call_run()` for bounded transient retries, typed error codes, secret scrubbing, and `WritingText` provenance.
+- Updated `src/lib/lib_bejson_CMS_bks_blog_jobs.py` (1.1.0 -> 1.1.1) to route all JobMaker 104a plan/template loads, check-P validations, and PID-locked atomic saves through `lib_bejson_Job_job_core` and `lib_bejson_Job_job_validator`, and pass `slug=job_slug` to `bks_export_write` (BKS-1 Rule R6).
+- Added `BKS-1_Rule_Book-V103.md` and `BKS-1_Official_Job_and_Writing_Schemas_and_Rules-V103.md` under `docs/`.
+
 ## [19.3.0] - 2026-12-06 — `news` Post Type & Editorial Homepage Skeleton (`Home_News_Skeleton.html`)
 - Added `news` (bulletin) post type across `dom_page_renderers.py`, `dom_card_renderer.py` (`Home / News / <Category> / <Title>` breadcrumbs), `svc_site_builder.py`, and `bp_pages.py`.
 - Created `Home_News_Skeleton.html` (and `SkeletonBuilder.build_home_news_skeleton()`):

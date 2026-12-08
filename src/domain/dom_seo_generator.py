@@ -12,6 +12,17 @@ from pathlib import Path
 from typing import Optional
 
 
+def _sanitize_http_url(url: Optional[str]) -> str:
+    """Reject CR/LF/NUL/whitespace-injected strings and allow only http:// or https:// URLs."""
+    raw = (url or "").strip()
+    if not raw or any(ch in raw for ch in ("\r", "\n", "\x00", " ", "\t")):
+        return ""
+    low = raw.lower()
+    if low.startswith("http://") or low.startswith("https://"):
+        return raw
+    return ""
+
+
 def _xml_escape(text: Optional[str]) -> str:
     return (text or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
 
@@ -25,7 +36,7 @@ def write_sitemap_and_robots(
     """Write `sitemap.xml` and `robots.txt` into `output_dir`."""
     out_path = Path(output_dir)
     out_path.mkdir(parents=True, exist_ok=True)
-    base = (base_url or "https://example.com").rstrip("/")
+    base = (_sanitize_http_url(base_url) or "https://example.com").rstrip("/")
 
     urls: list[tuple[str, Optional[str]]] = [
         (base + "/", None),
@@ -105,7 +116,7 @@ def build_json_ld_script(
     rich_images: Optional[list[str]] = None,
 ) -> str:
     """Emit an XSS-safe JSON-LD <script> block for WebSite, Article, NewsArticle, or CollectionPage."""
-    base = (base_url or "").rstrip("/")
+    base = _sanitize_http_url(base_url).rstrip("/")
     images: list[str] = []
     if image_url:
         images.append(image_url)
@@ -171,7 +182,7 @@ def build_seo_meta_tags(
     author: str = "",
 ) -> dict[str, str]:
     """Build complete Open Graph, Twitter Card, Canonical, and JSON-LD template tags."""
-    base = (base_url or "").rstrip("/")
+    base = _sanitize_http_url(base_url).rstrip("/")
     rich_images = (
         [
             f"{base}/assets/rich/default_rich_16x9.jpg",
@@ -182,17 +193,19 @@ def build_seo_meta_tags(
         else []
     )
     is_article = (page_type or "").lower() in ("page", "post", "news", "project")
-    safe_url = _html_mod.escape(current_url or "", quote=True)
+    clean_current_url = _sanitize_http_url(current_url)
+    clean_og_url = _sanitize_http_url(og_image_url)
+    safe_url = _html_mod.escape(clean_current_url, quote=True)
     safe_alt = _html_mod.escape(
         f"{title} — {site_title}" if title and title != site_title else (site_title or title),
         quote=True,
     )
-    canonical_html = f'<link rel="canonical" href="{safe_url}">' if current_url else ""
+    canonical_html = f'<link rel="canonical" href="{safe_url}">' if clean_current_url else ""
 
     return {
         "seo_description": _html_mod.escape(description or "", quote=True),
         "seo_author": _html_mod.escape(author or site_title or "", quote=True),
-        "seo_image": _html_mod.escape(og_image_url or "", quote=True),
+        "seo_image": _html_mod.escape(clean_og_url, quote=True),
         "og_type": "article" if is_article else "website",
         "og_image_width": "1200",
         "og_image_height": "630",
@@ -204,10 +217,10 @@ def build_seo_meta_tags(
             page_type=page_type,
             title=title,
             description=description,
-            url=current_url,
+            url=clean_current_url,
             site_title=site_title,
             base_url=base_url,
-            image_url=og_image_url,
+            image_url=clean_og_url,
             date_published=date_published,
             author=author,
             rich_images=rich_images,

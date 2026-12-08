@@ -11,11 +11,11 @@ Module Purpose:  BKS-1 AI Writing & Generation Bridge powered by the CLI_AI 48
                  Book Documents via lib_bejson_Writing_bks_store.
 Format_Scope:    104db (Book Document) | 104a (JobMaker plan & AI model registries)
 Release_Version: 300
-Version:         1.1.0
-Date:            2026-11-03
+Version:         1.2.0
+Date:            2026-12-08
 Author:          Elton Boehnen · boehnenelton2024@gmail.com · boehnenelton2024.pages.dev · github.com/boehnenelton
 Format_Creator:  Elton Boehnen
-RELATIONAL_ID:   e19f7a42-3c81-4b50-9d24-6f8b2a1e4c90
+RELATIONAL_ID:   66d156d0-bfee-4268-84af-0300ef593b5a
 """
 
 import hashlib
@@ -27,7 +27,7 @@ import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 
 logger = logging.getLogger("lib_bejson_AI_ai_writing")
 
@@ -50,6 +50,7 @@ for _candidate_path in (
 import lib_bejson_Core_bejson_core as Core
 from lib_bejson_AI_ai_dispatch import PROVIDERS, ai_dispatch_call
 from lib_bejson_AI_ai_response import AIResponse
+from lib_bejson_AI_ai_writing_call import AIWritingError, ai_writing_call_run
 import lib_bejson_Writing_bks_booktypes as BookTypes
 import lib_bejson_Writing_bks_derive as Derive
 import lib_bejson_Writing_bks_gates as Gates
@@ -164,32 +165,67 @@ def ai_writing_call(
     **config,
 ) -> AIResponse:
     """
-    Execute an AI generation call via CLI_AI 48's ai_dispatch_call().
-    If 'gemini' or 'genai' fails due to missing google-genai SDK, automatically
-    falls back to 'geminirest' (zero-SDK stdlib REST).
+    Execute an AI generation call through the BKS-1 compliant
+    lib_bejson_AI_ai_writing_call.ai_writing_call_run() layer (bounded retries,
+    typed error codes, secret scrubbing, and WritingText provenance).
+    If 'gemini' or 'genai' fails with sdk_missing, falls back to 'geminirest'.
     """
     normalized_provider = (provider or "geminirest").strip().lower()
     if normalized_provider not in PROVIDERS:
         normalized_provider = "geminirest"
 
-    response = ai_dispatch_call(
-        normalized_provider,
-        user_input,
-        model_id=model_id,
-        system_instruction=system_instruction,
-        **config,
-    )
-    if not response.get("success") and normalized_provider in ("gemini", "genai"):
-        err_text = str(response.get("error") or "").lower()
-        if "sdk" in err_text or "genai" in err_text or "import" in err_text:
+    temperature = config.get("temperature")
+    max_tokens = config.get("max_tokens") or config.get("max_output_tokens")
+
+    def _run(active_provider: str) -> AIResponse:
+        reply = ai_writing_call_run(
+            user_input,
+            provider=active_provider,
+            model_id=model_id,
+            system_instruction=system_instruction,
+            temperature=temperature,
+            max_tokens=max_tokens,
+            dispatch_fn=ai_dispatch_call,
+        )
+        return AIResponse(
+            success=True,
+            content=str(reply),
+            text=str(reply),
+            thought=getattr(reply, "thought", ""),
+            provider=reply.provider,
+            model=reply.model_id,
+            model_id=reply.model_id,
+            error=None,
+        )
+
+    try:
+        return _run(normalized_provider)
+    except AIWritingError as exc:
+        if exc.code == "sdk_missing" and normalized_provider in ("gemini", "genai"):
             logger.info("[ai_writing] Falling back from %s to geminirest", normalized_provider)
-            response = ai_dispatch_call(
-                "geminirest",
-                user_input,
-                model_id=model_id,
-                system_instruction=system_instruction,
-            )
-    return response
+            try:
+                return _run("geminirest")
+            except AIWritingError as fb_exc:
+                return AIResponse(
+                    success=False,
+                    content="",
+                    text="",
+                    provider=fb_exc.provider or "geminirest",
+                    model=fb_exc.model_id or model_id,
+                    model_id=fb_exc.model_id or model_id,
+                    error=str(fb_exc),
+                    error_code=fb_exc.code,
+                )
+        return AIResponse(
+            success=False,
+            content="",
+            text="",
+            provider=exc.provider or normalized_provider,
+            model=exc.model_id or model_id,
+            model_id=exc.model_id or model_id,
+            error=str(exc),
+            error_code=exc.code,
+        )
 
 
 def _strip_outer_code_fence(text: str) -> str:

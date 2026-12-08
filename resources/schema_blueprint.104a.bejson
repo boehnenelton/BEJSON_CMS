@@ -28,85 +28,85 @@
       "Category",
       "cat_slug",
       "[{\"name\":\"cat_name\",\"type\":\"string\"},{\"name\":\"cat_slug\",\"type\":\"string\"}]",
-      "2026-12-06T10:44:31.662746Z"
+      "2026-12-08T13:31:14.232143Z"
     ],
     [
       "PageRecord",
       "page_uuid",
       "[{\"name\":\"page_uuid\",\"type\":\"string\"},{\"name\":\"page_title\",\"type\":\"string\"},{\"name\":\"page_slug\",\"type\":\"string\"},{\"name\":\"page_cat_name\",\"type\":\"string\"},{\"name\":\"page_type\",\"type\":\"string\"},{\"name\":\"page_created_at\",\"type\":\"string\"},{\"name\":\"page_external_url\",\"type\":\"string\"},{\"name\":\"page_author_name\",\"type\":\"string\"},{\"name\":\"page_featured_img\",\"type\":\"string\"},{\"name\":\"page_template_key\",\"type\":\"string\"},{\"name\":\"page_featured_video_url\",\"type\":\"string\"},{\"name\":\"page_topical_links\",\"type\":\"string\"},{\"name\":\"page_featured_diagram\",\"type\":\"string\"},{\"name\":\"page_project_uuid\",\"type\":\"string\"}]",
-      "2026-12-06T10:44:31.662848Z"
+      "2026-12-08T13:31:14.232221Z"
     ],
     [
       "StandaloneApp",
       "app_uuid",
       "[{\"name\":\"app_uuid\",\"type\":\"string\"},{\"name\":\"app_name\",\"type\":\"string\"},{\"name\":\"app_slug\",\"type\":\"string\"},{\"name\":\"app_description\",\"type\":\"string\"},{\"name\":\"app_entry_file\",\"type\":\"string\"},{\"name\":\"app_featured_img\",\"type\":\"string\"}]",
-      "2026-12-06T10:44:31.662884Z"
+      "2026-12-08T13:31:14.232250Z"
     ],
     [
       "AuthorProfile",
       "author_display_name",
       "[{\"name\":\"author_display_name\",\"type\":\"string\"},{\"name\":\"author_bio\",\"type\":\"string\"},{\"name\":\"author_avatar_url\",\"type\":\"string\"}]",
-      "2026-12-06T10:44:31.662904Z"
+      "2026-12-08T13:31:14.232268Z"
     ],
     [
       "AdUnit",
       "ad_uuid",
       "[{\"name\":\"ad_uuid\",\"type\":\"string\"},{\"name\":\"ad_name\",\"type\":\"string\"},{\"name\":\"ad_banner_url\",\"type\":\"string\"},{\"name\":\"ad_target_url\",\"type\":\"string\"},{\"name\":\"ad_zone\",\"type\":\"string\"},{\"name\":\"ad_active\",\"type\":\"boolean\"}]",
-      "2026-12-06T10:44:31.662941Z"
+      "2026-12-08T13:31:14.232288Z"
     ],
     [
       "SiteConfig",
       "sys_key",
       "[{\"name\":\"sys_key\",\"type\":\"string\"},{\"name\":\"sys_value\",\"type\":\"string\"}]",
-      "2026-12-06T10:44:31.662960Z"
+      "2026-12-08T13:31:14.232302Z"
     ],
     [
       "SocialLink",
       "social_platform_name",
       "[{\"name\":\"social_platform_name\",\"type\":\"string\"},{\"name\":\"social_target_url\",\"type\":\"string\"}]",
-      "2026-12-06T10:44:31.662975Z"
+      "2026-12-08T13:31:14.232315Z"
     ],
     [
       "NavLink",
       "nav_display_label",
       "[{\"name\":\"nav_display_label\",\"type\":\"string\"},{\"name\":\"nav_target_url\",\"type\":\"string\"}]",
-      "2026-12-06T10:44:31.662990Z"
+      "2026-12-08T13:31:14.232330Z"
     ],
     [
       "AI_Profile",
       "Name",
       "[{\"name\":\"Record_Type_Parent\",\"type\":\"string\"},{\"name\":\"Name\",\"type\":\"string\"},{\"name\":\"Archetype\",\"type\":\"string\"},{\"name\":\"Persona\",\"type\":\"string\"},{\"name\":\"SystemInstruction\",\"type\":\"string\"},{\"name\":\"Active\",\"type\":\"boolean\"},{\"name\":\"MaxResponseTokens\",\"type\":\"integer\"},{\"name\":\"Creativity\",\"type\":\"number\"},{\"name\":\"Tone\",\"type\":\"array\"},{\"name\":\"Formality\",\"type\":\"string\"},{\"name\":\"Verbosity\",\"type\":\"string\"},{\"name\":\"EmotionalExpression_Enabled\",\"type\":\"boolean\"},{\"name\":\"EmotionalExpression_Intensity\",\"type\":\"number\"},{\"name\":\"CodeInterpreter_Enabled\",\"type\":\"boolean\"},{\"name\":\"EphemeralMemory\",\"type\":\"boolean\"},{\"name\":\"CodeParsing_Mode\",\"type\":\"string\"},{\"name\":\"CodeParsing_Languages\",\"type\":\"array\"},{\"name\":\"CodeParsing_StructureValidation\",\"type\":\"boolean\"},{\"name\":\"CodeParsing_VersionControl\",\"type\":\"boolean\"},{\"name\":\"Thinking_Supported\",\"type\":\"boolean\"},{\"name\":\"ForbiddenTopics\",\"type\":\"array\"},{\"name\":\"Avatar_Type\",\"type\":\"string\"},{\"name\":\"Avatar_sourceUrl\",\"type\":\"string\"},{\"name\":\"Avatar_Data\",\"type\":\"string\"}]",
-      "2026-12-06T10:44:31.663033Z"
+      "2026-12-08T13:31:14.232369Z"
     ],
     [
       "PageVideoMetadata",
       "video_meta_uuid",
       "[{\"name\":\"video_meta_uuid\",\"type\":\"string\"},{\"name\":\"page_uuid\",\"type\":\"string\"},{\"name\":\"video_embed_url\",\"type\":\"string\"},{\"name\":\"video_duration\",\"type\":\"string\"},{\"name\":\"video_provider\",\"type\":\"string\"},{\"name\":\"video_transcript_uuid\",\"type\":\"string\"}]",
-      "2026-12-06T10:44:31.663056Z"
+      "2026-12-08T13:31:14.232388Z"
     ],
     [
       "PageDocumentMetadata",
       "doc_meta_uuid",
       "[{\"name\":\"doc_meta_uuid\",\"type\":\"string\"},{\"name\":\"page_uuid\",\"type\":\"string\"},{\"name\":\"doc_asset_uuid\",\"type\":\"string\"},{\"name\":\"doc_version\",\"type\":\"string\"},{\"name\":\"doc_file_size\",\"type\":\"integer\"},{\"name\":\"doc_download_rules\",\"type\":\"string\"}]",
-      "2026-12-06T10:44:31.663076Z"
+      "2026-12-08T13:31:14.232405Z"
     ],
     [
       "MediaAsset",
       "asset_filename",
       "[{\"name\":\"asset_filename\",\"type\":\"string\"},{\"name\":\"asset_original_name\",\"type\":\"string\"},{\"name\":\"asset_file_hash\",\"type\":\"string\"},{\"name\":\"asset_file_size\",\"type\":\"integer\"},{\"name\":\"asset_mime_type\",\"type\":\"string\"},{\"name\":\"asset_uploaded_at\",\"type\":\"string\"}]",
-      "2026-12-06T10:44:31.663097Z"
+      "2026-12-08T13:31:14.232424Z"
     ],
     [
       "ExternalMedia",
       "extmedia_uuid",
       "[{\"name\":\"extmedia_uuid\",\"type\":\"string\"},{\"name\":\"extmedia_name\",\"type\":\"string\"},{\"name\":\"extmedia_type\",\"type\":\"string\"},{\"name\":\"extmedia_url\",\"type\":\"string\"},{\"name\":\"extmedia_created_at\",\"type\":\"string\"}]",
-      "2026-12-06T10:44:31.663116Z"
+      "2026-12-08T13:31:14.232440Z"
     ],
     [
       "ExternalConfig",
       "config_key",
       "[{\"name\":\"service_name\",\"type\":\"string\"},{\"name\":\"config_key\",\"type\":\"string\"},{\"name\":\"config_val\",\"type\":\"string\"},{\"name\":\"pointer_ref\",\"type\":\"string\"},{\"name\":\"description\",\"type\":\"string\"}]",
-      "2026-12-06T10:44:31.663133Z"
+      "2026-12-08T13:31:14.232457Z"
     ]
   ]
 }

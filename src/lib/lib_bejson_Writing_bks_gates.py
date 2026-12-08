@@ -6,10 +6,10 @@ Architecture:    BKS-1 (BEJSON Book Standard) Writing family. Non-AI book organi
 Format_Scope:    104db (Book Document) | 104a (JobMaker plan)
 Release_Version: 300
 Version:         see VERSION below
-Date:            2026-10-29
+Date:            2026-11-15
 Author:          Elton Boehnen · boehnenelton2024@gmail.com · boehnenelton2024.pages.dev · github.com/boehnenelton
 Format_Creator:  Elton Boehnen
-RELATIONAL_ID:   9f9d0e40-80a3-4020-90f1-f46ebf05eb85
+RELATIONAL_ID:   86f5827e-93b7-4a6e-a52b-5530dbf0de34
 """
 
 import re
@@ -18,10 +18,12 @@ from typing import List, Optional, Tuple
 import lib_bejson_Writing_bks_derive as Derive
 import lib_bejson_Writing_bks_errors as Errors
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 GATE_KEYS = ("min_words", "max_words", "must_include", "no_placeholders", "md_wellformed")
 _PLACEHOLDER_RE = re.compile(r"\b(TODO|TBD|FIXME|lorem ipsum)\b|\[\s*insert[^\]]*\]|\[\.\.\.\]", re.I)
-_HEADING_RE = re.compile(r"^#{1,6}\s+(.*?)\s*#*\s*$", re.M)
+_HEADING_RE = re.compile(r"^[ \t]{0,3}#{1,6}[ \t]+(.+?)[ \t]*#*[ \t]*$", re.M)  # 1.0.1: up to 3 leading spaces (CommonMark)
+_FENCE_LINE_RE = re.compile(r"^[ \t]{0,3}```", re.M)
+_FENCED_BLOCK_RE = re.compile(r"^[ \t]{0,3}```.*?^[ \t]{0,3}```[^\n]*$", re.M | re.S)
 
 # Why: BookType audit profiles expand to a fixed rule set so a gate never depends on a shell (BKS-1 9.4).
 # Input: profile name (none|standard|strict), minimum words, required section headings.
@@ -58,13 +60,13 @@ def bks_gates_evaluate(body: Optional[str], rules: Optional[dict]) -> Tuple[bool
     if rules.get("max_words") and words > rules["max_words"]:
         failures.append(f"max_words={rules['max_words']} exceeded ({words} words)")
     if rules.get("must_include"):
-        headings = {h.strip().lower() for h in _HEADING_RE.findall(text)}
+        headings = {h.strip().lower() for h in _HEADING_RE.findall(_FENCED_BLOCK_RE.sub(" ", text))}  # a heading inside a code fence is code
         for section in rules["must_include"]:
             if section.strip().lower() not in headings:
                 failures.append(f"missing heading '{section}'")
     if rules.get("no_placeholders") and _PLACEHOLDER_RE.search(text):
         failures.append("placeholder text found")
-    if rules.get("md_wellformed") and sum(1 for ln in text.split("\n") if ln.lstrip().startswith("```")) % 2:
+    if rules.get("md_wellformed") and len(_FENCE_LINE_RE.findall(text)) % 2:
         failures.append("unclosed code fence")
     if failures:
         return False, "; ".join(failures)

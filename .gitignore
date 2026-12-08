@@ -9,4 +9,7 @@ __pycache__/
 .publisher_server.pid
 storage/tmp/
 storage/logs/
+logs/
+*.log
+.wrangler/
 .DS_Store

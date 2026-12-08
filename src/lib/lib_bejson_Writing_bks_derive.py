@@ -6,10 +6,10 @@ Architecture:    BKS-1 (BEJSON Book Standard) Writing family. Non-AI book organi
 Format_Scope:    104db (Book Document) | 104a (JobMaker plan)
 Release_Version: 300
 Version:         see VERSION below
-Date:            2026-10-29
+Date:            2026-11-15
 Author:          Elton Boehnen · boehnenelton2024@gmail.com · boehnenelton2024.pages.dev · github.com/boehnenelton
 Format_Creator:  Elton Boehnen
-RELATIONAL_ID:   f9cf407a-634b-4ddd-b525-094994f3a138
+RELATIONAL_ID:   cd49c94b-f1c5-4638-b8c3-2372fcc98bb3
 """
 
 import hashlib
@@ -19,9 +19,9 @@ import uuid
 from datetime import datetime, timezone
 from typing import Iterable, List, Optional
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 TIMESTAMP_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
-_FENCE_RE = re.compile(r"```.*?```", re.S)
+_FENCE_RE = re.compile(r"^[ \t]{0,3}```.*?^[ \t]{0,3}```[^\n]*$", re.M | re.S)  # 1.0.1: a fence is a line starting (0-3 spaces) with ```
 
 # Why: every body is stored and hashed in one canonical form (BKS-1 R3 / 6.5).
 # Input: raw model or user text. Output: text with \n line ends and no trailing whitespace.
@@ -30,12 +30,12 @@ def bks_derive_normalize_body(text: Optional[str]) -> Optional[str]:
         return None
     return text.replace("\r\n", "\n").replace("\r", "\n").rstrip()
 
-# Why: word_count is a derived field; one rule everywhere (whitespace tokens, fenced code excluded).
+# Why: word_count is a derived field; one rule everywhere (whitespace tokens, fenced code excluded; a fence is a line that starts with ``` after at most three spaces, so inline triple backticks and indented code are counted).
 # Input: body text or None. Output: integer count (0 for None).
 def bks_derive_count_words(text: Optional[str]) -> int:
     if not text:
         return 0
-    return len(_FENCE_RE.sub("", text).split())
+    return len(_FENCE_RE.sub(" ", text).split())
 
 # Why: the book content hash is the fingerprint exports are checked against (BKS-1 8.4). Only structure, titles and text are hashed.
 # Input: book title and an iterable of (order_index, uuid, parent_uuid_or_None, kind, title, body_or_None) for EVERY chapter row, parts included.
@@ -99,3 +99,14 @@ def bks_derive_slugify(text: str, fallback: str = "book") -> str:
     base = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode("ascii")
     slug = re.sub(r"[^a-z0-9]+", "-", base.lower()).strip("-")
     return slug[:60].strip("-") or fallback
+
+
+# Why: plan dates are JobMaker's date-only form (YYYY-MM-DD).
+def bks_derive_is_date(value: object) -> bool:
+    if not isinstance(value, str):
+        return False
+    try:
+        datetime.strptime(value, "%Y-%m-%d")
+        return True
+    except ValueError:
+        return False

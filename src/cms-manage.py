@@ -168,10 +168,22 @@ def cmd_publish(args=None):
         web_dir = str(SCRIPT_PATH / "web")
         if web_dir not in sys.path:
             sys.path.insert(0, web_dir)
-        from services.svc_site_builder import SiteBuildManager as _SiteBuildManager
+        from services.svc_site_builder import BuildOptions as _BuildOptions, SiteBuildManager as _SiteBuildManager
         from services.svc_cloudflare_deploy import deploy_cloudflare
-        _execute = lambda: _SiteBuildManager().run_build()
-        _execute()
+        from domain.dom_skeleton_engine import save_skeleton_config as _save_skel_cfg
+
+        home_skel = getattr(args, "home_skeleton", None)
+        if home_skel:
+            ok_s, msg_s = _save_skel_cfg({"active_home_skeleton": home_skel}, db=get_db())
+            if not ok_s:
+                print(f"[!] Invalid --home-skeleton: {msg_s}")
+                return
+            print(f"[*] Active homepage skeleton set to: {home_skel}")
+
+        stylesheet = getattr(args, "stylesheet", None)
+        output_dir = getattr(args, "output_dir", None)
+        opts = _BuildOptions(output_dir=output_dir, stylesheet=stylesheet)
+        _SiteBuildManager().run_build(opts)
         print("[✓] Static site successfully republished.")
         if getattr(args, "deploy", False):
             deploy_cloudflare(getattr(args, "project", None))
@@ -1730,21 +1742,105 @@ def cmd_restore(args):
             return
     print("Restore complete.")
 
+def _apply_validated_config_kv(db, key: str, value: str) -> tuple[bool, str]:
+    from infra.inf_config import SITE_CONFIG_SCHEMA_MAP, set_site_config_value
+    from domain.dom_skeleton_engine import DEFAULT_SKELETON_SITE_CONFIG, save_skeleton_config
+    from domain.dom_theme_engine import ensure_default_stylesheets, list_stylesheets
+    from infra.inf_paths import get_default_paths
+
+    paths = get_default_paths()
+    if key == "active_stylesheet":
+        ensure_default_stylesheets(paths.styles_dir)
+        allowed = list_stylesheets(paths.styles_dir)
+        if value not in allowed:
+            return False, f"Invalid stylesheet '{value}'. Available: {', '.join(allowed)}"
+        set_site_config_value(db, key, value)
+        return True, f"Config set: {key} = {value}"
+
+    if key in DEFAULT_SKELETON_SITE_CONFIG:
+        ok, msg = save_skeleton_config({key: value}, db=db, paths=paths)
+        return ok, (f"Config set: {key} = {value}" if ok else msg)
+
+    schema_entry = SITE_CONFIG_SCHEMA_MAP.get(key)
+    if schema_entry and schema_entry.get("choices") and value not in schema_entry["choices"]:
+        return False, f"Invalid value '{value}' for {key}. Allowed: {', '.join(schema_entry['choices'])}"
+
+    set_site_config_value(db, key, value)
+    if key == "title":
+        set_site_config_value(db, "site_name", value)
+    return True, f"Config set: {key} = {value}"
+
 def cmd_config_set(args):
     db = get_db()
-    if args.desc:
+    if getattr(args, "desc", None):
         print("Note: --desc is not supported by the live SiteConfig schema (sys_key, sys_value only) -- ignored.")
-    existing = next((c for c in db.get_records("SiteConfig") if c.get("sys_key") == args.key), None)
-    if existing:
-        db.update_record("SiteConfig", "sys_key", args.key, {"sys_value": args.value})
-    else:
-        _checked_add(db, "SiteConfig", {"sys_key": args.key, "sys_value": args.value})
-    print(f"Config set: {args.key} = {args.value}")
+    ok, msg = _apply_validated_config_kv(db, args.key, args.value)
+    print(msg if ok else f"Error: {msg}")
+
+def cmd_config_set_many(args):
+    db = get_db()
+    for pair in (args.pairs or []):
+        if "=" not in pair:
+            print(f"Error: expected KEY=VALUE format, got '{pair}'")
+            continue
+        k, v = pair.split("=", 1)
+        ok, msg = _apply_validated_config_kv(db, k.strip(), v.strip())
+        print(msg if ok else f"Error: {msg}")
 
 def cmd_config_list(args):
+    from infra.inf_config import get_effective_site_config, get_site_config_map, is_secret_config_key
     db = get_db()
-    recs = db.get_records("SiteConfig")
-    print(json.dumps({r["sys_key"]: r["sys_value"] for r in recs}, indent=2))
+    data = get_effective_site_config(db) if getattr(args, "all", False) else get_site_config_map(db)
+    if not getattr(args, "show_secrets", False):
+        data = {k: ("<REDACTED>" if (is_secret_config_key(k) and v and not str(v).startswith("ENV:")) else v) for k, v in data.items()}
+    print(json.dumps(data, indent=2))
+
+def cmd_config_schema(args):
+    from infra.inf_config import SITE_CONFIG_SCHEMA, SITE_CONFIG_SECTIONS, get_effective_site_config
+    from domain.dom_skeleton_engine import SKELETON_SLOT_DEFINITIONS, list_slot_skeleton_options
+    from domain.dom_theme_engine import ensure_default_stylesheets, list_stylesheets
+    from infra.inf_paths import get_default_paths
+
+    db = get_db()
+    paths = get_default_paths()
+    effective = get_effective_site_config(db)
+    ensure_default_stylesheets(paths.styles_dir)
+    stylesheets = list_stylesheets(paths.styles_dir)
+
+    enriched = []
+    for item in SITE_CONFIG_SCHEMA:
+        row = dict(item)
+        row["current"] = effective.get(item["key"], item.get("default", ""))
+        if item["type"] == "stylesheet":
+            row["choices"] = stylesheets
+        elif item["type"] == "skeleton" and item["key"] in SKELETON_SLOT_DEFINITIONS:
+            row["choices"] = list_slot_skeleton_options(item["key"], skel_dir=paths.templates_dir)
+        enriched.append(row)
+
+    if getattr(args, "json", False):
+        print(json.dumps(enriched, indent=2))
+        return
+
+    for sec_id, sec_title in SITE_CONFIG_SECTIONS:
+        print(f"\n=== {sec_title} ===")
+        for row in enriched:
+            if row["section"] != sec_id:
+                continue
+            choices = f" | options: {', '.join(row['choices'])}" if row.get("choices") else ""
+            print(f"  {row['key']} = {row['current']!r}{choices}")
+            print(f"      {row['description']}")
+
+def cmd_config_ports(args):
+    from infra.inf_config import get_service_ports, set_service_port
+    if getattr(args, "set_pairs", None):
+        for pair in args.set_pairs:
+            if "=" not in pair:
+                print(f"Error: expected PORT_KEY=PORT_NUM, got '{pair}'")
+                continue
+            k, v = pair.split("=", 1)
+            ok, msg = set_service_port(k.strip(), v.strip())
+            print(msg if ok else f"Error: {msg}")
+    print(json.dumps(get_service_ports(), indent=2))
 
 def cmd_config_delete(args):
     db = get_db()
@@ -1754,11 +1850,14 @@ def cmd_config_delete(args):
         print(f"Config key not found: {args.key}")
 
 def cmd_config_get(args):
+    from infra.inf_config import SITE_CONFIG_SCHEMA_MAP
     db = get_db()
     recs = db.get_records("SiteConfig")
     entry = next((r for r in recs if r.get("sys_key") == args.key), None)
     if entry:
         print(f"{entry.get('sys_key')}: {entry.get('sys_value')}")
+    elif args.key in SITE_CONFIG_SCHEMA_MAP:
+        print(f"{args.key}: {SITE_CONFIG_SCHEMA_MAP[args.key].get('default', '')} (default)")
     else:
         print(f"Config key not found: {args.key}")
 
@@ -2463,17 +2562,28 @@ def main():
     p_apinfo.add_argument("uuid", help="App UUID or slug")
 
     # Config Management
-    p_config = subparsers.add_parser("config", help="Configuration operations")
+    p_config = subparsers.add_parser("config", help="Full SiteConfig & service port configuration")
     config_sub = p_config.add_subparsers(dest="op")
-    
-    p_cset = config_sub.add_parser("set", help="Set a config value")
+
+    p_cset = config_sub.add_parser("set", help="Set and validate any config value")
     p_cset.add_argument("key", help="Config key")
     p_cset.add_argument("value", help="Config value")
     p_cset.add_argument("--desc", help="Config description")
-    
-    config_sub.add_parser("list", help="List configs")
 
-    p_cget = config_sub.add_parser("get", help="Get a specific config value")
+    p_csetm = config_sub.add_parser("set-many", help="Set multiple KEY=VALUE config pairs at once")
+    p_csetm.add_argument("pairs", nargs="+", help="One or more KEY=VALUE pairs")
+
+    p_clist = config_sub.add_parser("list", help="List SiteConfig values")
+    p_clist.add_argument("--all", action="store_true", help="Include all canonical defaults")
+    p_clist.add_argument("--show-secrets", action="store_true", help="Show unredacted secret values")
+
+    p_cschema = config_sub.add_parser("schema", help="Show all configurable CMS keys, defaults, valid choices, and live values")
+    p_cschema.add_argument("--json", action="store_true", help="Emit schema as JSON")
+
+    p_cports = config_sub.add_parser("ports", help="View or update service ports in config/config.json")
+    p_cports.add_argument("--set", dest="set_pairs", nargs="+", help="Update one or more PORT_KEY=PORT pairs")
+
+    p_cget = config_sub.add_parser("get", help="Get a specific config value (falls back to canonical default)")
     p_cget.add_argument("key", help="Config key")
 
     p_cdel = config_sub.add_parser("delete", help="Delete a config value")
@@ -2571,6 +2681,9 @@ def main():
 
     # Static Publish
     p_pub = subparsers.add_parser("publish", help="Compile and publish static site to storage/builds")
+    p_pub.add_argument("--stylesheet", help="Override theme stylesheet (e.g. dark.css or light.css; defaults to active_stylesheet)")
+    p_pub.add_argument("--home-skeleton", dest="home_skeleton", help="Set active homepage skeleton before building (e.g. Home_News_Skeleton.html)")
+    p_pub.add_argument("--output-dir", dest="output_dir", help="Optional build output directory override")
     p_pub.add_argument("--deploy", action="store_true", help="Deploy immediately to Cloudflare Pages after compilation")
     p_pub.add_argument("--project", help="Cloudflare Pages target project name")
 
@@ -2605,7 +2718,7 @@ def main():
         "asset": lambda a: {"add": cmd_asset_add, "delete": cmd_asset_delete, "optimize": cmd_asset_optimize, "list": lambda _: cmd_db_list(argparse.Namespace(entity="assets", filter=None)), "add-external": cmd_asset_add_external, "delete-external": cmd_asset_delete_external, "list-external": cmd_asset_list_external}.get(a.op, lambda _: p_asset.print_help())(a) if a.op else p_asset.print_help(),
         "diagram": lambda a: {"validate": cmd_diagram_validate, "import": cmd_diagram_import, "list": cmd_diagram_list}.get(a.op, lambda _: p_diag.print_help())(a) if a.op else p_diag.print_help(),
         "app": lambda a: {"add": cmd_app_add, "update": cmd_app_update, "delete": cmd_app_delete, "list": cmd_app_list, "info": cmd_app_info, "get": cmd_app_info}.get(a.op, lambda _: p_app.print_help())(a) if a.op else p_app.print_help(),
-        "config": lambda a: {"set": cmd_config_set, "get": cmd_config_get, "list": cmd_config_list, "delete": cmd_config_delete}.get(a.op, lambda _: p_config.print_help())(a) if a.op else p_config.print_help(),
+        "config": lambda a: {"set": cmd_config_set, "set-many": cmd_config_set_many, "get": cmd_config_get, "list": cmd_config_list, "schema": cmd_config_schema, "ports": cmd_config_ports, "delete": cmd_config_delete}.get(a.op, lambda _: p_config.print_help())(a) if a.op else p_config.print_help(),
 
         "serve": cmd_serve,
         "db": lambda a: cmd_db_list(a) if a.op == "list" else p_db.print_help()

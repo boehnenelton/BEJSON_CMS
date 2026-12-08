@@ -14,11 +14,11 @@ Module Purpose:  Integrates the BKS-1 Standardized Book & Job System
                    6. Approve & Overwrite Target CMS Post (PageRecord + pages_db/<uuid>.json)
 Format_Scope:    104db (Book Document, Job Registry, Page Content) | 104a (Job Plan, CMS Links, Context Bubble) | 104 (BookType, ContextFiles)
 Release_Version: 300
-Version:         1.1.0
-Date:            2026-11-03
+Version:         1.1.1
+Date:            2026-12-08
 Author:          Elton Boehnen · boehnenelton2024@gmail.com · boehnenelton2024.pages.dev · github.com/boehnenelton
 Format_Creator:  Elton Boehnen
-RELATIONAL_ID:   f82d9a14-7b63-4e09-8c51-3a4e1b9d6c72
+RELATIONAL_ID:   53e3bfcb-2a63-4bf5-aba4-077daac7939a
 """
 
 import json
@@ -31,7 +31,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-VERSION = "1.1.0"
+VERSION = "1.1.1"
 
 logger = logging.getLogger("lib_bejson_CMS_bks_blog_jobs")
 
@@ -51,6 +51,8 @@ import lib_bejson_Writing_bks_registry as Registry
 import lib_bejson_Writing_bks_render as Render
 import lib_bejson_Writing_bks_store as Store
 import lib_bejson_Writing_bks_validator as Validator
+import lib_bejson_Job_job_core as JobCore
+import lib_bejson_Job_job_validator as JobValidator
 from lib_bejson_AI_ai_writing import (
     ai_writing_generate_chapter,
     ai_writing_generate_outline_plan,
@@ -788,7 +790,7 @@ def cms_bks_bootstrap(cms_root: Optional[Any] = None) -> Dict[str, Any]:
                     for c in Store.bks_store_chapters(sample_book)
                 },
             )
-            Core.bejson_core_atomic_write(str(tpl_path), tpl_plan)
+            JobCore.bejson_job_core_save(str(tpl_path), tpl_plan)
 
         _upsert_registry_entry(
             paths["registry"],
@@ -916,7 +918,7 @@ def cms_bks_get_job_detail(cms_root_or_slug: Any, job_slug: Optional[str] = None
     doc = Store.bks_store_load(str(book_path))
     book = Store.bks_store_book(doc)
     chapters = [c for c in Store.bks_store_chapters(doc) if Store.bks_store_is_writable(c)]
-    plan_doc = Core.bejson_core_load_file(str(plan_path)) if plan_path.exists() else Plan.bks_plan_from_book(doc)
+    plan_doc = JobCore.bejson_job_core_load(str(plan_path)) if plan_path.exists() else Plan.bks_plan_from_book(doc)
     link = _get_cms_link(paths["cms_links"], job_slug)
 
     bt_map = BookTypes.bks_booktypes_list(str(paths["book_types"]))
@@ -1111,7 +1113,10 @@ def cms_bks_create_blog_job(
         raise ValueError(f"Generated plan failed BKS-1 P validation: {plan_val.problems}")
 
     plan_path = paths["jobs"] / f"{job_slug}.bejson"
-    Core.bejson_core_atomic_write(str(plan_path), plan_doc)
+    JobCore.bejson_job_core_save(str(plan_path), plan_doc)
+    job_val = JobValidator.bejson_job_validator_validate_file(str(plan_path), book_path=str(book_path))
+    if not job_val.valid:
+        raise ValueError(f"Saved job plan failed Job check P validation: {job_val.errors}")
 
     _upsert_registry_entry(
         paths["registry"],
@@ -1234,7 +1239,7 @@ def cms_bks_update_job_metadata_and_plan(
         if Store.bks_store_is_writable(c)
     }
     plan_doc = Plan.bks_plan_from_book(doc, target_words=target_words_map)
-    Core.bejson_core_atomic_write(str(plan_path), plan_doc)
+    JobCore.bejson_job_core_save(str(plan_path), plan_doc)
 
     link = _get_cms_link(paths["cms_links"], job_slug)
     if target_page_uuid is not None:
@@ -1437,11 +1442,11 @@ def cms_bks_execute_part(
     Store.bks_store_commit(str(book_path), doc, level=3)
 
     if plan_path.exists():
-        plan_doc = Core.bejson_core_load_file(str(plan_path))
+        plan_doc = JobCore.bejson_job_core_load(str(plan_path))
     else:
         plan_doc = Plan.bks_plan_from_book(doc)
     Plan.bks_plan_sync(plan_doc, doc)
-    Core.bejson_core_atomic_write(str(plan_path), plan_doc)
+    JobCore.bejson_job_core_save(str(plan_path), plan_doc)
 
     _upsert_registry_entry(
         paths["registry"],
@@ -1594,8 +1599,8 @@ def cms_bks_approve_and_overwrite_post(
             if Store.bks_store_book(doc)[B.book_status_text] == "complete":
                 Store.bks_store_finalize(doc)
             Store.bks_store_commit(str(book_path), doc, level=3)
-            Export.bks_export_write(str(paths["root"]), str(book_path), doc, "md")
-            Export.bks_export_write(str(paths["root"]), str(book_path), doc, "html", theme="becss")
+            Export.bks_export_write(str(paths["root"]), str(book_path), doc, "md", slug=job_slug)
+            Export.bks_export_write(str(paths["root"]), str(book_path), doc, "html", theme="becss", slug=job_slug)
         except Exception as exp_err:
             logger.warning("BKS export warning during approve: %s", exp_err)
 

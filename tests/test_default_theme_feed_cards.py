@@ -30,8 +30,8 @@ def test_theme_base_cards_exist_and_match_luminance():
     assert im_light.size == (2752, 1536)
     assert im_dark.size == (2752, 1536)
 
-    lum_light = sum(0.299*r + 0.587*g + 0.114*b for r, g, b in im_light.resize((32, 32)).getdata()) / 1024
-    lum_dark = sum(0.299*r + 0.587*g + 0.114*b for r, g, b in im_dark.resize((32, 32)).getdata()) / 1024
+    lum_light = sum(0.299*r + 0.587*g + 0.114*b for r, g, b in im_light.resize((32, 32)).get_flattened_data()) / 1024
+    lum_dark = sum(0.299*r + 0.587*g + 0.114*b for r, g, b in im_dark.resize((32, 32)).get_flattened_data()) / 1024
     assert lum_light > 230
     assert lum_dark < 30
 

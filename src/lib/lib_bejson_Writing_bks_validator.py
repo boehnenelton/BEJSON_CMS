@@ -6,10 +6,10 @@ Architecture:    BKS-1 (BEJSON Book Standard) Writing family. Non-AI book organi
 Format_Scope:    104db (Book Document) | 104a (JobMaker plan)
 Release_Version: 300
 Version:         see VERSION below
-Date:            2026-10-29
+Date:            2026-11-15
 Author:          Elton Boehnen · boehnenelton2024@gmail.com · boehnenelton2024.pages.dev · github.com/boehnenelton
 Format_Creator:  Elton Boehnen
-RELATIONAL_ID:   cab7879f-bc7a-4237-82db-12fe1de4f5ad
+RELATIONAL_ID:   395801a5-e306-4eb3-b434-a3b91aa97474
 """
 
 from typing import Dict, List, NamedTuple, Optional
@@ -23,7 +23,7 @@ import lib_bejson_Writing_bks_plan as Plan
 import lib_bejson_Writing_bks_registry as Registry
 import lib_bejson_Writing_bks_store as Store
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 
 class BKSProblem(NamedTuple):
     code: int
@@ -218,7 +218,7 @@ def _plan_cell_problem(ctx: object, ref: object) -> Optional[str]:
     if not isinstance(ctx, list):
         return "task_context is not an array"
     for entry in ctx:
-        if not isinstance(entry, dict) or not isinstance(entry.get("ref"), str) or not isinstance(entry.get("text_based"), bool) or not isinstance(entry.get("chunks"), list):
+        if not isinstance(entry, dict) or set(entry) != {"ref", "text_based", "chunks"} or not isinstance(entry.get("ref"), str) or not isinstance(entry.get("text_based"), bool) or not isinstance(entry.get("chunks"), list):
             return "task_context entry must be {ref:string, text_based:boolean, chunks:array}"
         if any(not isinstance(ch, dict) or not isinstance(ch.get("chunk_content"), str) for ch in entry["chunks"]):
             return "task_context chunk must be an object with string chunk_content"
@@ -249,28 +249,51 @@ def bks_validate_plan(plan: dict, book_doc: Optional[dict] = None) -> BKSResult:
         res.add(E.E_BKS_PLAN_HEADER, "Job_Goal is empty", "P")
     if res.problems:
         return res
+    if not Derive.bks_derive_is_date(plan["Creation_Date"]) or not (plan["Completion_Date"] == "" or Derive.bks_derive_is_date(plan["Completion_Date"])):
+        res.add(E.E_BKS_PLAN_HEADER, "Creation_Date and Completion_Date must be YYYY-MM-DD (Completion_Date is empty until complete)", "P")
+    if not plan["Job_Goal"].startswith('Write the book "'):
+        res.add(E.E_BKS_PLAN_HEADER, 'Job_Goal of a book plan must start with: Write the book "<title>"', "P")
+    width = len(plan["Fields"])
+    if any(not isinstance(r, list) or len(r) != width for r in plan["Values"]):
+        res.add(E.E_BKS_PLAN_NOT_JOBTASK, "every task row must be a list as wide as Fields", "P")
+        return res
+    if res.problems:
+        return res
     fm = Core.bejson_core_get_field_map(plan)
     rows = [{n: r[i] for n, i in fm.items()} for r in plan["Values"]]
     seen = set()
+    types = {"task_id": str, "task_name": str, "task_description": str, "audit_fail_reason": str}
+    flags = ("task_completed", "audit_enabled", "audit_passed", "task_mandatory")
     for i, r in enumerate(rows):
         where = f"task[{i}]"
+        bad = [k for k, t in types.items() if not isinstance(r[k], t)] + [k for k in flags if not isinstance(r[k], bool)]
+        if not isinstance(r["task_order"], int) or isinstance(r["task_order"], bool):
+            bad.append("task_order")
+        if bad:
+            res.add(E.E_BKS_PLAN_NOT_JOBTASK, f"task cell(s) with the wrong type: {bad} (null is not accepted)", "P", where)
+            continue
         if not Derive.bks_derive_is_uuid(r["task_id"]):
             res.add(E.E_BKS_UUID_INVALID, f"task_id {r['task_id']!r} is not a UUID", "P", where)
         if r["task_id"] in seen:
             res.add(E.E_BKS_PK_DUPLICATE, f"duplicate task_id {r['task_id']}", "P", where)
         seen.add(r["task_id"])
-        if not str(r["task_description"]).split("\n\n")[0].strip():
-            res.add(E.E_BKS_EMPTY_STRING, "task brief (first paragraph of task_description) is empty", "P", where)
+        if not r["task_name"].strip() or not r["task_description"].split("\n\n")[0].strip():
+            res.add(E.E_BKS_EMPTY_STRING, "task_name and the brief (first paragraph of task_description) must not be empty", "P", where)
         problem = _plan_cell_problem(r["task_context"], r["task_reference"])
         if problem:
             res.add(E.E_BKS_PLAN_CELL_SHAPE, problem, "P", where)
-        for entry in (r["task_context"] if isinstance(r["task_context"], list) else []):
-            if isinstance(entry, dict) and isinstance(entry.get("ref"), str) and not Derive.bks_derive_is_relative_path(entry["ref"]):
-                res.warnings.append(f"{where}: absolute context ref {entry['ref']!r}")
+        else:
+            refs = [e["ref"] for e in r["task_context"]] + list(r["task_reference"])
+            for ref in refs:
+                if not Derive.bks_derive_is_relative_path(ref):
+                    res.add(E.E_BKS_PATH_INVALID, f"ref {ref!r} is not a relative forward-slash path", "P", where)
+    if res.problems:
+        return res
     if sorted(r["task_order"] for r in rows) != list(range(1, len(rows) + 1)):
         res.add(E.E_BKS_ORDER_INVALID, "task_order must be 1..N without gaps or repeats", "P")
-    if plan["Job_Complete"] != (bool(rows) and all(r["task_completed"] for r in rows)):
-        res.add(E.E_BKS_PLAN_HEADER, "Job_Complete disagrees with task_completed", "P")
+    complete = bool(rows) and all(r["task_completed"] for r in rows)
+    if plan["Job_Complete"] != complete or (not complete and plan["Completion_Date"] != ""):
+        res.add(E.E_BKS_PLAN_HEADER, "Job_Complete and Completion_Date must agree with task_completed", "P")
     if book_doc is not None and not res.problems:
         C = Registry.F.Chapter
         want = [c[C.chapter_uuid] for c in Store.bks_store_chapters(book_doc) if Store.bks_store_is_writable(c)]

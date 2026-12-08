@@ -14,6 +14,7 @@ Pure Python — zero Flask dependency, thread-safe with `threading.RLock`.
 
 from __future__ import annotations
 
+import html as _html_mod
 import json
 import logging
 import os
@@ -42,6 +43,7 @@ from domain.dom_card_renderer import (
     get_projects_nav_html,
     get_sidebar_html,
     is_missing_or_default_image,
+    sanitize_href,
     render_default_overlay_card_media,
 )
 from domain.dom_page_renderers import render_page, render_project_link_strip
@@ -191,9 +193,22 @@ class SiteBuildManager:
 
     def run_build(self, options: Optional[BuildOptions] = None) -> bool:
         """Execute a full synchronous static site build via modular stages."""
-        opts = options or BuildOptions(output_dir=self._output_dir, stylesheet=self._stylesheet)
+        opts = options or BuildOptions(output_dir=self._output_dir, stylesheet=None)
         output_dir = str(opts.output_dir) if opts.output_dir else str(self._paths.publish_dir)
-        requested_css = (opts.stylesheet or "light.css").strip() or "light.css"
+        requested_css = (opts.stylesheet or "").strip()
+        if not requested_css and self._paths.manifest_path.exists():
+            try:
+                _tmp_db = get_db(paths=self._paths)
+                _tmp_db.mount()
+                _cfg_row = next(
+                    (r for r in _tmp_db.get_records("SiteConfig") if r.get("sys_key") == "active_stylesheet"),
+                    None,
+                )
+                if _cfg_row and str(_cfg_row.get("sys_value") or "").strip():
+                    requested_css = str(_cfg_row["sys_value"]).strip()
+            except Exception:
+                pass
+        requested_css = requested_css or self._stylesheet or "light.css"
 
         with self._lock:
             self._output_dir = output_dir
@@ -300,8 +315,8 @@ class SiteBuildManager:
         skeleton_config = get_skeleton_config(site_conf, skel_dir=self._paths.templates_dir, db=db, paths=self._paths)
 
         social_html = "".join(
-            f"<a href='{record.get('social_target_url', '#')}' target='_blank' class='social-btn'>"
-            f"{record.get('social_platform_name', 'Social')}</a>"
+            f'<a href="{sanitize_href(record.get("social_target_url", "#"))}" target="_blank" rel="noopener noreferrer" class="social-btn">'
+            f'{_html_mod.escape(str(record.get("social_platform_name", "Social")))}</a>'
             for record in social_records
         )
 
@@ -473,7 +488,7 @@ class SiteBuildManager:
                     img_class="article-featured-image",
                 )
             else:
-                feat_img_html = f"<img src='{page_rel_prefix}assets/{featured_img}' class='article-featured-image'>"
+                feat_img_html = f'<img src="{_html_mod.escape(str(page_rel_prefix), quote=True)}assets/{_html_mod.escape(str(featured_img), quote=True)}" class="article-featured-image">'
 
             feat_diag_html = self._render_featured_diagram(page_item)
             project_meta_data = dict((project_meta_index.get(page_item["page_uuid"]) or {}).get("meta") or {}) if page_type == "project" else {}
@@ -505,6 +520,7 @@ class SiteBuildManager:
                 feat_img_html = feat_img_html + "\n" + feat_diag_html
 
             base_url = build_ctx["base_url"]
+            og_img_url, og_img_mime = self._resolve_social_og_image(output_dir, base_url, featured_img, selected_css)
             page_tags = build_ctx["base_tags"].copy()
             page_tags.update({
                 "page_title": page_item.get("page_title", ""),
@@ -527,8 +543,8 @@ class SiteBuildManager:
                     current_url=f"{base_url.rstrip('/')}/{page_rel_link}" if base_url else "",
                     site_title=build_ctx["site_title"],
                     base_url=base_url,
-                    og_image_url=self._resolve_social_og_image(output_dir, base_url, featured_img, selected_css)[0],
-                    og_image_type=self._resolve_social_og_image(output_dir, base_url, featured_img, selected_css)[1],
+                    og_image_url=og_img_url,
+                    og_image_type=og_img_mime,
                     date_published=page_date,
                     author=page_author,
                 ),
@@ -825,13 +841,20 @@ class SiteBuildManager:
         og_dir.mkdir(parents=True, exist_ok=True)
 
         if featured_img and not is_missing_or_default_image(featured_img):
-            src_img = Path(output_dir) / "assets" / str(featured_img)
-            if src_img.exists() and src_img.is_file():
-                out_name = f"{src_img.stem}_og.jpg"
+            assets_root = (Path(output_dir) / "assets").resolve()
+            try:
+                src_img = (assets_root / str(featured_img)).resolve()
+                src_img.relative_to(assets_root)
+            except (ValueError, OSError):
+                src_img = None
+            if src_img is not None and src_img.exists() and src_img.is_file() and src_img.stat().st_size <= 20 * 1024 * 1024:
+                safe_stem = re.sub(r"[^a-zA-Z0-9_-]+", "_", src_img.stem).strip("_")[:80] or "page"
+                out_name = f"{safe_stem}_og.jpg"
                 out_path = og_dir / out_name
                 if not out_path.exists():
                     try:
                         from PIL import Image, ImageOps
+                        Image.MAX_IMAGE_PIXELS = 40_000_000
                         with Image.open(src_img) as im:
                             rgb = im.convert("RGB")
                             fitted = ImageOps.fit(rgb, (1200, 630), method=Image.Resampling.LANCZOS)

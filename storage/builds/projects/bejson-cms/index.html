@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BEJSON CMS Static Publishing Engine Architecture | boehnenelton2024</title>
+    <meta name="description" content="How an entire zero-server site, interactive app host, and multi-platform syndicator runs off flat-file MFDB stores on Android Termux — while WordPress kids pay $40/month to get pwned by PHP...">
+    <meta name="author" content="Leethaxor69">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://boehnenelton2024.pages.dev/projects/bejson-cms/index.html">
+    <link rel="icon" href="../../favicon.ico" sizes="32x32">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <link rel="manifest" href="../../site.webmanifest">
+    <meta property="og:site_name" content="boehnenelton2024">
+    <meta property="og:title" content="BEJSON CMS Static Publishing Engine Architecture">
+    <meta property="og:description" content="How an entire zero-server site, interactive app host, and multi-platform syndicator runs off flat-file MFDB stores on Android Termux — while WordPress kids pay $40/month to get pwned by PHP...">
+    <meta property="og:image" content="https://boehnenelton2024.pages.dev/assets/og/default_og_dark.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:alt" content="BEJSON CMS Static Publishing Engine Architecture — boehnenelton2024">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://boehnenelton2024.pages.dev/projects/bejson-cms/index.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="BEJSON CMS Static Publishing Engine Architecture">
+    <meta name="twitter:description" content="How an entire zero-server site, interactive app host, and multi-platform syndicator runs off flat-file MFDB stores on Android Termux — while WordPress kids pay $40/month to get pwned by PHP...">
+    <meta name="twitter:image" content="https://boehnenelton2024.pages.dev/assets/og/default_og_dark.png">
+    <meta name="twitter:image:alt" content="BEJSON CMS Static Publishing Engine Architecture — boehnenelton2024">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "BEJSON CMS Static Publishing Engine Architecture", "description": "How an entire zero-server site, interactive app host, and multi-platform syndicator runs off flat-file MFDB stores on Android Termux — while WordPress kids pay $40/month to get pwned by PHP...", "mainEntityOfPage": "https://boehnenelton2024.pages.dev/projects/bejson-cms/index.html", "author": {"@type": "Person", "name": "Leethaxor69"}, "publisher": {"@type": "Organization", "name": "boehnenelton2024", "logo": {"@type": "ImageObject", "url": "https://boehnenelton2024.pages.dev/icon-512.png"}}, "datePublished": "2026-12-08", "image": ["https://boehnenelton2024.pages.dev/assets/og/default_og_dark.png", "https://boehnenelton2024.pages.dev/assets/rich/default_rich_16x9.jpg", "https://boehnenelton2024.pages.dev/assets/rich/default_rich_4x3.jpg", "https://boehnenelton2024.pages.dev/assets/rich/default_rich_1x1.jpg"]}</script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Source+Code+Pro&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="nav-wrap">
+                <a href="../../index.html" class="logo">boehnenelton2024</a>
+                <nav>
+                    <ul class="nav-menu" id="main-nav">
+                        <li><a href="../../index.html">Home</a></li>
+                        <li class="nav-dropdown">
+                            <a href="#" onclick="return toggleNavDropdown(this, event);">Categories <span class="chevron">▼</span></a>
+                            <ul class="dropdown-content">
+                                <li><a href="../../category/uncategorized/index.html">Uncategorized</a></li><li><a href="../../category/bejson/index.html">BEJSON</a></li><li><a href="../../category/projects/index.html">Projects</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-dropdown">
+                            <a href="#" onclick="return toggleNavDropdown(this, event);">Applications <span class="chevron">▼</span></a>
+                            <ul class="dropdown-content">
+                                <li><a href="../../apps/index.html">All Applications</a></li><li><a href="../../apps/bejson-web-editor/BEJSON_Editor_JS.html">BEJSON Web Editor</a></li><li><a href="../../apps/bejson-benchmark-suite/BEJSON_Interactive_Benchmark_Suite.html">BEJSON Benchmark Suite</a></li><li><a href="../../apps/sword-slasher--shadow-link-s-awakening/standalone-game.html">Sword Slasher: Shadow Link&#x27;s Awakening</a></li><li><a href="../../apps/bejson-105-metrics-and-converter-toolkit/index.html">BEJSON 105 Metrics and Converter Toolkit</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-dropdown">
+                            <a href="#" onclick="return toggleNavDropdown(this, event);">Projects <span class="chevron">▼</span></a>
+                            <ul class="dropdown-content">
+                                <li><a href="../../projects/index.html">All Projects</a></li><li><a href="../../projects/shadow-link-awakening/index.html">Shadow Link&#x27;s Awakening</a></li><li><a href="../../projects/bejson-104/index.html">BEJSON_104 (Libraries_104)</a></li><li><a href="../../projects/bejson-105/index.html">BEJSON_105 (Libraries_105)</a></li><li><a href="../../projects/bejson-cms/index.html">BEJSON CMS Static Publishing Engine Architecture</a></li>
+                            </ul>
+                        </li>
+                        <li><a href='../../page/bejson/bejson-mfdb-crash-course-23/index.html'>Crash Course 23</a></li><li><a href='../../page/projects/github/index.html'>GitHub</a></li>
+                    </ul>
+                </nav>
+                <button class="mobile-menu-toggle" onclick="toggleMenu()">&#9776;</button>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container main-layout">
+        <main class="main-content">
+            <nav class="site-breadcrumbs" aria-label="Breadcrumb"><a href="../../index.html" class="crumb-link">Home</a><span class="crumb-sep" aria-hidden="true">/</span><a href="../../projects/index.html" class="crumb-link">Projects</a><span class="crumb-sep" aria-hidden="true">/</span><span class="crumb-current" aria-current="page">BEJSON CMS Static Publishing Engine Architecture</span></nav>
+            <article>
+    <header class="article-header">
+        <div class="article-meta">Projects &bull; 2026-12-08 • Leethaxor69</div>
+        <h1 class="article-title">BEJSON CMS Static Publishing Engine Architecture</h1>
+    </header>
+    <img src="../../assets/bejson_cms_architecture_hero.svg" class="article-featured-image">
+    
+    <div class="article-body">
+<div class="project-links-card" style="background:var(--bg-card,#F8F8F8);border:1px solid var(--card-border,var(--border-color,#E0E0E0));border-radius:var(--border-radius,4px);padding:18px 20px;margin-bottom:28px;">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+    <span style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.8px;color:var(--primary-color,#DE2626);font-weight:700;">Project Resources</span>
+    
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;"><a href="https://boehnenelton2024.pages.dev/" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;padding:9px 16px;background:var(--badge-bg,#FFFFFF);color:var(--badge-fg,#DE2626);border:1px solid var(--badge-border,transparent);border-radius:var(--border-radius,4px);text-decoration:none;font-weight:600;font-size:0.88rem;">&#11088; Live Zero-Server Site</a><a href="https://boehnenelton2024.pages.dev/apps/bejson-105-metrics-and-converter-toolkit/" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;padding:9px 16px;background:var(--badge-bg,#FFFFFF);color:var(--badge-fg,#DE2626);border:1px solid var(--badge-border,transparent);border-radius:var(--border-radius,4px);text-decoration:none;font-weight:600;font-size:0.88rem;">&#11088; Interactive Metrics Toolkit App</a><a href="https://github.com/boehnenelton/BEJSON_CMS" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;padding:9px 16px;background:var(--social-bg,var(--bg-card,#F0F0F0));color:var(--text-color,#111111);border:1px solid var(--social-border,var(--border-color,#DDDDDD));border-radius:var(--border-radius,4px);text-decoration:none;font-weight:600;font-size:0.88rem;">&#128187; GitHub Repository</a></div>
+  <div class="project-github-stats" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border-color,#E0E0E0);"><div style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.6px;color:var(--text-muted,#666666);font-weight:700;margin-bottom:8px;">GitHub Telemetry &middot; boehnenelton/BEJSON_CMS</div><div style="display:flex;flex-wrap:wrap;gap:6px;"><span style="display:inline-flex;align-items:center;gap:4px;padding:4px 9px;background:var(--bg-body,#FFFFFF);border:1px solid var(--border-color,#DDDDDD);border-radius:3px;font-family:monospace;font-size:0.76rem;color:var(--text-color,#111111);"><strong style="color:var(--primary-color,#DE2626);">Stars:</strong> 1</span><span style="display:inline-flex;align-items:center;gap:4px;padding:4px 9px;background:var(--bg-body,#FFFFFF);border:1px solid var(--border-color,#DDDDDD);border-radius:3px;font-family:monospace;font-size:0.76rem;color:var(--text-color,#111111);"><strong style="color:var(--primary-color,#DE2626);">Forks:</strong> 0</span><span style="display:inline-flex;align-items:center;gap:4px;padding:4px 9px;background:var(--bg-body,#FFFFFF);border:1px solid var(--border-color,#DDDDDD);border-radius:3px;font-family:monospace;font-size:0.76rem;color:var(--text-color,#111111);"><strong style="color:var(--primary-color,#DE2626);">Issues:</strong> 0</span><span style="display:inline-flex;align-items:center;gap:4px;padding:4px 9px;background:var(--bg-body,#FFFFFF);border:1px solid var(--border-color,#DDDDDD);border-radius:3px;font-family:monospace;font-size:0.76rem;color:var(--text-color,#111111);"><strong style="color:var(--primary-color,#DE2626);">Lang:</strong> HTML</span><span style="display:inline-flex;align-items:center;gap:4px;padding:4px 9px;background:var(--bg-body,#FFFFFF);border:1px solid var(--border-color,#DDDDDD);border-radius:3px;font-family:monospace;font-size:0.76rem;color:var(--text-color,#111111);"><strong style="color:var(--primary-color,#DE2626);">License:</strong> NOASSERTION</span><span style="display:inline-flex;align-items:center;gap:4px;padding:4px 9px;background:var(--bg-body,#FFFFFF);border:1px solid var(--border-color,#DDDDDD);border-radius:3px;font-family:monospace;font-size:0.76rem;color:var(--text-color,#111111);"><strong style="color:var(--primary-color,#DE2626);">Updated:</strong> 2026-12-08</span></div></div>
+  
+</div><div class="bejson-cms-article">
+<blockquote>
+<p><em>How an entire zero-server site, interactive app host, and multi-platform syndicator runs off flat-file MFDB stores on Android Termux — while WordPress kids pay $40/month to get pwned by PHP plugins.</em></p>
+</blockquote>
+<ul>
+<li><strong>Author:</strong> Leethaxor69 (Internal Security &amp; Disassembly Author, BEJSON Engineering)</li>
+<li><strong>Creator &amp; Ecosystem Credit:</strong> Elton Boehnen · boehnenelton2024@gmail.com · boehnenelton2024.pages.dev · github.com/boehnenelton</li>
+<li><strong>Repository:</strong> <a href="https://github.com/boehnenelton/BEJSON_CMS">github.com/boehnenelton/BEJSON_CMS</a> (<code>V1901 · PKG8</code>)</li>
+<li><strong>Live Site Powered by This Engine:</strong> <a href="https://boehnenelton2024.pages.dev/">boehnenelton2024.pages.dev</a></li>
+<li><strong>License:</strong> PolyForm-Noncommercial-1.0.0</li>
+</ul>
+<hr />
+<div class="callout callout-important"><p><strong>[LEETHAXOR69 ROOT ACCESS GRANTED]</strong> Alright, n00bs, look at the browser tab you're reading right now. No WordPress. No MySQL daemon chewing 800 MB of RAM. No headless SaaS CMS charging $99/month per seat. No Next.js <code>node_modules</code> black hole. <strong>This entire website — every article, every project showcase, every category feed, every interactive JavaScript web app, every OG social card, and every Substack/Blogger syndication — compiles out of one zero-server Python + flat-file MFDB engine running locally on Android Termux:</strong> <strong><code>BEJSON_CMS</code> (V1901 · PKG8)</strong>. Hold on, flicking a Cheeto crumb out of my return kkey... alright, per my corporate deliverable, I just audited all <strong>168 Python modules</strong>, all <strong>14 MFDB entity tables</strong>, all <strong>13 HTML skeletons</strong>, and all <strong>168 passing <code>pytest</code> tests</strong>. Here is the full 7-chapter architectural disassembly of how a completely serverless site runs off flat files.</p></div>
+<hr />
+<h2>Table of Contents</h2>
+<ol>
+  <li><a href="#chapter-1">Chapter 1: Zero-Server Static Site Lifecycle</a></li>
+  <li><a href="#chapter-2">Chapter 2: The 4-Tier Clean Architecture (infra, domain, services, web)</a></li>
+  <li><a href="#chapter-3">Chapter 3: The 14-Entity MFDB &amp; Two-Part Page Contract</a></li>
+  <li><a href="#chapter-4">Chapter 4: Composable Skeletons, Dual Themes &amp; Automated SEO Pipeline</a></li>
+  <li><a href="#chapter-5">Chapter 5: Standalone Browser App Hosting (standalone_apps/)</a></li>
+  <li><a href="#chapter-6">Chapter 6: BKS-1 V103 AI Blog Studio, Persona Hub &amp; Graphics 105</a></li>
+  <li><a href="#chapter-7">Chapter 7: Unified CLI (cms-manage.py), Multi-Platform Syndication &amp; Reproduction</a></li>
+</ol>
+<h2 id="chapter-1">Chapter 1: Zero-Server Static Site Lifecycle</h2>
+<p>Most web platforms confuse <strong>authoring time</strong> with <strong>serving time</strong>. They keep a live database, an application server, and an admin panel exposed to the public internet 24/7 just so someone can read a static HTML article. That's an attack surface nightmare and a hosting bill for literally nothing.</p>
+<p><code>BEJSON_CMS</code> splits authoring and serving with a surgical firewall:</p>
+<pre><code class="language-text">+------------------------------------------------------------------------------+
+|                  BEJSON_CMS ZERO-SERVER PUBLISHING PIPELINE                  |
++------------------------------------------------------------------------------+
+|  [LOCAL AUTHORING — ANDROID TERMUX / LINUX ONLY (NEVER EXPOSED TO WEB)]      |
+|    src/cms-manage.py (CLI)  &lt;--+--&gt;  BEJSON_CMS_Admin.py (:5001, 10 BPs)     |
+|    PageEditor (:5003)       &lt;--+--&gt;  ProfileManager (:5004) / API (:5005)    |
+|                                       |                                      |
+|                                       v                                      |
+|  [14-ENTITY MFDB STORE — storage/mfdb/site_master/104a.mfdb.bejson]          |
+|    pagerecord.bejson (23 rows) + pages_db/&lt;uuid&gt;.json (two-part bodies)      |
+|    mediaasset.bejson (109 assets) + standalone_apps/&lt;uuid&gt;/ (4 JS apps)      |
+|                                       |                                      |
+|                                       v                                      |
+|  [HEADLESS STATIC COMPILER — src/services/svc_site_builder.py]               |
+|    13 HTML Skeletons + dark.css/light.css + 1200x630 JPEG OG Auto-Transcode  |
+|    -&gt; Outputs complete static tree into storage/builds/                      |
+|                                       |                                      |
+|                                       v                                      |
+|  [ZERO-SERVER EDGE — src/services/svc_cloudflare_deploy.py]                  |
+|    wrangler pages deploy -&gt; https://boehnenelton2024.pages.dev ($0/mo, 0 DB) |
++------------------------------------------------------------------------------+
+</code></pre>
+<p>When a visitor loads <code>boehnenelton2024.pages.dev</code>, there is <strong>no Python process running</strong>, <strong>no database listening on a socket</strong>, <strong>no admin login endpoint to brute-force</strong>, and <strong>zero server-side latency</strong>. Cloudflare's global edge serves pure compiled HTML, CSS, SVG, WebP, and standalone JS bundles straight from <code>storage/builds/</code>.</p>
+<hr />
+<h2 id="chapter-2">Chapter 2: The 4-Tier Clean Architecture (<code>infra</code>, <code>domain</code>, <code>services</code>, <code>web</code>)</h2>
+<p><code>BEJSON_CMS</code> V1901 (<code>PKG8</code>) isn't a tangled 5,000-line Flask monolith. It enforces a strict <strong>4-tier layered architecture</strong> across <strong>168 Python modules</strong>, verified continuously by <strong><code>168/168</code> passing <code>pytest</code> tests</strong> (including <code>test_zero_flask_imports_in_tiers_2_to_4</code> and red-team security remediations <code>RT-01</code> through <code>RT-16</code>):</p>
+<div class="behtml-featured-header" style="text-align: center; margin: 24px 0;">
+  <img src="../../assets/bejson_cms_4tier_architecture_diagram.svg" alt="BEJSON CMS 4-Tier Architecture Blueprint" style="max-width: 100%; height: auto; border: 1px solid #DE2626; border-radius: 0px;" />
+  <div style="font-size: 11px; font-family: monospace; color: var(--text-muted, #888888); margin-top: 6px;">GRAPHICS 105 ARCHITECTURE BLUEPRINT · BEJSON CMS 4-TIER MODULAR CORE</div>
+</div>
+
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Architectural Tier</th>
+<th style="text-align: left;">Directory</th>
+<th style="text-align: center;">Module Count</th>
+<th style="text-align: left;">Key Responsibilities &amp; Boundary Rules</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Tier 1: Infrastructure</strong></td>
+<td style="text-align: left;"><code>src/infra/</code></td>
+<td style="text-align: center;"><code>6</code></td>
+<td style="text-align: left;"><code>inf_config.py</code>, <code>inf_db_context.py</code>, <code>inf_paths.py</code>, <code>inf_secrets.py</code> (<code>ENV:&lt;var&gt;</code> pointer indirection + redaction), <code>inf_web_shell.py</code>. Zero Flask imports.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tier 2: Domain</strong></td>
+<td style="text-align: left;"><code>src/domain/</code></td>
+<td style="text-align: center;"><code>8</code></td>
+<td style="text-align: left;"><code>dom_card_renderer.py</code>, <code>dom_diagram_service.py</code>, <code>dom_page_renderers.py</code>, <code>dom_schema_blueprint.py</code>, <code>dom_seo_generator.py</code>, <code>dom_skeleton_engine.py</code>, <code>dom_theme_engine.py</code>. Pure rendering &amp; schema logic.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tier 3: Services</strong></td>
+<td style="text-align: left;"><code>src/services/</code></td>
+<td style="text-align: center;"><code>10</code></td>
+<td style="text-align: left;"><code>svc_site_builder.py</code>, <code>svc_cloudflare_deploy.py</code>, <code>svc_content_manager.py</code>, <code>svc_app_manager.py</code>, <code>svc_media_pipeline.py</code>, <code>svc_import_pipeline.py</code>, <code>svc_github_sync.py</code>, <code>svc_preview_server.py</code>, <code>svc_system_lifecycle.py</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tier 4: Web Transport</strong></td>
+<td style="text-align: left;"><code>src/web/</code></td>
+<td style="text-align: center;"><code>24</code></td>
+<td style="text-align: left;">Unified Admin (<code>:5001</code> with <strong>10 Flask Blueprints</strong>: <code>bp_dashboard</code>, <code>bp_pages</code>, <code>bp_apps</code>, <code>bp_media</code>, <code>bp_importer</code>, <code>bp_publisher</code>, <code>bp_bks_jobs</code>, <code>bp_filebrowser</code>, <code>bp_github</code>, <code>bp_system</code>), PageEditor (<code>:5003</code>), ProfileManager (<code>:5004</code>), APIPublisher (<code>:5005</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Core &amp; Writing Libs</strong></td>
+<td style="text-align: left;"><code>src/lib/</code></td>
+<td style="text-align: center;"><code>120</code></td>
+<td style="text-align: left;">Self-contained local <code>lib_bejson_Core_*</code>, BKS-1 V103 Writing/Job/AI Call engines (<code>lib_bejson_Writing_bks_*</code>, <code>lib_bejson_Job_*</code>), and <code>lib_bejson_CMS_feed_generator.py</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="red-team-hardening-built-into-the-test-suite">Red-Team Hardening Built Into the Test Suite</h3>
+<p><code>tests/test_unified_admin_refactor.py</code> actively enforces security invariants on every release:
+- <strong>Path Traversal Blocking (<code>RT-01</code>, <code>RT-05</code>):</strong> Blocks output-dir, stylesheet, and skeleton-slot directory escapes.
+- <strong>XSS &amp; <code>javascript:</code> Href Neutralization (<code>RT-08</code>):</strong> Sanitizes card titles, navigation links, and untrusted HTML fragments.
+- <strong>Zip-Slip &amp; UUID Validation (<code>svc_app_manager.py</code>):</strong> Rejects malformed UUIDs and archive traversal entries when importing standalone browser apps.
+- <strong>Auth, CSRF &amp; Mutual Exclusion (<code>RT-04</code>, <code>RT-07</code>, <code>RT-09</code>):</strong> Protects mutating Flask routes, enforces publisher lock mutual exclusion, and guarantees isolated factory resets preserve full schema parity.</p>
+<hr />
+<h2 id="chapter-3">Chapter 3: The 14-Entity MFDB &amp; Two-Part Page Contract</h2>
+<p>Every byte of CMS state lives inside <code>/storage/emulated/0/Admin/Dev/Repos/BEJSON_CMS/storage/mfdb/site_master/104a.mfdb.bejson</code> — a <strong>14-entity Multi-File Database</strong> with zero SQLite daemons and zero external servers:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">MFDB Entity File</th>
+<th style="text-align: center;">Live Rows</th>
+<th style="text-align: center;">Fields</th>
+<th style="text-align: left;">Role in the Site</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>pagerecord.bejson</code></td>
+<td style="text-align: center;"><code>23+</code></td>
+<td style="text-align: center;"><code>14</code></td>
+<td style="text-align: left;">Master page index (<code>page_uuid</code>, <code>page_title</code>, <code>page_slug</code>, <code>page_cat_name</code>, <code>page_type</code>, <code>page_created_at</code>, <code>page_author_name</code>, <code>page_featured_img</code>, <code>page_featured_video_url</code>, <code>page_project_uuid</code>, etc.)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>mediaasset.bejson</code></td>
+<td style="text-align: center;"><code>109+</code></td>
+<td style="text-align: center;"><code>6</code></td>
+<td style="text-align: left;">SHA-256 hashed media registry tracking every SVG, PNG, JPG, and WebP in <code>storage/mfdb/assets/</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>standaloneapp.bejson</code></td>
+<td style="text-align: center;"><code>4</code></td>
+<td style="text-align: center;"><code>6</code></td>
+<td style="text-align: left;">Registry of self-contained browser web apps hosted in <code>storage/mfdb/standalone_apps/&lt;uuid&gt;/</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>authorprofile.bejson</code></td>
+<td style="text-align: center;"><code>5</code></td>
+<td style="text-align: center;"><code>3</code></td>
+<td style="text-align: left;">Author persona roster (<code>Leethaxor69</code>, <code>Elton Boehnen</code>, editorial personas)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ai_profile.bejson</code></td>
+<td style="text-align: center;"><code>4</code></td>
+<td style="text-align: center;"><code>24</code></td>
+<td style="text-align: left;">Structured AI persona configurations for the Profile Manager &amp; BKS writing studio</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>siteconfig.bejson</code></td>
+<td style="text-align: center;"><code>28</code></td>
+<td style="text-align: center;"><code>2</code></td>
+<td style="text-align: left;">Global site title, <code>base_url</code>, active skeletons, bulletin settings, Cloudflare pointers</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>category.bejson</code></td>
+<td style="text-align: center;"><code>3</code></td>
+<td style="text-align: center;"><code>2</code></td>
+<td style="text-align: left;">Category taxonomy (<code>BEJSON</code>, <code>Projects</code>, <code>Uncategorized</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>externalmedia.bejson</code></td>
+<td style="text-align: center;"><code>5</code></td>
+<td style="text-align: center;"><code>5</code></td>
+<td style="text-align: left;">External video / media references</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>externalconfig.bejson</code></td>
+<td style="text-align: center;"><code>3</code></td>
+<td style="text-align: center;"><code>5</code></td>
+<td style="text-align: left;"><code>ENV:CLOUDFLARE_ACCOUNT_ID</code> &amp; <code>ENV:CLOUDFLARE_API_TOKEN</code> pointer-only secret references</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>navlink.bejson</code> / <code>sociallink.bejson</code></td>
+<td style="text-align: center;"><code>2</code> / <code>1</code></td>
+<td style="text-align: center;"><code>2</code></td>
+<td style="text-align: left;">Custom header navigation &amp; footer social links</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-two-part-page-persistence-contract">The Two-Part Page Persistence Contract</h3>
+<p>Loading a 50 KB article body every time you render a homepage card list is amateur hour. <code>BEJSON_CMS</code> decouples metadata from content:
+1. <strong>Manifest Row (<code>pagerecord.bejson</code>):</strong> Keeps all 14 index fields in one compact positional matrix so feed builders, breadcrumbs, and sitemaps resolve in milliseconds via <code>bejson_core_get_field_map()</code>.
+2. <strong>Standalone Content Document (<code>storage/mfdb/pages_db/&lt;page_uuid&gt;.json</code>):</strong> Stores <code>PageMeta</code> (Row 0) and <code>Content</code> (<code>html_body</code>, <code>markdown_body</code>, <code>source_code</code> at Row 1) — paged into RAM strictly when compiling that specific page.</p>
+<hr />
+<h2 id="chapter-4">Chapter 4: Composable Skeletons, Dual Themes &amp; Automated SEO Pipeline</h2>
+<p><code>svc_site_builder.py</code> compiles the 14-entity MFDB into a complete static web tree inside <code>storage/builds/</code> using three dedicated Tier-2 domain engines:</p>
+<ol>
+<li><strong>13 Composable HTML Skeletons (<code>resources/templates/</code> via <code>dom_skeleton_engine.py</code>):</strong></li>
+<li><code>Global_Skeleton.html</code> (outer shell, responsive nav, collapsible sidebar, lightbox modal)</li>
+<li><code>Home_News_Skeleton.html</code>, <code>Home_Bulletin_Skeleton.html</code>, <code>Home_Skeleton.html</code></li>
+<li><code>Article_Skeleton.html</code>, <code>Category_Skeleton.html</code>, <code>Author_Skeleton.html</code>, <code>Author_Card.html</code></li>
+<li><code>Projects_Feed_Skeleton.html</code>, <code>Apps_Feed_Skeleton.html</code>, <code>App_Skeleton.html</code>, <code>Libraries_Feed_Skeleton.html</code></li>
+<li><code>diagram_component_template.html</code></li>
+<li><strong>Dual Policy §8.1 Tri-Color Stylesheets (<code>resources/styles/</code> via <code>dom_theme_engine.py</code>):</strong></li>
+<li><code>dark.css</code> (active production theme: <code>#050505</code> canvas, <code>#FFFFFF</code> text, <code>#DE2626</code> red accents) and <code>light.css</code> — selectable at build time via <code>--stylesheet dark.css</code> or <code>--stylesheet light.css</code>, automatically syncing theme-matched fallback feed cards (<code>feed_img_dark.webp</code> / <code>feed_img_light.webp</code>).</li>
+<li><strong>Automated SEO &amp; Social Card Pipeline (<code>dom_seo_generator.py</code>):</strong></li>
+<li>Generates canonical <code>&lt;link rel="canonical"&gt;</code>, OpenGraph (<code>og:*</code>), Twitter Cards (<code>twitter:card</code>), JSON-LD structured schemas (<code>WebSite</code>, <code>Article</code>, <code>SoftwareApplication</code>), <code>sitemap.xml</code>, <code>robots.txt</code>, and <code>site.webmanifest</code>.</li>
+<li>Auto-transcodes custom <code>.webp</code>/<code>.svg</code> hero images into <code>1200×630</code> sRGB JPEG twins under <code>storage/builds/assets/og/</code> so X/Twitter, Discord, and LinkedIn crawlers never choke on WebP or bad aspect ratios.</li>
+</ol>
+<hr />
+<h2 id="chapter-5">Chapter 5: Standalone Browser App Hosting (<code>standalone_apps/</code>)</h2>
+<p>Most static site generators only know how to spit out blog posts. <code>BEJSON_CMS</code> doubles as a <strong>self-contained static web application host</strong> via <code>svc_app_manager.py</code> and <code>standaloneapp.bejson</code>.</p>
+<p>Every registered app lives isolated inside <code>storage/mfdb/standalone_apps/&lt;app_uuid&gt;/</code> with its own HTML entrypoint, CSS, JavaScript, and local <code>./lib/</code> bundle — zero external build pipeline required. On <code>cms-manage.py publish</code>, <code>svc_site_builder.py</code> mirrors each app bundle cleanly into <code>storage/builds/apps/&lt;app_slug&gt;/</code> and auto-populates the global Applications dropdown and <code>/apps/</code> showcase feed.</p>
+<h3 id="live-interactive-browser-apps-currently-hosted-on-this-site">Live Interactive Browser Apps Currently Hosted on This Site</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Standalone App</th>
+<th style="text-align: left;">Hosted Path</th>
+<th style="text-align: left;">What It Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>BEJSON Web Editor</strong></td>
+<td style="text-align: left;"><a href="../../apps/bejson-web-editor/BEJSON_Editor_JS.html"><code>/apps/bejson-web-editor/BEJSON_Editor_JS.html</code></a></td>
+<td style="text-align: left;">Client-side BEJSON table editor, schema validator, and exporter</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>BEJSON Benchmark Suite</strong></td>
+<td style="text-align: left;"><a href="../../apps/bejson-benchmark-suite/BEJSON_Interactive_Benchmark_Suite.html"><code>/apps/bejson-benchmark-suite/BEJSON_Interactive_Benchmark_Suite.html</code></a></td>
+<td style="text-align: left;">Interactive browser-side BEJSON vs JSON performance tester</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Sword Slasher: Shadow Link's Awakening</strong></td>
+<td style="text-align: left;"><a href="../../apps/sword-slasher--shadow-link-s-awakening/standalone-game.html"><code>/apps/sword-slasher--shadow-link-s-awakening/standalone-game.html</code></a></td>
+<td style="text-align: left;">Full 2D HTML5 Canvas action RPG powered by BEJSON 105 map &amp; asset stores</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>BEJSON 105 Metrics and Converter Toolkit</strong></td>
+<td style="text-align: left;"><a href="../../apps/bejson-105-metrics-and-converter-toolkit/"><code>/apps/bejson-105-metrics-and-converter-toolkit/</code></a></td>
+<td style="text-align: left;">Live BEJSON 105 -&gt; JSON converter, payload/token analyzer, and sample inspector</td>
+</tr>
+</tbody>
+</table>
+<p>Every uploaded or registered app passes strict UUID validation and zip-slip path traversal rejection in <code>svc_app_manager.py</code> before touching disk.</p>
+<hr />
+<h2 id="chapter-6">Chapter 6: BKS-1 V103 AI Blog Studio, Persona Hub &amp; Graphics 105</h2>
+<p><code>BEJSON_CMS</code> V1901 (<code>PKG8</code>) natively integrates three authoring and visual pipelines directly inside <code>src/lib/</code> and <code>src/web/</code>:</p>
+<ol>
+<li><strong>BKS-1 V103 Structured Blog Job Studio (<code>bp_bks_jobs.py</code> + <code>lib_bejson_CMS_bks_blog_jobs.py</code>):</strong></li>
+<li>Ships with all 10 <code>lib_bejson_Writing_bks_*.py</code> modules, all 4 <code>lib_bejson_Job_*.py</code> (<code>job_core 1.0.2</code>, <code>job_runner</code>, <code>job_validator</code>, <code>bejson_errors</code>) modules, and <code>lib_bejson_AI_ai_writing_call.py</code>.</li>
+<li>Breaks long-form articles into deterministic multi-part plans with check-P validation, merges completed parts into unified Markdown/HTML, and approves straight into a target CMS <code>PageRecord</code> UUID.</li>
+<li><strong>Persona Hub &amp; Profile Manager (<code>BEJSON_CMS_ProfileManager.py</code> on <code>:5004</code>):</strong></li>
+<li>Manages <code>authorprofile.bejson</code> (5 author personas) and <code>ai_profile.bejson</code> (4 24-field AI profiles), allowing consistent voice, attribution, and metadata across both CLI and web workflows.</li>
+<li><strong>Graphics 105 Tri-Color Vector Pipeline (<code>bejson-cms-canvas-illustrator</code>):</strong></li>
+<li>Generates <code>1280×640</code> Hero Banners and <code>1280×720</code> 3-Pillar Architecture Diagrams locked strictly to Policy §8.1 Tri-Color tokens (<code>#000000</code>, <code>#FFFFFF</code>, <code>#DE2626</code>), auto-registers SHA-256 checksums into <code>mediaasset.bejson</code>, and links <code>page_featured_img</code> into <code>pagerecord.bejson</code> in a single atomic command.</li>
+</ol>
+<hr />
+<h2 id="chapter-7">Chapter 7: Unified CLI (<code>cms-manage.py</code>), Multi-Platform Syndication &amp; Reproduction</h2>
+<p>You never even need to launch the Flask UI to run the entire site. Every content mutation, project page update, standalone app registration, static build, and Cloudflare Pages deployment is exposed through <strong><code>src/cms-manage.py</code></strong> (2,739 lines of canonical CLI exclusivity):</p>
+<pre><code class="language-bash"># 1. Import a compiled HTML article under an author persona
+PYTHONDONTWRITEBYTECODE=1 python3 src/cms-manage.py page import \
+  --html /path/to/article.html \
+  --title 'Article Title Here' \
+  --category 'BEJSON' \
+  --author 'Leethaxor69' \
+  --type article \
+  --image 'hero_banner.svg'
+
+# 2. Create or update a dedicated Project Page
+PYTHONDONTWRITEBYTECODE=1 python3 src/cms-manage.py project add &quot;BEJSON_CMS&quot; \
+  --slug &quot;bejson-cms&quot; \
+  --author &quot;Leethaxor69&quot; \
+  --featured-img &quot;bejson_cms_architecture_hero.svg&quot; \
+  --github &quot;https://github.com/boehnenelton/BEJSON_CMS&quot; \
+  --body-file &quot;/path/to/project.html&quot;
+
+# 3. Register a standalone interactive browser app
+PYTHONDONTWRITEBYTECODE=1 python3 src/cms-manage.py app add &quot;My Tool&quot; \
+  --desc &quot;Browser utility built on BEJSON 105.&quot; \
+  --entry &quot;/path/to/index.html&quot; \
+  --image &quot;tool_hero.svg&quot;
+
+# 4. Compile static site in dark mode and deploy live to Cloudflare Pages
+PYTHONDONTWRITEBYTECODE=1 python3 src/cms-manage.py publish \
+  --stylesheet dark.css \
+  --deploy --project boehnenelton2024
+</code></pre>
+<h3 id="native-multi-platform-syndication-tools-5005">Native Multi-Platform Syndication (<code>tools/</code> &amp; <code>:5005</code>)</h3>
+<p>When a post is published locally, <code>BEJSON_CMS</code> also syndicates outward with zero external SDKs:
+- <strong>Google Blogger v3 (<code>tools/blogger_publisher.py</code>):</strong> OAuth2 token refresh from <code>secureenv_file.json</code> (<code>ENV:BLOGGER_*</code> pointers) with automatic title deduplication.
+- <strong>Substack (<code>tools/substack_publisher.py</code> + <code>setup_tools/substack/md_to_prosemirror.py</code>):</strong> Compiles Markdown into strict <strong>ProseMirror AST</strong> (<code>{"type": "doc", "content": [...]}</code>) with a mandatory <strong>pre-flight zero-HTML gate</strong> (zero raw HTML tag escapement) and duplicate-avoidance checks.</p>
+<p><strong>Closing Verdict:</strong> A full multi-author editorial site, 4 interactive browser apps, automated SEO/OG transcoding, BKS-1 AI authoring studio, and multi-platform syndicator — running <strong>100% serverless on Cloudflare Pages</strong>, authored from a phone on Android Termux, backed by 14 flat-file BEJSON tables and 168 passing tests. Zero cloud database invoices. Zero PHP RCEs. That's how you architect software. Kthxbai.</p>
+<hr />
+<p><em>Author: Leethaxor69 | Ecosystem Creator: Elton Boehnen · boehnenelton2024@gmail.com · boehnenelton2024.pages.dev · github.com/boehnenelton | License: PolyForm-Noncommercial-1.0.0</em></p>
+</div>
+</div>
+    
+    
+    
+    <hr style="border:0; border-top:1px solid #eee; margin:40px 0;">
+    <h3 style="margin-bottom:20px; font-weight:800; color:#333;">Related Content</h3>
+    <div class="grid"><a href="../../blog/projects/zero-sql-zero-orm-zero-saas-inside-the-bejson-cms-flat-file-engine/index.html" class="card"><div class="card-img-container card-theme-dark"><img src="../../assets/bejson_cms_engine_architecture_hero.webp" class="card-img" style="" alt="The Zero-SQL BEJSON CMS Architecture" onerror="this.onerror=null;this.src='../../assets/feed_img_dark.webp';this.parentElement.classList.add('card-default-media','card-overlay-visible')"><div class="card-text-overlay card-text-overlay-fallback"><span class="card-overlay-title">The Zero-SQL BEJSON CMS Architecture</span><span class="card-overlay-accent"></span><span class="card-overlay-meta">Projects</span></div></div><div class="card-content"><span class="card-type">BLOG</span><h3>The Zero-SQL BEJSON CMS Architecture</h3><div class="card-meta">2026-11-07 05:06:44</div></div></a><a href="../../page/projects/github/index.html" class="card"><div class="card-img-container card-theme-dark"><img src="../../assets/project_chunker_ecosystem_hero.webp" class="card-img" style="" alt="GitHub Ecosystem and Open Source Architecture" onerror="this.onerror=null;this.src='../../assets/feed_img_dark.webp';this.parentElement.classList.add('card-default-media','card-overlay-visible')"><div class="card-text-overlay card-text-overlay-fallback"><span class="card-overlay-title">GitHub Ecosystem and Open Source Architecture</span><span class="card-overlay-accent"></span><span class="card-overlay-meta">Projects</span></div></div><div class="card-content"><span class="card-type">PAGE</span><h3>GitHub Ecosystem and Open Source Architecture</h3><div class="card-meta">2026-11-10</div></div></a><a href="../../article/projects/designing-2d-action-rpgs-in-bejson-105/index.html" class="card"><div class="card-img-container card-theme-dark"><img src="../../assets/designing_2d_action_rpgs_bejson_105_feed.webp" class="card-img" style="" alt="Designing 2D Action RPGs in BEJSON 105" onerror="this.onerror=null;this.src='../../assets/feed_img_dark.webp';this.parentElement.classList.add('card-default-media','card-overlay-visible')"><div class="card-text-overlay card-text-overlay-fallback"><span class="card-overlay-title">Designing 2D Action RPGs in BEJSON 105</span><span class="card-overlay-accent"></span><span class="card-overlay-meta">Projects</span></div></div><div class="card-content"><span class="card-type">ARTICLE</span><h3>Designing 2D Action RPGs in BEJSON 105</h3><div class="card-meta">2026-11-19</div></div></a></div>
+    
+</article>
+        </main>
+        <aside class="sidebar">
+            <div class="sidebar-collapsible active" id="collapse-explore">
+                <button class="collapse-trigger" onclick="toggleCollapse('collapse-explore')">
+                    Explore <span class="chevron">▼</span>
+                </button>
+                <div class="collapse-content">
+                    <ul class="category-list">
+                        <li><a href="../../category/uncategorized/index.html">Uncategorized</a></li><li><a href="../../category/bejson/index.html">BEJSON</a></li><li><a href="../../category/projects/index.html">Projects</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sidebar-collapsible" id="collapse-apps">
+                <button class="collapse-trigger" onclick="toggleCollapse('collapse-apps')">
+                    Applications <span class="chevron">▼</span>
+                </button>
+                <div class="collapse-content">
+                    <ul class="category-list">
+                        <li><a href="../../apps/index.html">All Applications</a></li><li><a href="../../apps/bejson-web-editor/BEJSON_Editor_JS.html">BEJSON Web Editor</a></li><li><a href="../../apps/bejson-benchmark-suite/BEJSON_Interactive_Benchmark_Suite.html">BEJSON Benchmark Suite</a></li><li><a href="../../apps/sword-slasher--shadow-link-s-awakening/standalone-game.html">Sword Slasher: Shadow Link&#x27;s Awakening</a></li><li><a href="../../apps/bejson-105-metrics-and-converter-toolkit/index.html">BEJSON 105 Metrics and Converter Toolkit</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sidebar-collapsible" id="collapse-projects">
+                <button class="collapse-trigger" onclick="toggleCollapse('collapse-projects')">
+                    Projects <span class="chevron">▼</span>
+                </button>
+                <div class="collapse-content">
+                    <ul class="category-list">
+                        <li><a href="../../projects/index.html">All Projects</a></li><li><a href="../../projects/shadow-link-awakening/index.html">Shadow Link&#x27;s Awakening</a></li><li><a href="../../projects/bejson-104/index.html">BEJSON_104 (Libraries_104)</a></li><li><a href="../../projects/bejson-105/index.html">BEJSON_105 (Libraries_105)</a></li><li><a href="../../projects/bejson-cms/index.html">BEJSON CMS Static Publishing Engine Architecture</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sidebar-collapsible" id="collapse-social">
+                <button class="collapse-trigger" onclick="toggleCollapse('collapse-social')">
+                    Connect <span class="chevron">▼</span>
+                </button>
+                <div class="collapse-content" style="padding: 10px 16px;">
+                    <div class="social-links-sidebar">
+                        <a href="https://github.com/boehnenelton" target="_blank" rel="noopener noreferrer" class="social-btn">GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="copyright">&copy; 2026 <strong>boehnenelton2024</strong></div>
+                <div class="footer-links" style="display:flex; gap:20px;">
+                    <a href="../../index.html">Home</a>
+                    <a href="../../projects/index.html">Projects</a>
+                    <a href="../../apps/index.html">Apps</a>
+                </div>
+            </div>
+            <div class="footer-bottom-notice" style="text-align:center; font-size:0.75rem; margin-top:25px; color:var(--text-muted);">
+                Polyform Non Commercial - <a href="https://github.com/boehnenelton/BEJSON_CMS" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:underline;">BEJSON_CMS</a>
+            </div>
+        </div>
+    </footer>
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <img class="lightbox-content" id="lightbox-img">
+    </div>
+    <script>
+        function toggleMenu() {
+            const nav = document.getElementById('main-nav');
+            nav.classList.toggle('active');
+        }
+
+        function toggleNavDropdown(anchorEl, ev) {
+            if (ev) ev.preventDefault();
+            const parentLi = anchorEl.closest('.nav-dropdown');
+            if (parentLi) parentLi.classList.toggle('open');
+            return false;
+        }
+
+        function toggleCollapse(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('active');
+        }
+
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const closeBtn = document.querySelector('.lightbox-close');
+        document.querySelectorAll('.article-body img, .article-featured-image, .card-img').forEach(img => {
+            img.onclick = function(){
+                lightbox.style.display = "flex";
+                lightboxImg.src = this.src;
+            }
+        });
+        closeBtn.onclick = function() { lightbox.style.display = "none"; }
+        lightbox.onclick = function(e) { if(e.target !== lightboxImg) lightbox.style.display = "none"; }
+    </script>
+</body>
+</html>

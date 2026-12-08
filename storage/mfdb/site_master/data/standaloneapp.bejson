@@ -56,6 +56,14 @@
       "Top-down 2D action-RPG simulation prototype driven by 24 decoupled BEJSON 105 (2.0.0-105) tables, 1x cell-sliced pixel sprite sheets, 4-frame phased sword frame data, and mathematical Web Audio procedural synthesis.",
       "standalone-game.html",
       "ss2_js_debug_chamber.png"
+    ],
+    [
+      "825b75b0-16ca-4558-b911-68bc14c88140",
+      "BEJSON 105 Metrics and Converter Toolkit",
+      "bejson-105-metrics-and-converter-toolkit",
+      "Browser-based BEJSON 105 to JSON converter, payload/token analyzer, and interactive dataset inspector.",
+      "index.html",
+      "bejson_105_metrics_engine_hero.svg"
     ]
   ]
 }

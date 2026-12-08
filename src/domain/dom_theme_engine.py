@@ -163,11 +163,11 @@ img { max-width: 100%; height: auto; display: block; }
 .article-body blockquote, .bejson-cms-article blockquote { border-left: 4px solid var(--accent-color); padding: 14px 22px; margin: 25px 0; background: var(--bg-card); color: var(--text-muted); border-radius: 0 4px 4px 0; }
 .article-body blockquote p:last-child, .bejson-cms-article blockquote p:last-child { margin-bottom: 0; }
 .article-body .callout, .bejson-cms-article .callout { border-left: 4px solid var(--accent-color); padding: 14px 22px; margin: 25px 0; background: var(--bg-card); color: var(--text-main); border-radius: 0 4px 4px 0; }
-.article-body .callout-note, .bejson-cms-article .callout-note { border-left-color: #2563EB; }
-.article-body .callout-tip, .bejson-cms-article .callout-tip { border-left-color: #16A34A; }
-.article-body .callout-important, .bejson-cms-article .callout-important { border-left-color: #7C3AED; }
-.article-body .callout-warning, .bejson-cms-article .callout-warning { border-left-color: #D97706; }
-.article-body .callout-caution, .bejson-cms-article .callout-caution { border-left-color: #DC2626; }
+.article-body .callout-note, .bejson-cms-article .callout-note { border-left-color: var(--text-main); }
+.article-body .callout-tip, .bejson-cms-article .callout-tip { border-left-color: var(--text-muted); }
+.article-body .callout-important, .bejson-cms-article .callout-important { border-left-color: var(--primary-color, #DE2626); }
+.article-body .callout-warning, .bejson-cms-article .callout-warning { border-left-color: var(--primary-color, #DE2626); }
+.article-body .callout-caution, .bejson-cms-article .callout-caution { border-left-color: var(--primary-color, #DE2626); }
 .article-body hr, .bejson-cms-article hr { border: none; border-top: 1px solid var(--border-color); margin: 40px 0; }
 .article-body del, .bejson-cms-article del { color: var(--text-muted); text-decoration: line-through; }
 .table-container, .table-responsive, .horizontal-scroll-container { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0 35px 0; border: 1px solid var(--border-color); border-radius: var(--radius); background: var(--bg-card); }

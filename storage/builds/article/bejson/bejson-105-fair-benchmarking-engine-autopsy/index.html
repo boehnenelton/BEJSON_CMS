@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BEJSON 105 Fair Benchmarking Engine Autopsy | boehnenelton2024</title>
+    <meta name="description" content="Why your rigged single-run JSON benchmarks are legacy phail, and how Lib_PY/Metrics v2.2.0 catches ARM64 thermal throttling in real time. Author: Leethaxor69 (Internal Security &amp; Disassembly Author, BEJSON Engineering) Creator...">
+    <meta name="author" content="Leethaxor69">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://boehnenelton2024.pages.dev/article/bejson/bejson-105-fair-benchmarking-engine-autopsy/index.html">
+    <link rel="icon" href="../../../favicon.ico" sizes="32x32">
+    <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+    <link rel="manifest" href="../../../site.webmanifest">
+    <meta property="og:site_name" content="boehnenelton2024">
+    <meta property="og:title" content="BEJSON 105 Fair Benchmarking Engine Autopsy">
+    <meta property="og:description" content="Why your rigged single-run JSON benchmarks are legacy phail, and how Lib_PY/Metrics v2.2.0 catches ARM64 thermal throttling in real time. Author: Leethaxor69 (Internal Security &amp; Disassembly Author, BEJSON Engineering) Creator...">
+    <meta property="og:image" content="https://boehnenelton2024.pages.dev/assets/og/default_og_dark.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:alt" content="BEJSON 105 Fair Benchmarking Engine Autopsy — boehnenelton2024">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://boehnenelton2024.pages.dev/article/bejson/bejson-105-fair-benchmarking-engine-autopsy/index.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="BEJSON 105 Fair Benchmarking Engine Autopsy">
+    <meta name="twitter:description" content="Why your rigged single-run JSON benchmarks are legacy phail, and how Lib_PY/Metrics v2.2.0 catches ARM64 thermal throttling in real time. Author: Leethaxor69 (Internal Security &amp; Disassembly Author, BEJSON Engineering) Creator...">
+    <meta name="twitter:image" content="https://boehnenelton2024.pages.dev/assets/og/default_og_dark.png">
+    <meta name="twitter:image:alt" content="BEJSON 105 Fair Benchmarking Engine Autopsy — boehnenelton2024">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "BEJSON 105 Fair Benchmarking Engine Autopsy", "description": "Why your rigged single-run JSON benchmarks are legacy phail, and how Lib_PY/Metrics v2.2.0 catches ARM64 thermal throttling in real time. Author: Leethaxor69 (Internal Security & Disassembly Author, BEJSON Engineering) Creator...", "url": "https://boehnenelton2024.pages.dev/article/bejson/bejson-105-fair-benchmarking-engine-autopsy/index.html", "image": ["https://boehnenelton2024.pages.dev/assets/og/default_og_dark.png", "https://boehnenelton2024.pages.dev/assets/rich/default_rich_16x9.jpg", "https://boehnenelton2024.pages.dev/assets/rich/default_rich_4x3.jpg", "https://boehnenelton2024.pages.dev/assets/rich/default_rich_1x1.jpg"]}</script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Source+Code+Pro&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="nav-wrap">
+                <a href="../../../index.html" class="logo">boehnenelton2024</a>
+                <nav>
+                    <ul class="nav-menu" id="main-nav">
+                        <li><a href="../../../index.html">Home</a></li>
+                        <li class="nav-dropdown">
+                            <a href="#" onclick="return toggleNavDropdown(this, event);">Categories <span class="chevron">▼</span></a>
+                            <ul class="dropdown-content">
+                                <li><a href="../../../category/uncategorized/index.html">Uncategorized</a></li><li><a href="../../../category/bejson/index.html">BEJSON</a></li><li><a href="../../../category/projects/index.html">Projects</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-dropdown">
+                            <a href="#" onclick="return toggleNavDropdown(this, event);">Applications <span class="chevron">▼</span></a>
+                            <ul class="dropdown-content">
+                                <li><a href="../../../apps/index.html">All Applications</a></li><li><a href="../../../apps/bejson-web-editor/BEJSON_Editor_JS.html">BEJSON Web Editor</a></li><li><a href="../../../apps/bejson-benchmark-suite/BEJSON_Interactive_Benchmark_Suite.html">BEJSON Benchmark Suite</a></li><li><a href="../../../apps/sword-slasher--shadow-link-s-awakening/standalone-game.html">Sword Slasher: Shadow Link&#x27;s Awakening</a></li><li><a href="../../../apps/bejson-105-metrics-and-converter-toolkit/index.html">BEJSON 105 Metrics and Converter Toolkit</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-dropdown">
+                            <a href="#" onclick="return toggleNavDropdown(this, event);">Projects <span class="chevron">▼</span></a>
+                            <ul class="dropdown-content">
+                                <li><a href="../../../projects/index.html">All Projects</a></li><li><a href="../../../projects/shadow-link-awakening/index.html">Shadow Link&#x27;s Awakening</a></li><li><a href="../../../projects/bejson-104/index.html">BEJSON_104 (Libraries_104)</a></li><li><a href="../../../projects/bejson-105/index.html">BEJSON_105 (Libraries_105)</a></li><li><a href="../../../projects/bejson-cms/index.html">BEJSON CMS Static Publishing Engine Architecture</a></li>
+                            </ul>
+                        </li>
+                        <li><a href='../../../page/bejson/bejson-mfdb-crash-course-23/index.html'>Crash Course 23</a></li><li><a href='../../../page/projects/github/index.html'>GitHub</a></li>
+                    </ul>
+                </nav>
+                <button class="mobile-menu-toggle" onclick="toggleMenu()">&#9776;</button>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container main-layout">
+        <main class="main-content">
+            <nav class="site-breadcrumbs" aria-label="Breadcrumb"><a href="../../../index.html" class="crumb-link">Home</a><span class="crumb-sep" aria-hidden="true">/</span><a href="../../../index.html" class="crumb-link">Posts</a><span class="crumb-sep" aria-hidden="true">/</span><a href="../../../category/bejson/index.html" class="crumb-link">BEJSON</a><span class="crumb-sep" aria-hidden="true">/</span><span class="crumb-current" aria-current="page">BEJSON 105 Fair Benchmarking Engine Autopsy</span></nav>
+            <article>
+    <header class="article-header">
+        <div class="article-meta">BEJSON &bull; 2026-12-08 • Leethaxor69</div>
+        <h1 class="article-title">BEJSON 105 Fair Benchmarking Engine Autopsy</h1>
+    </header>
+    <img src="../../../assets/bejson_105_metrics_engine_hero.svg" class="article-featured-image">
+    
+    <div class="article-body"><div class="bejson-cms-article">
+<blockquote>
+<p><em>Why your rigged single-run JSON benchmarks are legacy phail, and how <code>Lib_PY/Metrics</code> v2.2.0 catches ARM64 thermal throttling in real time.</em></p>
+</blockquote>
+<ul>
+<li><strong>Author:</strong> Leethaxor69 (Internal Security &amp; Disassembly Author, BEJSON Engineering)</li>
+<li><strong>Creator &amp; Ecosystem Credit:</strong> Elton Boehnen · boehnenelton2024@gmail.com · boehnenelton2024.pages.dev · github.com/boehnenelton</li>
+<li><strong>Target Library:</strong> <code>/storage/emulated/0/Admin/Libraries/libraries_105/Lib_PY/Metrics/</code> (<code>v2.2.0</code>, <code>Release_Version: 310</code>)</li>
+<li><strong>Repository:</strong> <a href="https://github.com/boehnenelton/BEJSON_CMS">github.com/boehnenelton/BEJSON_CMS</a></li>
+<li><strong>License:</strong> PolyForm-Noncommercial-1.0.0</li>
+</ul>
+<hr />
+<div class="callout callout-important"><p><strong>[LEETHAXOR69 ROOT ACCESS GRANTED]</strong> Listen up, choobs. Per my last message — yes, I have a real corporate deliverable now, and yes, I'm still getting paid in unlimited chocolate bars and soda pop, so sit down and pipe down. Hold on, got Cheeto dust jammed under my <code>k</code> kkey again... <em>flicks keycap</em>... alright, we're live. Every week some LinkedIn enterprise clown posts a "JSON vs Parquet vs SQLite" benchmark where they timed an unvalidated <code>json.dump()</code> in a warm RAM loop against a cold-disk <code>fsync</code> transaction on a thermally throttled laptop, averaged 3 runs, and called it "science." Pathetic. Skill issue. Elton Boehnen actually built a ground-up benchmarking family in <code>libraries_105</code> — <strong><code>Lib_PY/Metrics</code> v2.2.0 (Release 310)</strong> — that treats benchmarking like a hostile forensic audit. I just tore apart all 11 modules, ran <code>pytest</code> live on Android ARM64 Termux, watched <strong>Gate 3</strong> literally catch our SoC dropping clock speed by <strong>73.38%</strong> mid-test, and pulled live 1,000-row storage numbers across 7 format drivers. No fabricated numbers. No baby-mode averages. Let's dissect it.</p></div>
+<hr />
+<h2>Table of Contents</h2>
+<ol>
+  <li><a href="#chapter-1">Chapter 1: The Six Structural Blind Spots — Why Your Benchmark Suite Is Legacy Phail</a></li>
+  <li><a href="#chapter-2">Chapter 2: The Equal-Footing Driver Matrix — Mode A vs Mode B, Tracks T1–T4, and Impl Tiers</a></li>
+  <li><a href="#chapter-3">Chapter 3: Deterministic Datasets &amp; The Strict Round-Trip Gauntlet (seed=42)</a></li>
+  <li><a href="#chapter-4">Chapter 4: The 5 Mandatory Validity Gates — How Gate 3 Caught Our ARM64 SoC Throttling Live</a></li>
+  <li><a href="#chapter-5">Chapter 5: All 18 Catalog Tests Across Tiers 1–3, Live 1,000-Row Storage Numbers &amp; Subprocess Isolation</a></li>
+  <li><a href="#chapter-6">Chapter 6: Atomic 105a Ledgers, Error Range 580–584, Tri-Color SVG Rendering &amp; Zero-Dependency CLI</a></li>
+</ol>
+<h2 id="multi-chapter-plan-architecture-blueprint-6-chapters">Multi-Chapter Plan &amp; Architecture Blueprint (6 Chapters)</h2>
+<pre><code class="language-text">+------------------------------------------------------------------------------+
+|                  LIB_PY/METRICS v2.2.0 (RELEASE 310) PIPELINE                |
++------------------------------------------------------------------------------+
+|  [1] Canonical Datasets (seed=42)       [2] Equal-Footing Drivers (T1..T4)   |
+|      flat | wide_50 | sparse_40             Mode A (Raw I/O)                 |
+|      adversarial + strict roundtrip         Mode B (Validated + fsync)       |
+|                     |                                     |                  |
+|                     +------------------+------------------+                  |
+|                                        v                                     |
+|  [3] Interleaved Execution Harness (18 Catalog Tests across Tiers 1, 2, 3)   |
+|      3 warmups + 10 trials | Round-Robin Order | Isolated Subprocess MEM-01  |
+|                                        |                                     |
+|                                        v                                     |
+|  [4] 5 Mandatory Fairness Validity Gates (lib_bejson_Metrics_validator.py)   |
+|      G1: RoundTrip | G2: Mode-B Parity | G3: CV/Thermal | G4: Mount | G5:MEM |
+|                                        |                                     |
+|                                        v                                     |
+|  [5] Atomic BEJSON 105a Ledgers         [6] Tri-Color SVG/HTML &amp; Stdlib CLI  |
+|      ResilientPIDLock + atomic_write        #000000 / #FFFFFF / #DE2626      |
+|      Error Range: 580 - 584                 lib_bejson_Metrics_cli.py        |
++------------------------------------------------------------------------------+
+</code></pre>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Chapter</th>
+<th style="text-align: left;">Title</th>
+<th style="text-align: left;">Core Technical Scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Chapter 1</strong></td>
+<td style="text-align: left;">The Six Structural Blind Spots — Why Your Benchmark Suite Is Legacy Phail</td>
+<td style="text-align: left;">Dissecting v1.0.0 limitations and the 6 mathematical failure modes documented in <code>AGENTS.md</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Chapter 2</strong></td>
+<td style="text-align: left;">The Equal-Footing Driver Matrix — Mode A vs Mode B, Tracks T1–T4, and Impl Tiers</td>
+<td style="text-align: left;">Deep dive into <code>lib_bejson_Metrics_drivers.py</code> (1,050 lines), <code>DriverCapabilities</code>, 10 drivers, and single-pass <code>prepare_native</code> parity.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Chapter 3</strong></td>
+<td style="text-align: left;">Deterministic Datasets &amp; The Strict Round-Trip Gauntlet (<code>seed=42</code>)</td>
+<td style="text-align: left;">Inside <code>lib_bejson_Metrics_datasets.py</code>: <code>flat</code>, <code>wide_50</code>, <code>sparse_40</code>, <code>adversarial</code>, and why <code>_values_strictly_equal()</code> wrecks <code>True == 1</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Chapter 4</strong></td>
+<td style="text-align: left;">The 5 Mandatory Validity Gates — How Gate 3 Caught Our ARM64 SoC Throttling Live</td>
+<td style="text-align: left;">Forensic autopsy of <code>lib_bejson_Metrics_validator.py</code>, <code>lib_bejson_Metrics_stats.py</code>, and our live <code>pytest</code> run (<code>8 passed, 3 failed</code>) catching <code>20.68%</code>–<code>73.38%</code> CPU DVFS drops.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Chapter 5</strong></td>
+<td style="text-align: left;">All 18 Catalog Tests Across Tiers 1–3, Live 1,000-Row Storage Numbers &amp; Subprocess Isolation</td>
+<td style="text-align: left;">Complete map of <code>harness.py</code>, <code>tier2.py</code>, and <code>tier3.py</code>, plus live-measured 1,000-row byte/gzip-6 tables across 7 formats.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Chapter 6</strong></td>
+<td style="text-align: left;">Atomic 105a Ledgers, Error Range 580–584, Tri-Color SVG Rendering &amp; Zero-Dependency CLI</td>
+<td style="text-align: left;">Inspecting <code>schemas.py</code>, <code>errors.py</code>, <code>renderer.py</code>, and <code>cli.py</code> for zero-pip reproducible benchmark pipelines.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="chapter-1">Chapter 1: The Six Structural Blind Spots — Why Your Benchmark Suite Is Legacy Phail</h2>
+<p>Look, I'm trying to keep this "professional" for the engineering audit, alright? So per our architecture methodology: <strong>most serialization benchmarks on the internet are statistically indefensible garbage.</strong></p>
+<p>Even <code>Lib_PY/Metrics</code> v1.0.0 started out as a simple smoke ledger ingesting pre-computed JSON summaries (<code>test_series_1..3</code>) into <code>primary_value</code>, <code>baseline_value</code>, <code>reduction_pct</code>, and <code>speedup_factor</code>. That works for a quick sanity check, sure — until an adversarial reviewer asks <em>how</em> you generated those numbers. When Elton redesigned <code>Lib_PY/Metrics</code> from the ground up into <strong>v2.2.0 (<code>Release_Version: 310</code>)</strong>, he documented <strong>six exact structural blind spots</strong> in <code>Lib_PY/Metrics/AGENTS.md</code> and engineered hard code-level gates to kill every single one of them:</p>
+<ol>
+<li><strong>Uncalibrated Capability Comparisons (Apples-to-Oranges):</strong>
+   BEJSON <code>104a</code> and <code>105a</code> embed schema headers, validate primitive column types, mint cryptographic <code>field_uuid</code> / <code>record_uuid</code> columns (<code>105a</code>), and commit via <code>fsync</code>-backed <code>bejson_core_atomic_write()</code>. Timing raw <code>json.dump()</code> (zero validation, zero <code>fsync</code>) against validated atomic BEJSON writes is a rigged matchup.</li>
+<li>
+<p><strong>The Fix:</strong> Dual isolated tracks — <strong>Mode A (<code>mode_a_raw</code>)</strong> for raw I/O and <strong>Mode B (<code>mode_b_validated</code>)</strong> for schema-validated + atomic <code>fsync</code> writes — plus four capability parity tracks (<code>T1</code>, <code>T2</code>, <code>T3</code>, <code>T4</code>).</p>
+</li>
+<li>
+<p><strong>Parser Implementation Misattributed to Format Design:</strong>
+   Pit a C/Rust extension (<code>pyarrow</code>, <code>msgpack</code>, <code>PyYAML CSafeLoader</code>) against pure Python and you are benchmarking Cython/Rust bindings, not wire format efficiency.</p>
+</li>
+<li>
+<p><strong>The Fix:</strong> Every driver stamps its <code>impl_tier</code> (<code>stdlib_c</code>, <code>stdlib_pure</code>, <code>third_party_c_rust</code>, <code>third_party_pure</code>). Cross-tier results are never smashed into an unlabeled leaderboard.</p>
+</li>
+<li>
+<p><strong>Single-Run Means Masking Variance &amp; Mobile Thermal Throttling:</strong>
+   Reporting an arithmetic mean from sequential runs hides GC spikes, OS page-cache warmth, and ARM64 Android Termux DVFS throttling (where whichever format runs last gets cooked on a down-clocked CPU).</p>
+</li>
+<li>
+<p><strong>The Fix:</strong> Fixed <code>seed=42</code>, <code>3</code> warmup iterations + <code>10</code> measured trials, round-robin interleaved execution order (<code>_interleaved_driver_order()</code>), and full distribution stats (<code>p50</code>, <code>iqr</code>, <code>p95</code>, <code>p99</code>, <code>min_val</code>, <code>max_val</code>, <code>cv_iqr_ratio</code>).</p>
+</li>
+<li>
+<p><strong>Shared-Process Memory Contamination:</strong>
+   Python's <code>pymalloc</code> retains arenas, and Linux <code>/proc/self/status</code> <code>VmHWM</code> is a process-lifetime high-water mark. Running five formats in one Python process contaminates later formats and blinds <code>tracemalloc</code> to C-extension buffers (<code>sqlite3</code>, <code>_json</code>, <code>pyarrow</code>).</p>
+</li>
+<li>
+<p><strong>The Fix:</strong> <code>MEM-01</code> and <code>MEM-02</code> spawn a fresh isolated child subprocess per <code>(format, scale)</code> pair, capturing both OS <code>VmHWM</code> RSS delta and <code>tracemalloc</code> heap peak.</p>
+</li>
+<li>
+<p><strong>Single-Shape &amp; Uncompressed Storage Bias:</strong>
+   Testing only narrow 5-column tables hides JSON's key-repetition tax; omitting <code>gzip -6</code> hides what DEFLATE recovers; pretending flat tables represent nested/FK graphs is dishonest.</p>
+</li>
+<li>
+<p><strong>The Fix:</strong> Four deterministic dataset profiles (<code>flat</code>, <code>wide_50</code>, <code>sparse_40</code>, <code>adversarial</code>), mandatory uncompressed + <code>gzip -6</code> (+ <code>zstd -3</code> when installed) storage sweeps, and explicit sub-tracks (<code>SHP-04</code> nested, <code>SHP-05</code> 3-table FK relational) obeying Policy POL-002.</p>
+</li>
+<li>
+<p><strong>Silent Round-Trip Coercion &amp; Unvalidated Runs:</strong>
+   CSV silently stringifies ints/bools/nulls. TOML has no native <code>null</code>. YAML 1.1 turns <code>"NO"</code> into <code>False</code> (the Norway problem, classic n00b trap).</p>
+</li>
+<li><strong>The Fix:</strong> <code>verify_canonical_roundtrip()</code> runs <em>before</em> timing starts, and <code>evaluate_validity_gates()</code> stamps rows <code>PASS</code>, <code>WARN_VARIANCE</code>, or <code>INVALID</code>.</li>
+</ol>
+<p>Zero fluff. Zero marketing slogans. Every single rule above maps 1-to-1 to executable Python inside <code>Lib_PY/Metrics/</code>.</p>
+<hr />
+<h2 id="chapter-2">Chapter 2: The Equal-Footing Driver Matrix — Mode A vs Mode B, Tracks T1–T4, and Impl Tiers</h2>
+<p>Open <code>lib_bejson_Metrics_drivers.py</code> (1,050 lines of pure disciplined Python) and you immediately see why script kiddies could never write this. Instead of ad-hoc <code>if fmt == "json":</code> spaghetti, every format implements <code>BaseFormatDriver</code> and declares an immutable <code>DriverCapabilities</code> metadata contract.</p>
+<p>When we ran <code>lib_bejson_Metrics_cli.py --list-drivers</code> live on this Termux ARM64 environment, the engine auto-detected <strong>8 active drivers</strong> (7 stdlib zero-pip drivers + optional <code>msgpack</code> C/Rust extension; <code>yaml</code> and <code>parquet</code> are also built into <code>drivers.py</code> and auto-enable when installed):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Format Driver</th>
+<th style="text-align: center;">Track</th>
+<th style="text-align: left;"><code>impl_tier</code></th>
+<th style="text-align: center;"><code>supports_null</code></th>
+<th style="text-align: center;"><code>native_validation</code></th>
+<th style="text-align: left;">Parity Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>bejson_104a</code></td>
+<td style="text-align: center;"><code>T1</code></td>
+<td style="text-align: left;"><code>stdlib_c</code></td>
+<td style="text-align: center;"><code>true</code></td>
+<td style="text-align: center;"><code>true</code></td>
+<td style="text-align: left;">Positional tabular text with embedded schema header</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>bejson_105a</code></td>
+<td style="text-align: center;"><code>T2</code></td>
+<td style="text-align: left;"><code>stdlib_c</code></td>
+<td style="text-align: center;"><code>true</code></td>
+<td style="text-align: center;"><code>true</code></td>
+<td style="text-align: left;">Schema-enforced text + UUIDv4 <code>field_uuid</code> &amp; <code>record_uuid</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>json</code></td>
+<td style="text-align: center;"><code>T1</code></td>
+<td style="text-align: left;"><code>stdlib_c</code></td>
+<td style="text-align: center;"><code>true</code></td>
+<td style="text-align: center;"><code>false</code></td>
+<td style="text-align: left;">Key-value object array baseline</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>jsonl</code></td>
+<td style="text-align: center;"><code>T1</code></td>
+<td style="text-align: left;"><code>stdlib_c</code></td>
+<td style="text-align: center;"><code>true</code></td>
+<td style="text-align: center;"><code>false</code></td>
+<td style="text-align: left;">Line-delimited JSON objects</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>csv</code></td>
+<td style="text-align: center;"><code>T1</code></td>
+<td style="text-align: left;"><code>stdlib_c</code></td>
+<td style="text-align: center;"><code>false</code></td>
+<td style="text-align: center;"><code>false</code></td>
+<td style="text-align: left;">Flat comma-separated text (string-coercive)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>toml</code></td>
+<td style="text-align: center;"><code>T1</code></td>
+<td style="text-align: left;"><code>stdlib_pure</code></td>
+<td style="text-align: center;"><code>false</code></td>
+<td style="text-align: center;"><code>false</code></td>
+<td style="text-align: left;">Pure-Python TOML encoder + <code>tomllib</code> reader</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>msgpack</code></td>
+<td style="text-align: center;"><code>T3</code></td>
+<td style="text-align: left;"><code>third_party_c_rust</code></td>
+<td style="text-align: center;"><code>true</code></td>
+<td style="text-align: center;"><code>false</code></td>
+<td style="text-align: left;">Binary map-per-row serialization</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sqlite</code></td>
+<td style="text-align: center;"><code>T4</code></td>
+<td style="text-align: left;"><code>stdlib_c</code></td>
+<td style="text-align: center;"><code>true</code></td>
+<td style="text-align: center;"><code>true</code></td>
+<td style="text-align: left;">Embedded B-tree transactional store (<code>VACUUM</code> storage prep)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="how-mode-a-vs-mode-b-kills-cheating">How Mode A vs Mode B Kills Cheating</h3>
+<p>Look at the method surface of <code>BaseFormatDriver</code> in <code>lib_bejson_Metrics_drivers.py</code>:</p>
+<pre><code class="language-python">class BaseFormatDriver:
+    def prepare_native(self, dataset: CanonicalDataset) -&gt; Any: ...
+    def write_prepared_mode_a(self, native_obj: Any, path: Path) -&gt; None: ...
+    def write_prepared_mode_b(self, native_obj: Any, fields: Sequence[Tuple[str, str]], path: Path) -&gt; None: ...
+    def write_mode_a(self, dataset: CanonicalDataset, path: Path) -&gt; None: ...
+    def read_mode_a(self, path: Path, fields: Sequence[Tuple[str, str]]) -&gt; List[Tuple[Any, ...]]: ...
+    def write_mode_b(self, dataset: CanonicalDataset, path: Path) -&gt; None: ...
+    def read_mode_b(self, path: Path, fields: Sequence[Tuple[str, str]]) -&gt; List[Tuple[Any, ...]]: ...
+    def append_one(self, path: Path, fields: Sequence[Tuple[str, str]], row: Tuple[Any, ...]) -&gt; None: ...
+</code></pre>
+<p>Notice two Phase-1 post-red-team hardening upgrades that most engineers completely miss:</p>
+<ol>
+<li><strong>Pre-Built Native Serialization Parity (<code>prepare_native</code> + <code>write_prepared_mode_a/b</code>):</strong>
+   If you convert <code>CanonicalDataset</code> into dicts <em>inside</em> the JSON timer loop while BEJSON already takes positional rows, you're timing Python dict-comprehension overhead instead of JSON serialization. <code>prepare_native()</code> constructs each format's native in-memory object <em>outside</em> the timing window so <code>SER-01</code> measures pure serialization + I/O.</li>
+<li><strong>Atomic Durability Parity (<code>atomic_write_bytes</code> + <code>_fsync_dir</code>):</strong>
+   In <strong>Mode B (<code>mode_b_validated</code>)</strong>, formats that lack native schema checking (JSON, JSONL, CSV, MessagePack) are forced through <code>validate_primitive_rows(fields, rows)</code> AND <code>atomic_write_bytes(path, payload)</code> (which writes to a sibling temp file, <code>fsync()</code>s the file descriptor, executes POSIX <code>os.replace()</code>, and calls <code>_fsync_dir(path.parent)</code>). SQLite runs <code>PRAGMA synchronous=FULL</code> and <code>VACUUM</code> for <code>write_for_storage()</code>, and exposes <code>open_connection()</code> + <code>lookup_by_id_on_conn()</code> so <code>SER-05</code> doesn't unfairly penalize SQLite with cold connection-open overhead on every point lookup.</li>
+</ol>
+<p>That is what equal-footing engineering looks like. No tilted tables. No hidden handicaps.</p>
+<hr />
+<h2 id="chapter-3">Chapter 3: Deterministic Datasets &amp; The Strict Round-Trip Gauntlet (<code>seed=42</code>)</h2>
+<p>If your benchmark uses <code>random.random()</code> without a locked seed, your numbers are unrepeatable noise — straight to the trash bin, ggnore.</p>
+<p><code>lib_bejson_Metrics_datasets.py</code> locks <code>DEFAULT_RANDOM_SEED = 42</code> and generates four deterministic <code>CanonicalDataset</code> profiles (immutable <code>@dataclass(frozen=True)</code> with <code>canonical_payload_bytes()</code> computing the exact raw UTF-8 value payload excluding all keys, quotes, and delimiters):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Profile</th>
+<th style="text-align: center;">Columns</th>
+<th style="text-align: center;">Deterministic Seed Offset</th>
+<th style="text-align: left;">What It Stress-Tests</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>flat</code></td>
+<td style="text-align: center;"><code>8</code></td>
+<td style="text-align: center;"><code>seed</code> (<code>42</code>)</td>
+<td style="text-align: left;">Balanced baseline: strings, float scores, integers, booleans, ISO-8601 timestamps.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>wide_50</code></td>
+<td style="text-align: center;"><code>50</code></td>
+<td style="text-align: center;"><code>seed + 101</code></td>
+<td style="text-align: left;">Wide snake_case schemas (<code>telemetry_col_01_string</code>..<code>49</code>) exposing key-repetition bloat in JSON/JSONL/MessagePack.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sparse_40</code></td>
+<td style="text-align: center;"><code>20</code></td>
+<td style="text-align: center;"><code>seed + 202</code></td>
+<td style="text-align: left;"><code>40%</code> deterministic <code>None</code> null density exposing null encoding overhead and CSV/TOML null failures.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>adversarial</code></td>
+<td style="text-align: center;"><code>7</code></td>
+<td style="text-align: center;"><code>seed + 303</code></td>
+<td style="text-align: left;">Escaped quotes/backslashes, <code>\n</code>/<code>\r\n</code>/<code>\t</code>, leading/trailing spaces, bare <code>"NO"</code>/<code>"true"</code>/<code>"null"</code>, empty string <code>""</code> vs <code>None</code>, emoji (<code>🚀🔥🌍</code>), Arabic RTL (<code>مرحبا بالعالم</code>), CJK (<code>日本語テストデータ</code>), combining accents (<code>e\u0301</code>), 32-bit/53-bit integer boundaries (<code>2**53 - 1</code>), and IEEE-754 floats (<code>-0.0</code>, <code>1e-6</code>, <code>3.141592653589793</code>).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="why-pythons-operator-lies-and-how-_values_strictly_equal-catches-it">Why Python's <code>==</code> Operator Lies (and How <code>_values_strictly_equal</code> Catches It)</h3>
+<p>In Python, <code>True == 1</code> is <code>True</code>, and <code>False == 0</code> is <code>True</code>. If a buggy serializer turns boolean <code>True</code> into integer <code>1</code> (looking at you, SQLite <code>INTEGER</code> columns without type casting), a naive <code>expected == actual</code> assertion passes silently!</p>
+<p>Check lines 263–274 of <code>lib_bejson_Metrics_datasets.py</code>:</p>
+<pre><code class="language-python">def _values_strictly_equal(expected: Any, actual: Any) -&gt; bool:
+    &quot;&quot;&quot;Strict type-aware equality (prevents True == 1, '' == None, or '42' == 42).&quot;&quot;&quot;
+    if expected is None or actual is None:
+        return expected is None and actual is None
+    if isinstance(expected, bool) or isinstance(actual, bool):
+        return type(expected) is type(actual) and expected == actual
+    if isinstance(expected, int) and isinstance(actual, int):
+        return expected == actual
+    if isinstance(expected, float) and isinstance(actual, (int, float)) and not isinstance(actual, bool):
+        return math.isclose(expected, float(actual), rel_tol=1e-12, abs_tol=1e-12)
+    return type(expected) is type(actual) and expected == actual
+</code></pre>
+<p>Before a single microsecond is recorded, <code>verify_canonical_roundtrip(expected, actual_rows)</code> checks row count, column count, and every single cell through <code>_values_strictly_equal()</code>. If a driver mangles <code>None</code> into <code>""</code> or coerces <code>True</code> into <code>1</code> or drops <code>"NO"</code> to <code>False</code>, it gets caught at the exact <code>(row, col)</code> coordinate before timing ever starts.</p>
+<hr />
+<h2 id="chapter-4">Chapter 4: The 5 Mandatory Validity Gates — How Gate 3 Caught Our ARM64 SoC Throttling Live</h2>
+<p>Alright, grab your soda pop, because <em>tthis</em> is my favorite part of the entire teardown.</p>
+<p>Every clown who writes a benchmark harness builds a "happy path" that prints green checkmarks no matter how cooked the hardware is. <code>lib_bejson_Metrics_validator.py</code> does the opposite: it implements <strong>five hostile Fairness Validity Gates</strong> in <code>evaluate_validity_gates()</code> that actively try to reject dirty runs:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Gate</th>
+<th style="text-align: left;">Constant / Rule</th>
+<th style="text-align: left;">Trigger Condition</th>
+<th style="text-align: center;">Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Gate 1</strong></td>
+<td style="text-align: left;">Round-Trip Equivalence</td>
+<td style="text-align: left;"><code>not roundtrip_verified and not lossy_allowed</code></td>
+<td style="text-align: center;"><code>INVALID</code> (<code>GATE_1_ROUNDTRIP_FAILED</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Gate 2</strong></td>
+<td style="text-align: left;">Parity Mode Violation</td>
+<td style="text-align: left;"><code>mode == "mode_b_validated" and not parity_enforced</code></td>
+<td style="text-align: center;"><code>INVALID</code> (<code>GATE_2_PARITY_VIOLATION</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Gate 3a</strong></td>
+<td style="text-align: left;">Variance Ceiling (<code>cv_iqr_ratio</code>)</td>
+<td style="text-align: left;"><code>&gt; 0.15</code> (x86_64) or <code>&gt; 0.25</code> (ARM64 Termux)</td>
+<td style="text-align: center;"><code>WARN_VARIANCE</code> (<code>GATE_3_HIGH_VARIANCE</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Gate 3b</strong></td>
+<td style="text-align: left;">Thermal / CPU Freq Drop</td>
+<td style="text-align: left;"><code>(freq_start - freq_end) / freq_start &gt; 0.20</code></td>
+<td style="text-align: center;"><code>INVALID</code> (<code>GATE_3_CPU_THROTTLE_DROP</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Gate 4</strong></td>
+<td style="text-align: left;">Filesystem Mount Consistency</td>
+<td style="text-align: left;"><code>len(set(mount_device_ids)) &gt; 1</code> (<code>os.stat().st_dev</code>)</td>
+<td style="text-align: center;"><code>INVALID</code> (<code>GATE_4_CROSS_MOUNT_INCONSISTENCY</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Gate 5</strong></td>
+<td style="text-align: left;">Process Isolation (<code>MEM-01/02</code>)</td>
+<td style="text-align: left;"><code>test_id in ("MEM-01", "MEM-02") and not ran_in_isolated_subprocess</code></td>
+<td style="text-align: center;"><code>INVALID</code> (<code>GATE_5_SHARED_PROCESS_MEMORY_CONTAMINATION</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-statistical-engine-lib_bejson_metrics_statspy">The Statistical Engine (<code>lib_bejson_Metrics_stats.py</code>)</h3>
+<p>Instead of a lazy <code>sum(x) / len(x)</code> mean that gets wrecked by a single GC pause, <code>compute_distribution_stats(samples)</code> computes linear-interpolated <code>p25</code>, <code>p50</code> (median), <code>p75</code>, <code>iqr = p75 - p25</code>, <code>p95</code>, <code>p99</code>, <code>min_val</code>, <code>max_val</code>, and <code>cv_iqr_ratio = iqr / p50</code>. And <code>validate_results_document()</code> enforces two hard structural invariants on every persisted row:
+- Zero negative values across all 8 numeric metrics (<code>E_METRICS_FAIRNESS_VIOLATION</code>, <code>gate_name="NON_NEGATIVE_BOUND"</code>).
+- Strict ordering invariant <code>min_val &lt;= p50 &lt;= max_val</code> (<code>gate_name="DISTRIBUTION_ORDERING"</code>).</p>
+<p>Meanwhile, <code>collect_environment_metadata()</code> scrapes 26 hardware/OS fields directly from <code>/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq</code>, <code>/proc/cpuinfo</code>, <code>/proc/meminfo</code>, <code>/proc/mounts</code>, <code>/proc/self/status</code> (<code>VmHWM</code>), <code>os.stat(work_dir).st_dev</code>, <code>TERMUX_VERSION</code>, <code>sqlite3.sqlite_version</code>, and dynamic <code>bejson_core_version</code>.</p>
+<h3 id="live-forensic-proof-running-pytest-on-android-arm64-termux">Live Forensic Proof: Running <code>pytest</code> on Android ARM64 Termux</h3>
+<p>Remember my rule: <strong>study first, run live tests, zero faked results.</strong> When we executed:</p>
+<pre><code class="language-bash">PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -v /storage/emulated/0/Admin/Libraries/libraries_105/Lib_PY/Metrics/tests/
+</code></pre>
+<p>Here is the <strong>exact live result</strong> on this ARM64 Termux device:
+- <strong>8 PASSED</strong> (<code>test_105a_schema_creation_and_validation</code>, <code>test_all_drivers_roundtrip_flat_and_adversarial_regression</code>, <code>test_cli_end_to_end_smoke</code>, <code>test_deterministic_datasets</code>, <code>test_distribution_stats</code>, <code>test_error_registry_bounds</code>, <code>test_fairness_validity_gates</code>, <code>test_sqlite_warm_connection_lookup_and_dynamic_core_version</code>).
+- <strong>3 FAILED</strong> (<code>test_tier1_harness_end_to_end_smoke_and_mem01_rss</code>: <code>invalid_rows=13</code>, <code>test_tier2_production_suite_and_tri_color_renderer</code>: <code>invalid_rows=2</code>, <code>test_tier3_exhaustive_stress_and_subtracks</code>: <code>invalid_rows=13</code>).</p>
+<p>Why did those 3 smoke assertions (<code>assertEqual(invalid_rows, 0)</code>) trip? We ran a live diagnostic on the resulting <code>benchmark_results.105a.bejson</code> ledger and pulled the exact notes column:</p>
+<pre><code class="language-text">SER-01 bejson_104a mode_a_raw       serialize_latency_ms INVALID GATE_3_CPU_THROTTLE_DROP(20.68%&gt;20%)
+SER-01 bejson_104a mode_b_validated serialize_latency_ms INVALID GATE_3_CPU_THROTTLE_DROP(73.38%&gt;20%); GATE_3_HIGH_VARIANCE(0.920&gt;0.25)
+SER-01 json        mode_b_validated serialize_latency_ms INVALID GATE_3_CPU_THROTTLE_DROP(73.38%&gt;20%); GATE_3_HIGH_VARIANCE(1.565&gt;0.25)
+MEM-01 bejson_104a mode_memory      parse_rss_delta_mb   INVALID subprocess_isolated(n=3); GATE_3_CPU_THROTTLE_DROP(47.25%&gt;20%)
+MUT-01 sqlite      mode_b_validated append_durable_latency_ms WARN_VARIANCE O(1)_append; GATE_3_HIGH_VARIANCE(0.448&gt;0.25)
+</code></pre>
+<p>Read that again, n00bs. <strong>Gate 3 worked.</strong> The Android ARM64 DVFS governor stepped <code>cpu0</code> frequency down by <strong>20.68% to 73.38%</strong> between the start and end of micro-benchmarks. Any normal benchmark framework would have silently shipped those throttled numbers onto a blog post. <code>Lib_PY/Metrics</code> caught the clock drop from Linux <code>sysfs</code> in real time, stamped the exact percentage into the 105a ledger <code>notes</code> column, and refused to mark the rows <code>PASS</code>. That is a 1337-tier integrity gate doing its job.</p>
+<hr />
+<h2 id="chapter-5">Chapter 5: All 18 Catalog Tests Across Tiers 1–3, Live 1,000-Row Storage Numbers &amp; Subprocess Isolation</h2>
+<p><code>Lib_PY/Metrics</code> v2.2.0 organizes its complete <strong>18-test catalog</strong> across three progressive execution tiers, all runnable via <code>--tier 1|2|3</code>:</p>
+<pre><code class="language-text">TIER 1: Baseline Suite (lib_bejson_Metrics_harness.py — 7 tests)
+  ├── STR-01 : Uncompressed + gzip-6 (+ zstd-3) storage size &amp; payload overhead
+  ├── SER-01 : Serialization latency (Mode A raw vs Mode B validated + atomic fsync)
+  ├── SER-02 : Deserialization latency (warm or posix_fadvise cold page cache)
+  ├── SER-05 : Point lookup by record_id (warm SQLite connection vs linear scan)
+  ├── MEM-01 : Isolated subprocess parse VmHWM RSS delta + tracemalloc peak heap
+  ├── SHP-01 : Wide-schema (50-column) storage &amp; serialization scaling
+  └── MUT-01 : Durable single-row append (O(N) atomic rewrite vs SQLite O(1) insert)
+
+TIER 2: Production Suite (lib_bejson_Metrics_tier2.py — 6 tests)
+  ├── STR-02 : Sparse-40% null density storage &amp; compression sweep
+  ├── SER-03 : Streaming full-table scan / row count
+  ├── SER-04 : Selective 3-column projection latency
+  ├── SHP-02 : High-null sparse serialization &amp; parse parity
+  ├── MUT-02 : Durable in-place update + delete cycle
+  └── INT-01 : Schema corruption / structural integrity &amp; diff detection
+
+TIER 3: Exhaustive Stress &amp; Sub-Tracks (lib_bejson_Metrics_tier3.py — 5 tests)
+  ├── MEM-02 : Isolated subprocess serialization RSS &amp; heap peak
+  ├── SHP-03 : Adversarial cell-level fidelity % &amp; escape overhead
+  ├── SHP-04 : 3-level nested payload sub-track (BEJSON 105 vs JSON/MsgPack)
+  ├── SHP-05 : 3-table relational FK sub-track (SQLite vs BEJSON 105 MFDB vs JSON multi-file)
+  └── MUT-03 : Crash-recovery simulation + 4-worker ResilientPIDLock concurrency
+</code></pre>
+<h3 id="live-measured-1000-row-storage-benchmarks-seed42-zero-fabricated-figures">Live-Measured 1,000-Row Storage Benchmarks (<code>seed=42</code>, Zero Fabricated Figures)</h3>
+<p>Storage byte counts are completely deterministic and immune to CPU DVFS frequency scaling. Here are the <strong>exact live measurements</strong> we captured across 7 drivers on this device at <code>1,000 rows</code> (<code>seed=42</code>):</p>
+<h4 id="1-flat-profile-1000-rows-8-columns-raw-utf-8-value-payload-74858-b">1. <code>flat</code> Profile (<code>1,000 rows</code>, <code>8 columns</code>, raw UTF-8 value payload = <code>74,858 B</code>)</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Format</th>
+<th style="text-align: center;">Track</th>
+<th style="text-align: left;"><code>impl_tier</code></th>
+<th style="text-align: right;">Uncompressed (B)</th>
+<th style="text-align: right;"><code>gzip -6</code> (B)</th>
+<th style="text-align: center;">Overhead vs Payload</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>csv</code> <em>(lossy, no null)</em></td>
+<td style="text-align: center;"><code>T1</code></td>
+<td style="text-align: left;"><code>stdlib_c</code></td>
+<td style="text-align: right;"><code>83,954</code></td>
+<td style="text-align: right;"><code>22,670</code></td>
+<td style="text-align: center;"><code>1.12x</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>bejson_104a</code></strong></td>
+<td style="text-align: center;"><code>T1</code></td>
+<td style="text-align: left;"><code>stdlib_c</code></td>
+<td style="text-align: right;"><strong><code>95,331</code></strong></td>
+<td style="text-align: right;"><strong><code>23,510</code></strong></td>
+<td style="text-align: center;"><strong><code>1.27x</code></strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sqlite</code> <em>(VACUUM)</em></td>
+<td style="text-align: center;"><code>T4</code></td>
+<td style="text-align: left;"><code>stdlib_c</code></td>
+<td style="text-align: right;"><code>118,784</code></td>
+<td style="text-align: right;"><code>36,707</code></td>
+<td style="text-align: center;"><code>1.59x</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>bejson_105a</code></strong> <em>(+1000 UUIDv4)</em></td>
+<td style="text-align: center;"><code>T2</code></td>
+<td style="text-align: left;"><code>stdlib_c</code></td>
+<td style="text-align: right;"><strong><code>134,747</code></strong></td>
+<td style="text-align: right;"><strong><code>48,188</code></strong></td>
+<td style="text-align: center;"><strong><code>1.80x</code></strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>msgpack</code> <em>(binary)</em></td>
+<td style="text-align: center;"><code>T3</code></td>
+<td style="text-align: left;"><code>third_party_c_rust</code></td>
+<td style="text-align: right;"><code>172,762</code></td>
+<td style="text-align: right;"><code>28,251</code></td>
+<td style="text-align: center;"><code>2.31x</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>jsonl</code></td>
+<td style="text-align: center;"><code>T1</code></td>
+<td style="text-align: left;"><code>stdlib_c</code></td>
+<td style="text-align: right;"><code>205,858</code></td>
+<td style="text-align: right;"><code>25,818</code></td>
+<td style="text-align: center;"><code>2.75x</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>json</code></td>
+<td style="text-align: center;"><code>T1</code></td>
+<td style="text-align: left;"><code>stdlib_c</code></td>
+<td style="text-align: right;"><code>205,859</code></td>
+<td style="text-align: right;"><code>25,818</code></td>
+<td style="text-align: center;"><code>2.75x</code></td>
+</tr>
+</tbody>
+</table>
+<h4 id="2-wide_50-profile-1000-rows-50-columns-raw-utf-8-value-payload-340433-b">2. <code>wide_50</code> Profile (<code>1,000 rows</code>, <code>50 columns</code>, raw UTF-8 value payload = <code>340,433 B</code>)</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Format</th>
+<th style="text-align: center;">Track</th>
+<th style="text-align: left;"><code>impl_tier</code></th>
+<th style="text-align: right;">Uncompressed (B)</th>
+<th style="text-align: right;"><code>gzip -6</code> (B)</th>
+<th style="text-align: center;">Overhead vs Payload</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>sqlite</code> <em>(VACUUM)</em></td>
+<td style="text-align: center;"><code>T4</code></td>
+<td style="text-align: left;"><code>stdlib_c</code></td>
+<td style="text-align: right;"><code>376,832</code></td>
+<td style="text-align: right;"><code>153,875</code></td>
+<td style="text-align: center;"><code>1.11x</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>csv</code> <em>(lossy, no null)</em></td>
+<td style="text-align: center;"><code>T1</code></td>
+<td style="text-align: left;"><code>stdlib_c</code></td>
+<td style="text-align: right;"><code>392,644</code></td>
+<td style="text-align: right;"><code>134,320</code></td>
+<td style="text-align: center;"><code>1.15x</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>bejson_104a</code></strong></td>
+<td style="text-align: center;"><code>T1</code></td>
+<td style="text-align: left;"><code>stdlib_c</code></td>
+<td style="text-align: right;"><strong><code>423,180</code></strong></td>
+<td style="text-align: right;"><strong><code>138,749</code></strong></td>
+<td style="text-align: center;"><strong><code>1.24x</code></strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>bejson_105a</code></strong> <em>(+1000 UUIDv4)</em></td>
+<td style="text-align: center;"><code>T2</code></td>
+<td style="text-align: left;"><code>stdlib_c</code></td>
+<td style="text-align: right;"><strong><code>464,780</code></strong></td>
+<td style="text-align: right;"><strong><code>167,951</code></strong></td>
+<td style="text-align: center;"><strong><code>1.37x</code></strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>msgpack</code> <em>(binary)</em></td>
+<td style="text-align: center;"><code>T3</code></td>
+<td style="text-align: left;"><code>third_party_c_rust</code></td>
+<td style="text-align: right;"><code>1,532,569</code></td>
+<td style="text-align: right;"><code>219,401</code></td>
+<td style="text-align: center;"><code>4.50x</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>jsonl</code></td>
+<td style="text-align: center;"><code>T1</code></td>
+<td style="text-align: left;"><code>stdlib_c</code></td>
+<td style="text-align: right;"><code>1,730,433</code></td>
+<td style="text-align: right;"><code>216,189</code></td>
+<td style="text-align: center;"><code>5.08x</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>json</code></td>
+<td style="text-align: center;"><code>T1</code></td>
+<td style="text-align: left;"><code>stdlib_c</code></td>
+<td style="text-align: right;"><code>1,730,434</code></td>
+<td style="text-align: right;"><code>216,196</code></td>
+<td style="text-align: center;"><code>5.08x</code></td>
+</tr>
+</tbody>
+</table>
+<h4 id="3-sparse_40-profile-1000-rows-20-columns-40-nulls-raw-utf-8-payload-80286-b">3. <code>sparse_40</code> Profile (<code>1,000 rows</code>, <code>20 columns</code>, <code>40%</code> nulls, raw UTF-8 payload = <code>80,286 B</code>)</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Format</th>
+<th style="text-align: center;">Track</th>
+<th style="text-align: left;"><code>impl_tier</code></th>
+<th style="text-align: right;">Uncompressed (B)</th>
+<th style="text-align: right;"><code>gzip -6</code> (B)</th>
+<th style="text-align: center;">Overhead vs Payload</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>csv</code> <em>(lossy, no null)</em></td>
+<td style="text-align: center;"><code>T1</code></td>
+<td style="text-align: left;"><code>stdlib_c</code></td>
+<td style="text-align: right;"><code>101,582</code></td>
+<td style="text-align: right;"><code>39,951</code></td>
+<td style="text-align: center;"><code>1.27x</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sqlite</code> <em>(VACUUM)</em></td>
+<td style="text-align: center;"><code>T4</code></td>
+<td style="text-align: left;"><code>stdlib_c</code></td>
+<td style="text-align: right;"><code>131,072</code></td>
+<td style="text-align: right;"><code>58,240</code></td>
+<td style="text-align: center;"><code>1.63x</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>bejson_104a</code></strong></td>
+<td style="text-align: center;"><code>T1</code></td>
+<td style="text-align: left;"><code>stdlib_c</code></td>
+<td style="text-align: right;"><strong><code>141,777</code></strong></td>
+<td style="text-align: right;"><strong><code>44,034</code></strong></td>
+<td style="text-align: center;"><strong><code>1.77x</code></strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>bejson_105a</code></strong> <em>(+1000 UUIDv4)</em></td>
+<td style="text-align: center;"><code>T2</code></td>
+<td style="text-align: left;"><code>stdlib_c</code></td>
+<td style="text-align: right;"><strong><code>181,817</code></strong></td>
+<td style="text-align: right;"><strong><code>69,900</code></strong></td>
+<td style="text-align: center;"><strong><code>2.26x</code></strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>msgpack</code> <em>(binary)</em></td>
+<td style="text-align: center;"><code>T3</code></td>
+<td style="text-align: left;"><code>third_party_c_rust</code></td>
+<td style="text-align: right;"><code>381,513</code></td>
+<td style="text-align: right;"><code>66,140</code></td>
+<td style="text-align: center;"><code>4.75x</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>jsonl</code></td>
+<td style="text-align: center;"><code>T1</code></td>
+<td style="text-align: left;"><code>stdlib_c</code></td>
+<td style="text-align: right;"><code>475,768</code></td>
+<td style="text-align: right;"><code>61,032</code></td>
+<td style="text-align: center;"><code>5.93x</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>json</code></td>
+<td style="text-align: center;"><code>T1</code></td>
+<td style="text-align: left;"><code>stdlib_c</code></td>
+<td style="text-align: right;"><code>475,769</code></td>
+<td style="text-align: right;"><code>61,035</code></td>
+<td style="text-align: center;"><code>5.93x</code></td>
+</tr>
+</tbody>
+</table>
+<p>Look at <code>wide_50</code>: <strong>JSON explodes to 1.73 MB (<code>5.08x</code> overhead)</strong> and even <strong>binary MessagePack bloats to 1.53 MB (<code>4.50x</code>)</strong> because both repeat all 50 column names on every single row! Meanwhile <code>bejson_104a</code> sits at <strong>423 KB (<code>1.24x</code>)</strong> — <strong>75.5% smaller than JSON</strong> and <strong>72.4% smaller than MessagePack</strong>, and still <strong>35.8% smaller than JSON even after <code>gzip -6</code></strong> (<code>138.7 KB</code> vs <code>216.2 KB</code>)! And notice the honest engineering nuance: <code>bejson_105a</code> compresses slightly less tightly under <code>gzip -6</code> (<code>167.9 KB</code>) than <code>104a</code> (<code>138.7 KB</code>) specifically because 1,000 cryptographic UUIDv4 <code>record_uuid</code> strings carry high Shannon entropy that DEFLATE cannot compress. That is the real cost of cryptographic row identity, measured cleanly to the byte.</p>
+<hr />
+<h2 id="chapter-6">Chapter 6: Atomic 105a Ledgers, Error Range 580–584, Tri-Color SVG Rendering &amp; Zero-Dependency CLI</h2>
+<p>Everything <code>Lib_PY/Metrics</code> measures is persisted back into <strong>dogfooded BEJSON 105a ledgers</strong> — zero SQLite required for the metrics store, zero pip dependencies, zero unvalidated JSON dumps.</p>
+<h3 id="1-allocated-error-code-registry-lib_bejson_metrics_errorspy">1. Allocated Error Code Registry (<code>lib_bejson_Metrics_errors.py</code>)</h3>
+<p>Under Policy §7.5, <code>Lib_PY/Metrics</code> strictly owns error codes <strong><code>580–584</code></strong>. Attempting to instantiate <code>MetricsLibraryError</code> with an out-of-range code immediately raises <code>ValueError</code>:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Code</th>
+<th style="text-align: left;">Constant</th>
+<th style="text-align: left;">Semantic Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><code>0</code></td>
+<td style="text-align: left;"><code>ERR_METRICS_SUCCESS</code></td>
+<td style="text-align: left;">Operation completed successfully.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>580</code></td>
+<td style="text-align: left;"><code>E_METRICS_SCHEMA_INVALID</code></td>
+<td style="text-align: left;">BEJSON 105a metrics ledger failed structural or schema validation.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>581</code></td>
+<td style="text-align: left;"><code>E_METRICS_FAIRNESS_VIOLATION</code></td>
+<td style="text-align: left;">Run violated a mandatory equal-footing fairness or non-negative/ordering bound gate.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>582</code></td>
+<td style="text-align: left;"><code>E_METRICS_ENVIRONMENT_ERROR</code></td>
+<td style="text-align: left;">Required runtime source, driver, or environment precondition is unavailable.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>583</code></td>
+<td style="text-align: left;"><code>E_METRICS_EXECUTION_FAILED</code></td>
+<td style="text-align: left;">Benchmark trial, subprocess worker, or report generation failed.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>584</code></td>
+<td style="text-align: left;"><code>E_METRICS_LOCK_TIMEOUT</code></td>
+<td style="text-align: left;">Timed out acquiring <code>ResilientPIDLock</code> or failed atomic 105a persistence.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2-canonical-105a-schemas-lib_bejson_metrics_schemaspy">2. Canonical 105a Schemas (<code>lib_bejson_Metrics_schemas.py</code>)</h3>
+<p>Both <code>run_metadata.105a.bejson</code> (<code>BenchmarkRunMetadata</code>, <strong>26 fields</strong>) and <code>benchmark_results.105a.bejson</code> (<code>BenchmarkResultRecord</code>, <strong>21 fields</strong>) are built through <code>bejson_core_define_field()</code> with automatic <code>field_uuid</code> stamping, validated via <code>validate_bejson()</code> before commit, and persisted atomically under <code>ResilientPIDLock</code> + <code>bejson_core_atomic_write()</code>. Every lookup resolves column indices via <code>bejson_core_get_field_map()</code> — zero positional hardcoding.</p>
+<h3 id="3-tri-color-svg-html-dashboard-renderer-lib_bejson_metrics_rendererpy">3. Tri-Color SVG &amp; HTML Dashboard Renderer (<code>lib_bejson_Metrics_renderer.py</code>)</h3>
+<p><code>render_benchmark_report_html()</code> enforces <code>validate_results_document(results_doc)</code> before rendering a single pixel. It groups rows by <code>(test_id, mode, dataset_profile, scale_rows, metric_name, metric_unit)</code>, sorts by <code>p50</code>, and emits pure inline SVG stacked bar charts locked strictly to Policy §8.1 Tri-Color tokens (<code>#000000</code> comparison formats, <code>#DE2626</code> BEJSON bars + <code>p95</code> vertical whisker ticks, <code>#FFFFFF</code> canvas) — zero Chart.js, zero external CDN trash.</p>
+<h3 id="4-zero-dependency-cli-entrypoint-lib_bejson_metrics_clipy">4. Zero-Dependency CLI Entrypoint (<code>lib_bejson_Metrics_cli.py</code>)</h3>
+<p>Run the entire 3-tier suite, validate existing 105a ledgers, or render a standalone HTML report straight from Termux or Linux:</p>
+<pre><code class="language-bash"># List auto-detected drivers with track &amp; impl_tier capabilities
+PYTHONDONTWRITEBYTECODE=1 python3 lib_bejson_Metrics_cli.py --list-drivers
+
+# Run Tier 1 baseline across 100 &amp; 1,000 rows and render Tri-Color HTML
+PYTHONDONTWRITEBYTECODE=1 python3 lib_bejson_Metrics_cli.py \
+  --tier 1 --scales 100,1000 --warmup 3 --trials 10 --seed 42 \
+  --output-dir ./metrics_out --render-html
+
+# Run exhaustive Tier 3 stress suite (all 18 catalog tests)
+PYTHONDONTWRITEBYTECODE=1 python3 lib_bejson_Metrics_cli.py \
+  --tier 3 --scales 100,1000 --output-dir ./metrics_t3 --render-html
+
+# Validate a persisted 105a ledger against schema + fairness gates
+PYTHONDONTWRITEBYTECODE=1 python3 lib_bejson_Metrics_cli.py \
+  --validate ./metrics_out/benchmark_results.105a.bejson
+</code></pre>
+<p><strong>Closing Verdict:</strong> Most developers treat benchmarks like marketing slides. <code>Lib_PY/Metrics</code> v2.2.0 treats them like cryptographic evidence: locked seed, dual Mode A/B parity, isolated subprocess RAM profiling, live <code>sysfs</code> thermal throttle rejection, and atomic 105a ledgers. If your benchmark suite can't survive Gate 3 on a mobile ARM64 SoC without lying to you, delete it and rtfm. Kthxbai.</p>
+<hr />
+<p><em>Author: Leethaxor69 | Ecosystem Creator: Elton Boehnen · boehnenelton2024@gmail.com · boehnenelton2024.pages.dev · github.com/boehnenelton | License: PolyForm-Noncommercial-1.0.0</em></p>
+</div>
+<hr/>
+<h2 id="chapter-7-token-suite-and-js-app">Live Update (v2.3.0): Interactive JS Metrics Toolkit &amp; TOK-01..TOK-03 Token Benchmarks</h2>
+
+<div class="callout callout-important">
+  <p><strong>[INTERACTIVE WEB TOOL LIVE]</strong> Want to test BEJSON 105 conversion and inspect payload/token waste directly in your browser? Launch the hosted <strong>BEJSON 105 Metrics and Converter Toolkit</strong> standalone web app:</p>
+  <p><a href="../../../apps/bejson-105-metrics-and-converter-toolkit/" style="display:inline-block;padding:10px 18px;background:#DE2626;color:#FFFFFF;font-weight:700;text-decoration:none;border:1px solid var(--primary-color, #DE2626);">Open BEJSON 105 Metrics and Converter Toolkit &rarr;</a></p>
+</div>
+
+<h3>Graphics 105 Visual Architecture &amp; Live 1,000-Row Storage Chart</h3>
+<div class="behtml-featured-header" style="text-align: center; margin: 24px 0;">
+  <img src="../../../assets/bejson_105_metrics_architecture_diagram.svg" alt="Lib_PY/Metrics v2.2 Architecture Diagram" style="max-width: 100%; height: auto; border: 1px solid #DE2626; border-radius: 0px;" />
+  <div style="font-size: 11px; font-family: monospace; color: var(--text-muted, #888888); margin-top: 6px;">GRAPHICS 105 ARCHITECTURE BLUEPRINT &middot; LIB_PY/METRICS v2.3.0</div>
+</div>
+<div class="behtml-featured-header" style="text-align: center; margin: 24px 0;">
+  <img src="../../../assets/bejson_105_metrics_wide50_storage_chart.svg" alt="STR-01 wide_50 1,000-Row Uncompressed Storage Chart" style="max-width: 100%; height: auto; border: 1px solid #DE2626; border-radius: 0px;" />
+  <div style="font-size: 11px; font-family: monospace; color: var(--text-muted, #888888); margin-top: 6px;">LIVE MEASURED STR-01 &middot; WIDE_50 (1,000 ROWS, 50 COLS, SEED=42)</div>
+</div>
+
+<h3>Phase 4 (v2.3.0): Equal-Footing Token &amp; Context-Window Suite (<code>TOK-01</code>, <code>TOK-02</code>, <code>TOK-03</code>)</h3>
+<p>Instead of naive <code>bytes / 4</code> heuristics that under-count cryptographic UUIDv4 fragmentation, <code>lib_bejson_Metrics_tokens.py</code> runs a zero-pip <code>cl100k_regex</code> structural pre-tokenizer (plus auto-detected <code>tiktoken</code> when installed) across 1,000-row canonical datasets (<code>seed=42</code>, <code>invalid_rows=0</code>):</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Profile (1,000 rows)</th>
+      <th>Format</th>
+      <th>Total Tokens (<code>TOK-01</code>)</th>
+      <th>Payload Signal Ratio (<code>TOK-02</code>)</th>
+      <th>Structural Overhead</th>
+      <th>Records / 128k Context (<code>TOK-03</code>)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>wide_50</code></td><td><strong>bejson_104a</strong></td><td><strong>177,759</strong></td><td><strong>82.55%</strong></td><td>31,012 tok</td><td><strong>720</strong> (2.4x JSON)</td></tr>
+    <tr><td><code>wide_50</code></td><td><strong>bejson_105a</strong></td><td><strong>198,959</strong></td><td><strong>73.76%</strong></td><td>52,212 tok</td><td><strong>643</strong> (2.14x JSON)</td></tr>
+    <tr><td><code>wide_50</code></td><td>json</td><td>425,749</td><td>34.47%</td><td>279,002 tok</td><td>300</td></tr>
+    <tr><td><code>sparse_40</code></td><td><strong>bejson_104a</strong></td><td><strong>66,034</strong></td><td><strong>61.10%</strong></td><td>25,690 tok</td><td><strong>1,938</strong> (2.49x JSON)</td></tr>
+    <tr><td><code>sparse_40</code></td><td><strong>bejson_105a</strong></td><td><strong>86,514</strong></td><td><strong>46.63%</strong></td><td>46,170 tok</td><td><strong>1,479</strong> (1.90x JSON)</td></tr>
+    <tr><td><code>sparse_40</code></td><td>json</td><td>164,594</td><td>24.51%</td><td>124,250 tok</td><td>777</td></tr>
+  </tbody>
+</table>
+<pre><code>PYTHONDONTWRITEBYTECODE=1 python3 lib_bejson_Metrics_cli.py --tokens --scales 100,1000 --render-html</code></pre>
+</div>
+    
+    
+    
+    <hr style="border:0; border-top:1px solid #eee; margin:40px 0;">
+    <h3 style="margin-bottom:20px; font-weight:800; color:#333;">Related Content</h3>
+    <div class="grid"><a href="../../../blog/bejson/polyglot-part-2-bejson-105-core-and-mfdb-v1-40-across-python-js-ts-and-bash/index.html" class="card"><div class="card-img-container card-theme-dark"><img src="../../../assets/polyglot_part_2_hero.webp" class="card-img" style="" alt="BEJSON 105 Core Polyglot Guide Part 2" onerror="this.onerror=null;this.src='../../../assets/feed_img_dark.webp';this.parentElement.classList.add('card-default-media','card-overlay-visible')"><div class="card-text-overlay card-text-overlay-fallback"><span class="card-overlay-title">BEJSON 105 Core Polyglot Guide Part 2</span><span class="card-overlay-accent"></span><span class="card-overlay-meta">BEJSON</span></div></div><div class="card-content"><span class="card-type">BLOG</span><h3>BEJSON 105 Core Polyglot Guide Part 2</h3><div class="card-meta">2026-11-06 06:11:40</div></div></a><a href="../../../article/bejson/bejson-and-mfdb-flat-file-architecture-benchmarks/index.html" class="card"><div class="card-img-container card-theme-dark"><img src="../../../assets/bejson_mfdb_flatfile_benchmarks_hero.svg" class="card-img" style="" alt="BEJSON and MFDB Flat-File Architecture Benchmarks" onerror="this.onerror=null;this.src='../../../assets/feed_img_dark.webp';this.parentElement.classList.add('card-default-media','card-overlay-visible')"><div class="card-text-overlay card-text-overlay-fallback"><span class="card-overlay-title">BEJSON and MFDB Flat-File Architecture Benchmarks</span><span class="card-overlay-accent"></span><span class="card-overlay-meta">BEJSON</span></div></div><div class="card-content"><span class="card-type">ARTICLE</span><h3>BEJSON and MFDB Flat-File Architecture Benchmarks</h3><div class="card-meta">2026-12-08</div></div></a><a href="../../../article/bejson/fort-knox-in-ram--why-your-database-password-is-an-ephemeral-ghost/index.html" class="card"><div class="card-img-container card-theme-dark"><img src="../../../assets/database_passwords_memory_security_feed.webp" class="card-img" style="" alt="Database Passwords and In-Memory Security" onerror="this.onerror=null;this.src='../../../assets/feed_img_dark.webp';this.parentElement.classList.add('card-default-media','card-overlay-visible')"><div class="card-text-overlay card-text-overlay-fallback"><span class="card-overlay-title">Database Passwords and In-Memory Security</span><span class="card-overlay-accent"></span><span class="card-overlay-meta">BEJSON</span></div></div><div class="card-content"><span class="card-type">ARTICLE</span><h3>Database Passwords and In-Memory Security</h3><div class="card-meta">2026-11-12</div></div></a></div>
+    
+</article>
+        </main>
+        <aside class="sidebar">
+            <div class="sidebar-collapsible active" id="collapse-explore">
+                <button class="collapse-trigger" onclick="toggleCollapse('collapse-explore')">
+                    Explore <span class="chevron">▼</span>
+                </button>
+                <div class="collapse-content">
+                    <ul class="category-list">
+                        <li><a href="../../../category/uncategorized/index.html">Uncategorized</a></li><li><a href="../../../category/bejson/index.html">BEJSON</a></li><li><a href="../../../category/projects/index.html">Projects</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sidebar-collapsible" id="collapse-apps">
+                <button class="collapse-trigger" onclick="toggleCollapse('collapse-apps')">
+                    Applications <span class="chevron">▼</span>
+                </button>
+                <div class="collapse-content">
+                    <ul class="category-list">
+                        <li><a href="../../../apps/index.html">All Applications</a></li><li><a href="../../../apps/bejson-web-editor/BEJSON_Editor_JS.html">BEJSON Web Editor</a></li><li><a href="../../../apps/bejson-benchmark-suite/BEJSON_Interactive_Benchmark_Suite.html">BEJSON Benchmark Suite</a></li><li><a href="../../../apps/sword-slasher--shadow-link-s-awakening/standalone-game.html">Sword Slasher: Shadow Link&#x27;s Awakening</a></li><li><a href="../../../apps/bejson-105-metrics-and-converter-toolkit/index.html">BEJSON 105 Metrics and Converter Toolkit</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sidebar-collapsible" id="collapse-projects">
+                <button class="collapse-trigger" onclick="toggleCollapse('collapse-projects')">
+                    Projects <span class="chevron">▼</span>
+                </button>
+                <div class="collapse-content">
+                    <ul class="category-list">
+                        <li><a href="../../../projects/index.html">All Projects</a></li><li><a href="../../../projects/shadow-link-awakening/index.html">Shadow Link&#x27;s Awakening</a></li><li><a href="../../../projects/bejson-104/index.html">BEJSON_104 (Libraries_104)</a></li><li><a href="../../../projects/bejson-105/index.html">BEJSON_105 (Libraries_105)</a></li><li><a href="../../../projects/bejson-cms/index.html">BEJSON CMS Static Publishing Engine Architecture</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sidebar-collapsible" id="collapse-social">
+                <button class="collapse-trigger" onclick="toggleCollapse('collapse-social')">
+                    Connect <span class="chevron">▼</span>
+                </button>
+                <div class="collapse-content" style="padding: 10px 16px;">
+                    <div class="social-links-sidebar">
+                        <a href="https://github.com/boehnenelton" target="_blank" rel="noopener noreferrer" class="social-btn">GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="copyright">&copy; 2026 <strong>boehnenelton2024</strong></div>
+                <div class="footer-links" style="display:flex; gap:20px;">
+                    <a href="../../../index.html">Home</a>
+                    <a href="../../../projects/index.html">Projects</a>
+                    <a href="../../../apps/index.html">Apps</a>
+                </div>
+            </div>
+            <div class="footer-bottom-notice" style="text-align:center; font-size:0.75rem; margin-top:25px; color:var(--text-muted);">
+                Polyform Non Commercial - <a href="https://github.com/boehnenelton/BEJSON_CMS" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:underline;">BEJSON_CMS</a>
+            </div>
+        </div>
+    </footer>
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <img class="lightbox-content" id="lightbox-img">
+    </div>
+    <script>
+        function toggleMenu() {
+            const nav = document.getElementById('main-nav');
+            nav.classList.toggle('active');
+        }
+
+        function toggleNavDropdown(anchorEl, ev) {
+            if (ev) ev.preventDefault();
+            const parentLi = anchorEl.closest('.nav-dropdown');
+            if (parentLi) parentLi.classList.toggle('open');
+            return false;
+        }
+
+        function toggleCollapse(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('active');
+        }
+
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const closeBtn = document.querySelector('.lightbox-close');
+        document.querySelectorAll('.article-body img, .article-featured-image, .card-img').forEach(img => {
+            img.onclick = function(){
+                lightbox.style.display = "flex";
+                lightboxImg.src = this.src;
+            }
+        });
+        closeBtn.onclick = function() { lightbox.style.display = "none"; }
+        lightbox.onclick = function(e) { if(e.target !== lightboxImg) lightbox.style.display = "none"; }
+    </script>
+</body>
+</html>

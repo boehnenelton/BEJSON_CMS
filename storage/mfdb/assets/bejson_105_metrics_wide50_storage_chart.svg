@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 436" width="100%" role="img" aria-label="STR-01 | wide_50 (1,000 rows, 50 cols, seed=42) — Uncompressed Size">
+<rect x="0" y="0" width="860" height="436" fill="#0C0C10" stroke="#DE2626" stroke-width="2"/>
+<rect x="0" y="0" width="860" height="32" fill="#000000"/>
+<line x1="0" y1="32" x2="860" y2="32" stroke="#DE2626" stroke-width="1"/>
+<text x="16" y="21" fill="#FFFFFF" font-family="monospace" font-size="13" font-weight="bold">STR-01 | wide_50 (1,000 rows, 50 cols, seed=42) — Uncompressed Size (KB)</text>
+<text x="16" y="55" fill="#FFFFFF" font-family="monospace" font-size="11" font-weight="bold">sqlite [T4 | stdlib_c]</text>
+<rect x="16" y="62" width="648" height="16" fill="#14141A" stroke="#2A2A32" stroke-width="1"/>
+<rect x="16" y="62" width="141.11" height="16" fill="#FFFFFF"/>
+<line x1="157.11" y1="59" x2="157.11" y2="81" stroke="#DE2626" stroke-width="2"/>
+<text x="672" y="74" fill="#D4D4D8" font-family="monospace" font-size="10">p50=376.832 | iqr=0.000 | p95=376.832 [PASS]</text>
+<text x="16" y="109" fill="#FFFFFF" font-family="monospace" font-size="11" font-weight="bold">csv [T1 | stdlib_c]</text>
+<rect x="16" y="116" width="648" height="16" fill="#14141A" stroke="#2A2A32" stroke-width="1"/>
+<rect x="16" y="116" width="147.03" height="16" fill="#FFFFFF"/>
+<line x1="163.03" y1="113" x2="163.03" y2="135" stroke="#DE2626" stroke-width="2"/>
+<text x="672" y="128" fill="#D4D4D8" font-family="monospace" font-size="10">p50=392.644 | iqr=0.000 | p95=392.644 [PASS]</text>
+<text x="16" y="163" fill="#FFFFFF" font-family="monospace" font-size="11" font-weight="bold">bejson_104a [T1 | stdlib_c]</text>
+<rect x="16" y="170" width="648" height="16" fill="#14141A" stroke="#2A2A32" stroke-width="1"/>
+<rect x="16" y="170" width="158.47" height="16" fill="#DE2626"/>
+<line x1="174.47" y1="167" x2="174.47" y2="189" stroke="#DE2626" stroke-width="2"/>
+<text x="672" y="182" fill="#D4D4D8" font-family="monospace" font-size="10">p50=423.180 | iqr=0.000 | p95=423.180 [PASS]</text>
+<text x="16" y="217" fill="#FFFFFF" font-family="monospace" font-size="11" font-weight="bold">bejson_105a [T2 | stdlib_c]</text>
+<rect x="16" y="224" width="648" height="16" fill="#14141A" stroke="#2A2A32" stroke-width="1"/>
+<rect x="16" y="224" width="174.05" height="16" fill="#DE2626"/>
+<line x1="190.05" y1="221" x2="190.05" y2="243" stroke="#DE2626" stroke-width="2"/>
+<text x="672" y="236" fill="#D4D4D8" font-family="monospace" font-size="10">p50=464.780 | iqr=0.000 | p95=464.780 [PASS]</text>
+<text x="16" y="271" fill="#FFFFFF" font-family="monospace" font-size="11" font-weight="bold">msgpack [T3 | third_party_c_rust]</text>
+<rect x="16" y="278" width="648" height="16" fill="#14141A" stroke="#2A2A32" stroke-width="1"/>
+<rect x="16" y="278" width="573.90" height="16" fill="#FFFFFF"/>
+<line x1="589.90" y1="275" x2="589.90" y2="297" stroke="#DE2626" stroke-width="2"/>
+<text x="672" y="290" fill="#D4D4D8" font-family="monospace" font-size="10">p50=1532.569 | iqr=0.000 | p95=1532.569 [PASS]</text>
+<text x="16" y="325" fill="#FFFFFF" font-family="monospace" font-size="11" font-weight="bold">jsonl [T1 | stdlib_c]</text>
+<rect x="16" y="332" width="648" height="16" fill="#14141A" stroke="#2A2A32" stroke-width="1"/>
+<rect x="16" y="332" width="648.00" height="16" fill="#FFFFFF"/>
+<line x1="664.00" y1="329" x2="664.00" y2="351" stroke="#DE2626" stroke-width="2"/>
+<text x="672" y="344" fill="#D4D4D8" font-family="monospace" font-size="10">p50=1730.433 | iqr=0.000 | p95=1730.433 [PASS]</text>
+<text x="16" y="379" fill="#FFFFFF" font-family="monospace" font-size="11" font-weight="bold">json [T1 | stdlib_c]</text>
+<rect x="16" y="386" width="648" height="16" fill="#14141A" stroke="#2A2A32" stroke-width="1"/>
+<rect x="16" y="386" width="648.00" height="16" fill="#FFFFFF"/>
+<line x1="664.00" y1="383" x2="664.00" y2="405" stroke="#DE2626" stroke-width="2"/>
+<text x="672" y="398" fill="#D4D4D8" font-family="monospace" font-size="10">p50=1730.434 | iqr=0.000 | p95=1730.434 [PASS]</text>
+</svg>

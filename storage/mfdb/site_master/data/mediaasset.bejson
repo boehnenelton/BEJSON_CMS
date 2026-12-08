@@ -872,6 +872,54 @@
       93828,
       "image/webp",
       "2026-12-06T04:16:58.352662"
+    ],
+    [
+      "bejson_105_metrics_engine_hero.svg",
+      "bejson_105_metrics_engine_hero.svg",
+      "86ff4f7444423817c7b5fd674bb63ea13e24c9549b09a05f4430aa7cf5f69266",
+      6672,
+      "image/svg+xml",
+      "2026-12-08T13:54:49.176096+00:00"
+    ],
+    [
+      "bejson_105_metrics_architecture_diagram.svg",
+      "bejson_105_metrics_architecture_diagram.svg",
+      "4aa56ff7114b0a3f37b3fc7dcb3fac3ea4f5839eef6efc03f70290553f86a04b",
+      2458,
+      "image/svg+xml",
+      "2026-12-08T13:54:49.585080+00:00"
+    ],
+    [
+      "bejson_mfdb_flatfile_benchmarks_hero.svg",
+      "bejson_mfdb_flatfile_benchmarks_hero.svg",
+      "4e170e67c4e604819a5b0ff0e6cd95bbfc92fa4f6406bb3b9a2100fdfff117f7",
+      6685,
+      "image/svg+xml",
+      "2026-12-08T14:21:30.375340+00:00"
+    ],
+    [
+      "bejson_mfdb_flatfile_architecture_diagram.svg",
+      "bejson_mfdb_flatfile_architecture_diagram.svg",
+      "b9ad556e8d9a7b8114c4b7a881d5f89a9b336ae174d863774bc1d59012c1c020",
+      2457,
+      "image/svg+xml",
+      "2026-12-08T14:21:30.777659+00:00"
+    ],
+    [
+      "bejson_cms_architecture_hero.svg",
+      "bejson_cms_architecture_hero.svg",
+      "9cb14eb0236badd7999d3140871b41e593aafbfdcc2dc6947fac9596e5554e9d",
+      6677,
+      "image/svg+xml",
+      "2026-12-08T14:27:46.587692+00:00"
+    ],
+    [
+      "bejson_cms_4tier_architecture_diagram.svg",
+      "bejson_cms_4tier_architecture_diagram.svg",
+      "c4aceaadfdade8ab9ef11ff3ee37e460b46c1d1c80aa40c6d2075a2b0e9691f0",
+      2460,
+      "image/svg+xml",
+      "2026-12-08T14:27:47.043517+00:00"
     ]
   ]
 }

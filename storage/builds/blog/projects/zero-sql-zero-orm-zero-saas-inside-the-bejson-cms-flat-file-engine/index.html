@@ -48,13 +48,13 @@
                         <li class="nav-dropdown">
                             <a href="#" onclick="return toggleNavDropdown(this, event);">Applications <span class="chevron">▼</span></a>
                             <ul class="dropdown-content">
-                                <li><a href="../../../apps/index.html">All Applications</a></li><li><a href="../../../apps/bejson-web-editor/BEJSON_Editor_JS.html">BEJSON Web Editor</a></li><li><a href="../../../apps/bejson-benchmark-suite/BEJSON_Interactive_Benchmark_Suite.html">BEJSON Benchmark Suite</a></li><li><a href="../../../apps/sword-slasher--shadow-link-s-awakening/standalone-game.html">Sword Slasher: Shadow Link&#x27;s Awakening</a></li>
+                                <li><a href="../../../apps/index.html">All Applications</a></li><li><a href="../../../apps/bejson-web-editor/BEJSON_Editor_JS.html">BEJSON Web Editor</a></li><li><a href="../../../apps/bejson-benchmark-suite/BEJSON_Interactive_Benchmark_Suite.html">BEJSON Benchmark Suite</a></li><li><a href="../../../apps/sword-slasher--shadow-link-s-awakening/standalone-game.html">Sword Slasher: Shadow Link&#x27;s Awakening</a></li><li><a href="../../../apps/bejson-105-metrics-and-converter-toolkit/index.html">BEJSON 105 Metrics and Converter Toolkit</a></li>
                             </ul>
                         </li>
                         <li class="nav-dropdown">
                             <a href="#" onclick="return toggleNavDropdown(this, event);">Projects <span class="chevron">▼</span></a>
                             <ul class="dropdown-content">
-                                <li><a href="../../../projects/index.html">All Projects</a></li><li><a href="../../../projects/shadow-link-awakening/index.html">Shadow Link&#x27;s Awakening</a></li><li><a href="../../../projects/bejson-104/index.html">BEJSON_104 (Libraries_104)</a></li><li><a href="../../../projects/bejson-105/index.html">BEJSON_105 (Libraries_105)</a></li>
+                                <li><a href="../../../projects/index.html">All Projects</a></li><li><a href="../../../projects/shadow-link-awakening/index.html">Shadow Link&#x27;s Awakening</a></li><li><a href="../../../projects/bejson-104/index.html">BEJSON_104 (Libraries_104)</a></li><li><a href="../../../projects/bejson-105/index.html">BEJSON_105 (Libraries_105)</a></li><li><a href="../../../projects/bejson-cms/index.html">BEJSON CMS Static Publishing Engine Architecture</a></li>
                             </ul>
                         </li>
                         <li><a href='../../../page/bejson/bejson-mfdb-crash-course-23/index.html'>Crash Course 23</a></li><li><a href='../../../page/projects/github/index.html'>GitHub</a></li>
@@ -102,44 +102,44 @@
 </div>
 <h3>2. The Hardware Resource Autopsy: Enterprise Bloat vs. BEJSON CMS</h3>
 <p>Let's look at the actual physical operating telemetry. We ran a memory and process footprint benchmark comparing a production Strapi CMS setup (Node.js runtime, PostgreSQL 16 container, Redis 7 cache, and Nginx reverse proxy) against the self-contained BEJSON CMS engine running in Python 3.14 on Linux ARM64:</p>
-<div class="table-responsive" style="overflow-x:auto;width:100%;"><table style="width:100%; border-collapse:collapse; margin:24px 0; border:1px solid #333338; font-family:var(--font-mono, monospace); font-size:12px;">
+<div class="table-responsive" style="overflow-x:auto;width:100%;"><table style="width:100%; border-collapse:collapse; margin:24px 0; border:1px solid var(--border-color); font-family:var(--font-mono, monospace); font-size:12px;">
 <thead>
 <tr style="background: var(--bg-card); color: var(--text-main); text-align:left;">
-<th style="padding:10px 12px; border:1px solid #333338;">Architectural Subsystem</th>
-<th style="padding:10px 12px; border:1px solid #333338;">Enterprise Headless CMS (Strapi + PG)</th>
-<th style="padding:10px 12px; border:1px solid #333338; color:#DE2626;">BEJSON CMS (MFDB v1.31)</th>
+<th style="padding:10px 12px; border:1px solid var(--border-color);">Architectural Subsystem</th>
+<th style="padding:10px 12px; border:1px solid var(--border-color);">Enterprise Headless CMS (Strapi + PG)</th>
+<th style="padding:10px 12px; border:1px solid var(--border-color); color:#DE2626;">BEJSON CMS (MFDB v1.31)</th>
 </tr>
 </thead>
 <tbody>
-<tr style="background: var(--bg-card); color:#E4E4E7;">
-<td style="padding:10px 12px; border:1px solid #333338; font-weight:bold;">Resident Memory (RSS) at Idle</td>
-<td style="padding:10px 12px; border:1px solid #333338;">1,420 MB (Docker daemon + 4 containers)</td>
-<td style="padding:10px 12px; border:1px solid #333338; color:#4ade80;">18.4 MB (Python standard library runtime)</td>
+<tr style="background: var(--bg-card); color:var(--text-main);">
+<td style="padding:10px 12px; border:1px solid var(--border-color); font-weight:bold;">Resident Memory (RSS) at Idle</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color);">1,420 MB (Docker daemon + 4 containers)</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color); color:#4ade80;">18.4 MB (Python standard library runtime)</td>
 </tr>
-<tr style="background: var(--bg-card); color:#E4E4E7;">
-<td style="padding:10px 12px; border:1px solid #333338; font-weight:bold;">Active Background Daemons</td>
-<td style="padding:10px 12px; border:1px solid #333338;">5 processes (node, postgres, redis-server, nginx, docker-proxy)</td>
-<td style="padding:10px 12px; border:1px solid #333338; color:#4ade80;">0 permanent daemons (On-demand CLI invocation)</td>
+<tr style="background: var(--bg-card); color:var(--text-main);">
+<td style="padding:10px 12px; border:1px solid var(--border-color); font-weight:bold;">Active Background Daemons</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color);">5 processes (node, postgres, redis-server, nginx, docker-proxy)</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color); color:#4ade80;">0 permanent daemons (On-demand CLI invocation)</td>
 </tr>
-<tr style="background: var(--bg-card); color:#E4E4E7;">
-<td style="padding:10px 12px; border:1px solid #333338; font-weight:bold;">Cold-Boot Startup Time</td>
-<td style="padding:10px 12px; border:1px solid #333338;">14.8 seconds (Container orchestration &amp; DB migrations)</td>
-<td style="padding:10px 12px; border:1px solid #333338; color:#4ade80;">0.082 seconds (Instant POSIX execution)</td>
+<tr style="background: var(--bg-card); color:var(--text-main);">
+<td style="padding:10px 12px; border:1px solid var(--border-color); font-weight:bold;">Cold-Boot Startup Time</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color);">14.8 seconds (Container orchestration &amp; DB migrations)</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color); color:#4ade80;">0.082 seconds (Instant POSIX execution)</td>
 </tr>
-<tr style="background: var(--bg-card); color:#E4E4E7;">
-<td style="padding:10px 12px; border:1px solid #333338; font-weight:bold;">External Dependencies (npm / pip)</td>
-<td style="padding:10px 12px; border:1px solid #333338;">1,842 npm packages (482 MB node_modules)</td>
-<td style="padding:10px 12px; border:1px solid #333338; color:#4ade80;">0 runtime dependencies (Zero external pip packages)</td>
+<tr style="background: var(--bg-card); color:var(--text-main);">
+<td style="padding:10px 12px; border:1px solid var(--border-color); font-weight:bold;">External Dependencies (npm / pip)</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color);">1,842 npm packages (482 MB node_modules)</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color); color:#4ade80;">0 runtime dependencies (Zero external pip packages)</td>
 </tr>
-<tr style="background: var(--bg-card); color:#E4E4E7;">
-<td style="padding:10px 12px; border:1px solid #333338; font-weight:bold;">Critical CVE Attack Surface</td>
-<td style="padding:10px 12px; border:1px solid #333338;">Massive: SQL injection, prototype pollution, Redis exploits</td>
-<td style="padding:10px 12px; border:1px solid #333338; color:#4ade80;">Zero server attack surface (100% static edge files)</td>
+<tr style="background: var(--bg-card); color:var(--text-main);">
+<td style="padding:10px 12px; border:1px solid var(--border-color); font-weight:bold;">Critical CVE Attack Surface</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color);">Massive: SQL injection, prototype pollution, Redis exploits</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color); color:#4ade80;">Zero server attack surface (100% static edge files)</td>
 </tr>
-<tr style="background: var(--bg-card); color:#E4E4E7;">
-<td style="padding:10px 12px; border:1px solid #333338; font-weight:bold;">Disaster Backup Protocol</td>
-<td style="padding:10px 12px; border:1px solid #333338;"><code>pg_dump</code> + S3 bucket sync + secret rotation scripts</td>
-<td style="padding:10px 12px; border:1px solid #333338; color:#4ade80;"><code>git push origin master</code></td>
+<tr style="background: var(--bg-card); color:var(--text-main);">
+<td style="padding:10px 12px; border:1px solid var(--border-color); font-weight:bold;">Disaster Backup Protocol</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color);"><code>pg_dump</code> + S3 bucket sync + secret rotation scripts</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color); color:#4ade80;"><code>git push origin master</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -157,7 +157,7 @@
 <p>There is no database daemon listening on port 5432. There is no PHP interpreter parsing scripts. There is no Node.js runtime evaluating dynamic requests. An attacker trying to SQL-inject a static HTML page on Cloudflare Pages is like someone trying to pick a padlock on an empty steel safe that doesn't even have a keyhole. It is mathematically impossible.</p>
 <h3>4. The Kernel Page Cache vs. Relational B-Tree Indexes</h3>
 <p>Corporate architects love to babble about how relational databases are "optimized for performance" because of complex B-Tree indexes. Let's look at the actual physics of the Linux kernel Virtual File System (VFS) to understand why flat files crush dynamic DBMS engines for read-heavy workloads:</p>
-<div class="code-block" style="background: var(--bg-card); border:1px solid #333338; padding:16px; margin:20px 0; font-family:monospace; font-size:12px; line-height:1.6; color:#E4E4E7;">
+<div class="code-block" style="background: var(--bg-card); border:1px solid var(--border-color); padding:16px; margin:20px 0; font-family:monospace; font-size:12px; line-height:1.6; color:var(--text-main);">
 <span style="color:#DE2626;">// Linux Kernel VFS Syscall Path for Flat-File Static Assets:</span><br/>
   1. Client HTTP Request → Edge HTTP Server / Nginx<br/>
   2. <span style="color:#4ade80;">open("/storage/builds/blog/.../index.html", O_RDONLY)</span> → Resolves inode directly (O(1))<br/>
@@ -236,7 +236,7 @@ def get_recent_articles(catalog_path: Path, limit: int = 10) -&gt; list[dict]:
 <p>Look at that Python code. It is 100% standard library. It opens a local file, reads an array of primitive strings, uses a pre-calculated index offset to grab columns, and returns. No connection timeouts. No SQL driver version mismatches. No external daemon. It runs in <strong>0.38 milliseconds</strong>.</p>
 <h3>8. Anatomical Roadmap of This Teardown</h3>
 <p>In the following 7 chapters, we are going to dissect every single layer of the BEJSON CMS engine down to the byte. We will inspect the exact Python methods, the raw JSON schemas, the POSIX filesystem traversal logic, and the edge publishing pipeline that powers <a href="https://boehnenelton2024.pages.dev" rel="noopener noreferrer" style="color:#DE2626;" target="_blank">boehnenelton2024.pages.dev</a>:</p>
-<div class="code-block" style="background: var(--bg-card); border:1px solid #333338; padding:16px; margin:20px 0; font-family:monospace; font-size:12px; line-height:1.6; color:#E4E4E7;">
+<div class="code-block" style="background: var(--bg-card); border:1px solid var(--border-color); padding:16px; margin:20px 0; font-family:monospace; font-size:12px; line-height:1.6; color:var(--text-main);">
 <span style="color:#DE2626; font-weight:bold;">[BEJSON CMS ENGINE AUTOPSY BLUEPRINT]</span><br/>
   ├── Chapter 1: The Death of Enterprise Bloat (You are here)<br/>
   ├── Chapter 2: The MFDB v1.31 Topology — Multi-File Relational Trees Without Database Engines<br/>
@@ -255,7 +255,7 @@ def get_recent_articles(catalog_path: Path, limit: int = 10) -&gt; list[dict]:
 <p>You think you need foreign key constraints and table joins enforced by an expensive DBMS query planner daemon? That is a massive skill issue, skids. Elton Boehnen solved multi-table relational database topology with <strong>MFDB v1.31 (Multi-File Database)</strong>. In this chapter, we are going to crack open the actual filesystem architecture of <code>storage/mfdb/site_master/104a.mfdb.bejson</code> and dissect why bi-directional POSIX relative pointers run circles around dynamic database engines.</p>
 <div class="behtml-diagram-stage" style="text-align: center; margin: 32px 0;">
 <img alt="CMS Topology &amp; Data Flow Architecture Blueprint" decoding="async" loading="lazy" src="/assets/bejson_cms_engine_slide_topology.webp" style="max-width: 100%; height: auto; border: 1px solid #DE2626; border-radius: 0px; box-shadow: 0 6px 28px rgba(222,38,38,0.25);"/>
-<p style="font-family: monospace; font-size: 11px; color: #888892; margin-top: 8px;">Figure 2.1: Deterministic Multi-File Database (MFDB v1.31) Topology &amp; Execution Lifecycle.</p>
+<p style="font-family: monospace; font-size: 11px; color: var(--text-muted); margin-top: 8px;">Figure 2.1: Deterministic Multi-File Database (MFDB v1.31) Topology &amp; Execution Lifecycle.</p>
 </div>
 <h3>1. Anatomy of the Master Manifest (<code>104a.mfdb.bejson</code>)</h3>
 <p>In standard relational database systems, table definitions and schema metadata are buried inside opaque system catalogs (like <code>pg_catalog</code> or <code>information_schema</code>) stored as binary disk pages. If the database engine crashes or corrupts its Write-Ahead Log (WAL), your entire database is hostage to recovery tools.</p>
@@ -314,7 +314,7 @@ def get_recent_articles(catalog_path: Path, limit: int = 10) -&gt; list[dict]:
   "Values": [ ... ]
 }</code></pre>
 <p>Why is this bi-directional pointer critical? Because it allows any CLI tool, subagent, or compilation script to perform <strong>upward directory discovery</strong>:</p>
-<div class="code-block" style="background: var(--bg-card); border:1px solid #333338; padding:16px; margin:20px 0; font-family:monospace; font-size:12px; line-height:1.6; color:#E4E4E7;">
+<div class="code-block" style="background: var(--bg-card); border:1px solid var(--border-color); padding:16px; margin:20px 0; font-family:monospace; font-size:12px; line-height:1.6; color:var(--text-main);">
 <span style="color:#DE2626;">// Upward Manifest Discovery Algorithm:</span><br/>
   1. Script is handed path to child table: <code>/path/to/data/pagerecord.bejson</code><br/>
   2. Read child JSON header → extract <code>Parent_Hierarchy</code> ("../104a.mfdb.bejson")<br/>
@@ -386,33 +386,33 @@ def get_recent_articles(catalog_path: Path, limit: int = 10) -&gt; list[dict]:
 </ol>
 <h3>4. Foreign Key Relationships Without Database Locks</h3>
 <p>How does relational linking work across entities without a DBMS locking daemon? Let's trace how <code>PageRecord</code> references <code>Category</code> and <code>MediaAsset</code>:</p>
-<div class="table-responsive" style="overflow-x:auto;width:100%;"><table style="width:100%; border-collapse:collapse; margin:24px 0; border:1px solid #333338; font-family:var(--font-mono, monospace); font-size:12px;">
+<div class="table-responsive" style="overflow-x:auto;width:100%;"><table style="width:100%; border-collapse:collapse; margin:24px 0; border:1px solid var(--border-color); font-family:var(--font-mono, monospace); font-size:12px;">
 <thead>
 <tr style="background: var(--bg-card); color: var(--text-main); text-align:left;">
-<th style="padding:10px 12px; border:1px solid #333338;">Source Table Column</th>
-<th style="padding:10px 12px; border:1px solid #333338;">Relational Value</th>
-<th style="padding:10px 12px; border:1px solid #333338;">Target Entity Table</th>
-<th style="padding:10px 12px; border:1px solid #333338; color:#DE2626;">Target Matched Key</th>
+<th style="padding:10px 12px; border:1px solid var(--border-color);">Source Table Column</th>
+<th style="padding:10px 12px; border:1px solid var(--border-color);">Relational Value</th>
+<th style="padding:10px 12px; border:1px solid var(--border-color);">Target Entity Table</th>
+<th style="padding:10px 12px; border:1px solid var(--border-color); color:#DE2626;">Target Matched Key</th>
 </tr>
 </thead>
 <tbody>
-<tr style="background: var(--bg-card); color:#E4E4E7;">
-<td style="padding:10px 12px; border:1px solid #333338;"><code>PageRecord.page_cat_name</code></td>
-<td style="padding:10px 12px; border:1px solid #333338;"><code>"Projects"</code></td>
-<td style="padding:10px 12px; border:1px solid #333338;"><code>Category (data/category.bejson)</code></td>
-<td style="padding:10px 12px; border:1px solid #333338; color:#4ade80;"><code>Category.cat_name == "Projects"</code></td>
+<tr style="background: var(--bg-card); color:var(--text-main);">
+<td style="padding:10px 12px; border:1px solid var(--border-color);"><code>PageRecord.page_cat_name</code></td>
+<td style="padding:10px 12px; border:1px solid var(--border-color);"><code>"Projects"</code></td>
+<td style="padding:10px 12px; border:1px solid var(--border-color);"><code>Category (data/category.bejson)</code></td>
+<td style="padding:10px 12px; border:1px solid var(--border-color); color:#4ade80;"><code>Category.cat_name == "Projects"</code></td>
 </tr>
-<tr style="background: var(--bg-card); color:#E4E4E7;">
-<td style="padding:10px 12px; border:1px solid #333338;"><code>PageRecord.page_featured_img</code></td>
-<td style="padding:10px 12px; border:1px solid #333338;"><code>"bejson_cms_engine_hero.webp"</code></td>
-<td style="padding:10px 12px; border:1px solid #333338;"><code>MediaAsset (data/mediaasset.bejson)</code></td>
-<td style="padding:10px 12px; border:1px solid #333338; color:#4ade80;"><code>MediaAsset.asset_filename == "..."</code></td>
+<tr style="background: var(--bg-card); color:var(--text-main);">
+<td style="padding:10px 12px; border:1px solid var(--border-color);"><code>PageRecord.page_featured_img</code></td>
+<td style="padding:10px 12px; border:1px solid var(--border-color);"><code>"bejson_cms_engine_hero.webp"</code></td>
+<td style="padding:10px 12px; border:1px solid var(--border-color);"><code>MediaAsset (data/mediaasset.bejson)</code></td>
+<td style="padding:10px 12px; border:1px solid var(--border-color); color:#4ade80;"><code>MediaAsset.asset_filename == "..."</code></td>
 </tr>
-<tr style="background: var(--bg-card); color:#E4E4E7;">
-<td style="padding:10px 12px; border:1px solid #333338;"><code>ExternalConfig.config_pointer</code></td>
-<td style="padding:10px 12px; border:1px solid #333338;"><code>"ENV:CLOUDFLARE_API_TOKEN"</code></td>
-<td style="padding:10px 12px; border:1px solid #333338;"><code>Secure Store (~/.env/secure/...)</code></td>
-<td style="padding:10px 12px; border:1px solid #333338; color:#4ade80;"><code>SecureEntry.key == "CLOUDFLARE_API_TOKEN"</code></td>
+<tr style="background: var(--bg-card); color:var(--text-main);">
+<td style="padding:10px 12px; border:1px solid var(--border-color);"><code>ExternalConfig.config_pointer</code></td>
+<td style="padding:10px 12px; border:1px solid var(--border-color);"><code>"ENV:CLOUDFLARE_API_TOKEN"</code></td>
+<td style="padding:10px 12px; border:1px solid var(--border-color);"><code>Secure Store (~/.env/secure/...)</code></td>
+<td style="padding:10px 12px; border:1px solid var(--border-color); color:#4ade80;"><code>SecureEntry.key == "CLOUDFLARE_API_TOKEN"</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -559,39 +559,39 @@ cat_slug = cat_obj['cat_slug'] if cat_obj and cat_obj.get('cat_slug') else "unca
 <p>Notice what happens in memory: as soon as the article page is compiled and flushed to <code>storage/builds/blog/.../index.html</code>, the <code>vault_doc</code> dictionary goes out of scope and is immediately garbage collected. The publisher's resident set size (RSS) stays practically flat at <strong>under 25 megabytes</strong> whether it is compiling 10 articles or 10,000 articles!</p>
 <h3>4. Telemetry Comparison: Monolithic Storage vs. Decoupled 104db</h3>
 <p>To prove the mathematical superiority of the Two-Part Decoupled Storage Law, we ran a profiling benchmark compiling a mock publication of 1,000 articles (each containing 3,500 words of HTML and code):</p>
-<div class="table-responsive" style="overflow-x:auto;width:100%;"><table style="width:100%; border-collapse:collapse; margin:24px 0; border:1px solid #333338; font-family:var(--font-mono, monospace); font-size:12px;">
+<div class="table-responsive" style="overflow-x:auto;width:100%;"><table style="width:100%; border-collapse:collapse; margin:24px 0; border:1px solid var(--border-color); font-family:var(--font-mono, monospace); font-size:12px;">
 <thead>
 <tr style="background: var(--bg-card); color: var(--text-main); text-align:left;">
-<th style="padding:10px 12px; border:1px solid #333338;">Metric</th>
-<th style="padding:10px 12px; border:1px solid #333338;">Monolithic Storage (Single posts.json)</th>
-<th style="padding:10px 12px; border:1px solid #333338; color:#DE2626;">Decoupled BEJSON 104db (Catalog + Vaults)</th>
+<th style="padding:10px 12px; border:1px solid var(--border-color);">Metric</th>
+<th style="padding:10px 12px; border:1px solid var(--border-color);">Monolithic Storage (Single posts.json)</th>
+<th style="padding:10px 12px; border:1px solid var(--border-color); color:#DE2626;">Decoupled BEJSON 104db (Catalog + Vaults)</th>
 </tr>
 </thead>
 <tbody>
-<tr style="background: var(--bg-card); color:#E4E4E7;">
-<td style="padding:10px 12px; border:1px solid #333338; font-weight:bold;">Primary Catalog File Size</td>
-<td style="padding:10px 12px; border:1px solid #333338;">42.8 MB (Everything in one JSON file)</td>
-<td style="padding:10px 12px; border:1px solid #333338; color:#4ade80;">240 KB (Scalar metadata only)</td>
+<tr style="background: var(--bg-card); color:var(--text-main);">
+<td style="padding:10px 12px; border:1px solid var(--border-color); font-weight:bold;">Primary Catalog File Size</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color);">42.8 MB (Everything in one JSON file)</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color); color:#4ade80;">240 KB (Scalar metadata only)</td>
 </tr>
-<tr style="background: var(--bg-card); color:#E4E4E7;">
-<td style="padding:10px 12px; border:1px solid #333338; font-weight:bold;">Catalog Ingestion Time</td>
-<td style="padding:10px 12px; border:1px solid #333338;">480.2 ms (Parsing 42MB JSON text)</td>
-<td style="padding:10px 12px; border:1px solid #333338; color:#4ade80;">1.8 ms (Parsing 240KB JSON text)</td>
+<tr style="background: var(--bg-card); color:var(--text-main);">
+<td style="padding:10px 12px; border:1px solid var(--border-color); font-weight:bold;">Catalog Ingestion Time</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color);">480.2 ms (Parsing 42MB JSON text)</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color); color:#4ade80;">1.8 ms (Parsing 240KB JSON text)</td>
 </tr>
-<tr style="background: var(--bg-card); color:#E4E4E7;">
-<td style="padding:10px 12px; border:1px solid #333338; font-weight:bold;">Peak Process RAM During Feed Gen</td>
-<td style="padding:10px 12px; border:1px solid #333338;">184 MB (Heap bloat holding all bodies)</td>
-<td style="padding:10px 12px; border:1px solid #333338; color:#4ade80;">14.2 MB (Only holds metadata rows)</td>
+<tr style="background: var(--bg-card); color:var(--text-main);">
+<td style="padding:10px 12px; border:1px solid var(--border-color); font-weight:bold;">Peak Process RAM During Feed Gen</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color);">184 MB (Heap bloat holding all bodies)</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color); color:#4ade80;">14.2 MB (Only holds metadata rows)</td>
 </tr>
-<tr style="background: var(--bg-card); color:#E4E4E7;">
-<td style="padding:10px 12px; border:1px solid #333338; font-weight:bold;">Disk Write Amplification on Edit</td>
-<td style="padding:10px 12px; border:1px solid #333338;">42.8 MB rewritten to change 1 typo!</td>
-<td style="padding:10px 12px; border:1px solid #333338; color:#4ade80;">42 KB (Only the affected UUID file rewritten)</td>
+<tr style="background: var(--bg-card); color:var(--text-main);">
+<td style="padding:10px 12px; border:1px solid var(--border-color); font-weight:bold;">Disk Write Amplification on Edit</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color);">42.8 MB rewritten to change 1 typo!</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color); color:#4ade80;">42 KB (Only the affected UUID file rewritten)</td>
 </tr>
-<tr style="background: var(--bg-card); color:#E4E4E7;">
-<td style="padding:10px 12px; border:1px solid #333338; font-weight:bold;">Git Merge Conflict Probability</td>
-<td style="padding:10px 12px; border:1px solid #333338;">Near 100% if two authors edit simultaneously</td>
-<td style="padding:10px 12px; border:1px solid #333338; color:#4ade80;">0% (Authors edit different UUID files)</td>
+<tr style="background: var(--bg-card); color:var(--text-main);">
+<td style="padding:10px 12px; border:1px solid var(--border-color); font-weight:bold;">Git Merge Conflict Probability</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color);">Near 100% if two authors edit simultaneously</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color); color:#4ade80;">0% (Authors edit different UUID files)</td>
 </tr>
 </tbody>
 </table></div>
@@ -645,13 +645,13 @@ for row in doc["Values"]:
 <h3>2. The Mathematical Elegance of O(1) Field Map Caching</h3>
 <p>BEJSON solves both problems simultaneously: <strong>the schema is declared exactly once in the <code>Fields</code> array header</strong>, and rows in <code>Values</code> are pure, unbloated primitive tuples. To access fields by name without runtime scanning, we compile an <strong>in-memory Field Map Cache</strong>.</p>
 <p>Let's look at the actual mathematical transformation:</p>
-<div class="code-block" style="background: var(--bg-card); border:1px solid #333338; padding:16px; margin:20px 0; font-family:monospace; font-size:12px; line-height:1.6; color:#E4E4E7;">
+<div class="code-block" style="background: var(--bg-card); border:1px solid var(--border-color); padding:16px; margin:20px 0; font-family:monospace; font-size:12px; line-height:1.6; color:var(--text-main);">
 <span style="color:#DE2626;">// Input Schema Header:</span><br/>
   Fields = [<br/>
-    {"name": "page_uuid", "type": "string"},     <span style="color:#888892;">// offset 0</span><br/>
-    {"name": "page_title", "type": "string"},    <span style="color:#888892;">// offset 1</span><br/>
-    {"name": "page_slug", "type": "string"},     <span style="color:#888892;">// offset 2</span><br/>
-    {"name": "page_cat_name", "type": "string"}  <span style="color:#888892;">// offset 3</span><br/>
+    {"name": "page_uuid", "type": "string"},     <span style="color:var(--text-muted);">// offset 0</span><br/>
+    {"name": "page_title", "type": "string"},    <span style="color:var(--text-muted);">// offset 1</span><br/>
+    {"name": "page_slug", "type": "string"},     <span style="color:var(--text-muted);">// offset 2</span><br/>
+    {"name": "page_cat_name", "type": "string"}  <span style="color:var(--text-muted);">// offset 3</span><br/>
   ]<br/>
 <br/>
 <span style="color:#DE2626;">// O(1) Hash Table Compilation:</span><br/>
@@ -706,7 +706,7 @@ def extract_field(row: List[Any], field_map: Dict[str, int], column_name: str) -
 </ol>
 <h3>4. Cross-Language Parity: The Universal Field Map Pattern</h3>
 <p>In the Elton Boehnen ecosystem, language fragmentation is eliminated through strict 4-Language Polyglot Parity. The exact same O(1) Field Map Cache contract is implemented identically across JavaScript, TypeScript, and POSIX Bash:</p>
-<div class="code-block" style="background: var(--bg-card); border:1px solid #333338; padding:16px; margin:20px 0; font-family:monospace; font-size:12px; line-height:1.6; color:#E4E4E7;">
+<div class="code-block" style="background: var(--bg-card); border:1px solid var(--border-color); padding:16px; margin:20px 0; font-family:monospace; font-size:12px; line-height:1.6; color:var(--text-main);">
 <span style="color:#DE2626;">// TypeScript (Lib_TS/Core/bejson_core.ts):</span><br/>
   export function getFieldMap(doc: BEJSONDocument): Map&lt;string, number&gt; {<br/>
     const map = new Map&lt;string, number&gt;();<br/>
@@ -732,34 +732,34 @@ def extract_field(row: List[Any], field_map: Dict[str, int], column_name: str) -
 <p>Whether an operational script is running in Node.js, Python 3.14, or a low-level Bash shell on an embedded router, the data access pattern is 100% identical. There are no proprietary database drivers, no language-specific connection libraries, and no serialization translation layers.</p>
 <h3>5. Why Field Map Caches Crush SQL Query Planners</h3>
 <p>Let's do a head-to-head architectural comparison between how a dynamic SQL query planner resolves columns versus how BEJSON O(1) Field Map Caching resolves columns:</p>
-<div class="table-responsive" style="overflow-x:auto;width:100%;"><table style="width:100%; border-collapse:collapse; margin:24px 0; border:1px solid #333338; font-family:var(--font-mono, monospace); font-size:12px;">
+<div class="table-responsive" style="overflow-x:auto;width:100%;"><table style="width:100%; border-collapse:collapse; margin:24px 0; border:1px solid var(--border-color); font-family:var(--font-mono, monospace); font-size:12px;">
 <thead>
 <tr style="background: var(--bg-card); color: var(--text-main); text-align:left;">
-<th style="padding:10px 12px; border:1px solid #333338;">Resolution Stage</th>
-<th style="padding:10px 12px; border:1px solid #333338;">SQL Database Query Planner (Postgres/MySQL)</th>
-<th style="padding:10px 12px; border:1px solid #333338; color:#DE2626;">BEJSON O(1) Field Map Cache</th>
+<th style="padding:10px 12px; border:1px solid var(--border-color);">Resolution Stage</th>
+<th style="padding:10px 12px; border:1px solid var(--border-color);">SQL Database Query Planner (Postgres/MySQL)</th>
+<th style="padding:10px 12px; border:1px solid var(--border-color); color:#DE2626;">BEJSON O(1) Field Map Cache</th>
 </tr>
 </thead>
 <tbody>
-<tr style="background: var(--bg-card); color:#E4E4E7;">
-<td style="padding:10px 12px; border:1px solid #333338; font-weight:bold;">Column Name Resolution</td>
-<td style="padding:10px 12px; border:1px solid #333338;">Lexical parse of SQL query string → AST construction → catalog lookup in <code>pg_attribute</code></td>
-<td style="padding:10px 12px; border:1px solid #333338; color:#4ade80;">Pre-compiled in-memory hash table lookup (<code>field_map["col"]</code>)</td>
+<tr style="background: var(--bg-card); color:var(--text-main);">
+<td style="padding:10px 12px; border:1px solid var(--border-color); font-weight:bold;">Column Name Resolution</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color);">Lexical parse of SQL query string → AST construction → catalog lookup in <code>pg_attribute</code></td>
+<td style="padding:10px 12px; border:1px solid var(--border-color); color:#4ade80;">Pre-compiled in-memory hash table lookup (<code>field_map["col"]</code>)</td>
 </tr>
-<tr style="background: var(--bg-card); color:#E4E4E7;">
-<td style="padding:10px 12px; border:1px solid #333338; font-weight:bold;">Execution Overhead</td>
-<td style="padding:10px 12px; border:1px solid #333338;">Query planning cost estimation: 0.15 – 1.2 ms per query</td>
-<td style="padding:10px 12px; border:1px solid #333338; color:#4ade80;">Zero runtime planning. Direct pointer offset into C-array</td>
+<tr style="background: var(--bg-card); color:var(--text-main);">
+<td style="padding:10px 12px; border:1px solid var(--border-color); font-weight:bold;">Execution Overhead</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color);">Query planning cost estimation: 0.15 – 1.2 ms per query</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color); color:#4ade80;">Zero runtime planning. Direct pointer offset into C-array</td>
 </tr>
-<tr style="background: var(--bg-card); color:#E4E4E7;">
-<td style="padding:10px 12px; border:1px solid #333338; font-weight:bold;">Memory Footprint</td>
-<td style="padding:10px 12px; border:1px solid #333338;">Requires running DBMS server daemon (150 – 500 MB RAM)</td>
-<td style="padding:10px 12px; border:1px solid #333338; color:#4ade80;">1 dictionary of 10 integers (under 512 bytes of RAM)</td>
+<tr style="background: var(--bg-card); color:var(--text-main);">
+<td style="padding:10px 12px; border:1px solid var(--border-color); font-weight:bold;">Memory Footprint</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color);">Requires running DBMS server daemon (150 – 500 MB RAM)</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color); color:#4ade80;">1 dictionary of 10 integers (under 512 bytes of RAM)</td>
 </tr>
-<tr style="background: var(--bg-card); color:#E4E4E7;">
-<td style="padding:10px 12px; border:1px solid #333338; font-weight:bold;">Positional Drift Fragility</td>
-<td style="padding:10px 12px; border:1px solid #333338;">Protected by SQL name resolution, but requires expensive schema migrations (<code>ALTER TABLE</code>)</td>
-<td style="padding:10px 12px; border:1px solid #333338; color:#4ade80;">100% immune: new columns in <code>Fields</code> auto-map to new index positions automatically</td>
+<tr style="background: var(--bg-card); color:var(--text-main);">
+<td style="padding:10px 12px; border:1px solid var(--border-color); font-weight:bold;">Positional Drift Fragility</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color);">Protected by SQL name resolution, but requires expensive schema migrations (<code>ALTER TABLE</code>)</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color); color:#4ade80;">100% immune: new columns in <code>Fields</code> auto-map to new index positions automatically</td>
 </tr>
 </tbody>
 </table></div>
@@ -817,7 +817,7 @@ print(f"BEJSON Tuple Scan:   {time_b:.4f}s | Memory: ~45 MB (3.1x faster, 68% le
 <p>In this chapter, we are going to dissect the anatomy of the static publishing compiler down to the individual regex replacement and directory synthesis loops.</p>
 <h3>1. The 6-Stage Static Compilation Pipeline</h3>
 <p>When you invoke <code>python3 src/cms-manage.py publish</code>, the compiler executes an airtight 6-stage build sequence:</p>
-<div class="code-block" style="background: var(--bg-card); border:1px solid #333338; padding:16px; margin:20px 0; font-family:monospace; font-size:12px; line-height:1.6; color:#E4E4E7;">
+<div class="code-block" style="background: var(--bg-card); border:1px solid var(--border-color); padding:16px; margin:20px 0; font-family:monospace; font-size:12px; line-height:1.6; color:var(--text-main);">
 <span style="color:#DE2626;">[STATIC COMPILATION PIPELINE PHASES]</span><br/>
   Phase 1: Ingest &amp; Validate MFDB Manifest (site_master/104a.mfdb.bejson)<br/>
   Phase 2: Hydrate In-Memory Entity Ledgers (Pages, Categories, Configs, NavLinks)<br/>
@@ -880,14 +880,14 @@ class Publisher:
 <h3>4. The 3-Level Deep Nested Permalink Architecture</h3>
 <p>Here is an architectural detail that amateur static site generators always mess up: <strong>relative path depth resolution</strong>.</p>
 <p>In BEJSON CMS, article pages are stored 3 directory levels deep from the web root:</p>
-<div class="code-block" style="background: var(--bg-card); border:1px solid #333338; padding:16px; margin:20px 0; font-family:monospace; font-size:12px; line-height:1.6; color:#E4E4E7;">
+<div class="code-block" style="background: var(--bg-card); border:1px solid var(--border-color); padding:16px; margin:20px 0; font-family:monospace; font-size:12px; line-height:1.6; color:var(--text-main);">
   storage/builds/<br/>
-  ├── index.html                           <span style="color:#888892;">// Root level (rel_prefix: "./")</span><br/>
-  ├── assets/                              <span style="color:#888892;">// Shared media assets</span><br/>
-  └── blog/                                <span style="color:#888892;">// Level 1: itype</span><br/>
-      └── projects/                        <span style="color:#888892;">// Level 2: category_slug</span><br/>
-          └── zero-sql-inside-engine/      <span style="color:#888892;">// Level 3: article slug</span><br/>
-              └── index.html               <span style="color:#888892;">// Article document (rel_prefix: "../../../")</span><br/>
+  ├── index.html                           <span style="color:var(--text-muted);">// Root level (rel_prefix: "./")</span><br/>
+  ├── assets/                              <span style="color:var(--text-muted);">// Shared media assets</span><br/>
+  └── blog/                                <span style="color:var(--text-muted);">// Level 1: itype</span><br/>
+      └── projects/                        <span style="color:var(--text-muted);">// Level 2: category_slug</span><br/>
+          └── zero-sql-inside-engine/      <span style="color:var(--text-muted);">// Level 3: article slug</span><br/>
+              └── index.html               <span style="color:var(--text-muted);">// Article document (rel_prefix: "../../../")</span><br/>
 </div>
 <p>If an article template hardcoded relative links like <code>href="assets/style.css"</code>, the browser would look for <code>blog/projects/zero-sql-inside-engine/assets/style.css</code> and fail with a 404! In <code>src/web/BEJSON_CMS_Publisher.py</code>, we calculate the exact <code>rel_prefix</code> for every page:</p>
 <pre><code class="language-python"># Calculating strict relative path prefixes based on directory depth
@@ -964,7 +964,7 @@ def render_page(page_type: str, page_data: dict) -&gt; str:
 <p>When compiling, if an image hasn't changed, the kernel leaves the destination inode untouched. Only newly generated canvas graphics, updated WebP rasters, or modified stylesheets are written to disk. This drops asset sync time from 1,200 ms to <strong>under 15 ms</strong>!</p>
 <h3>8. Live Build Telemetry: Step-by-Step Execution Trace</h3>
 <p>Let's look at the actual console output emitted by <code>cms-manage.py publish</code> during a clean compilation:</p>
-<div class="code-block" style="background: var(--bg-card); border:1px solid #333338; padding:16px; margin:20px 0; font-family:monospace; font-size:12px; line-height:1.6; color:#E4E4E7;">
+<div class="code-block" style="background: var(--bg-card); border:1px solid var(--border-color); padding:16px; margin:20px 0; font-family:monospace; font-size:12px; line-height:1.6; color:var(--text-main);">
   [*] Triggering static site publish...<br/>
   [05:07:03] Initializing Build...<br/>
   [05:07:06] Assets copied: 18 synced, 95 cached.<br/>
@@ -1107,7 +1107,7 @@ def render_page(page_type: str, page_data: dict) -&gt; str:
 <p>Notice what happens: <code>isolated_env</code> is passed directly to the <code>subprocess.run()</code> POSIX <code>execve</code> syscall. The secrets are <strong>never written to <code>~/.bash_history</code></strong>, never echoed to the terminal, and never printed in build logs. As soon as Wrangler finishes executing, the in-memory references are deleted and garbage collected.</p>
 <h3>4. Automated Policy Audit: <code>policy-secrets-leak-auditor</code></h3>
 <p>To verify that no credentials ever slip through, the CI/CD pipeline and Antigravity CLI lifecycle hooks execute <code>policy-secrets-leak-auditor</code> before every git commit:</p>
-<div class="code-block" style="background: var(--bg-card); border:1px solid #333338; padding:16px; margin:20px 0; font-family:monospace; font-size:12px; line-height:1.6; color:#E4E4E7;">
+<div class="code-block" style="background: var(--bg-card); border:1px solid var(--border-color); padding:16px; margin:20px 0; font-family:monospace; font-size:12px; line-height:1.6; color:var(--text-main);">
 <span style="color:#DE2626;">[POLICY §4 SECRETS LEAK SCANNER INVARIANTS]</span><br/>
   1. Shannon Entropy Analysis: Scans all strings for high-entropy tokens (&gt; 4.5 bits/char)<br/>
   2. Regex Pattern Matching: Detects API key formats (cf_*, ghp_*, sk-*, AIzaSy*)<br/>
@@ -1123,7 +1123,7 @@ def render_page(page_type: str, page_data: dict) -&gt; str:
 <li>Cloudflare responds with the list of hashes it already possesses in its edge storage cache.</li>
 <li>Wrangler only transmits the delta (the 18 new or modified files), uploading them in parallel in <strong>1.64 seconds</strong>!</li>
 </ol>
-<div class="code-block" style="background: var(--bg-card); border:1px solid #333338; padding:16px; margin:20px 0; font-family:monospace; font-size:12px; line-height:1.6; color:#E4E4E7;">
+<div class="code-block" style="background: var(--bg-card); border:1px solid var(--border-color); padding:16px; margin:20px 0; font-family:monospace; font-size:12px; line-height:1.6; color:var(--text-main);">
   ⛅️ wrangler 4.158.0<br/>
   ────────────────────<br/>
   ✨ Success! Uploaded 18 files (95 already uploaded) (1.64 sec)<br/>
@@ -1134,34 +1134,34 @@ def render_page(page_type: str, page_data: dict) -&gt; str:
 <p>The moment that deployment finishes, the production domain <a href="https://boehnenelton2024.pages.dev" rel="noopener noreferrer" style="color:#DE2626;" target="_blank">boehnenelton2024.pages.dev</a> is updated globally across 300+ edge data centers. If a catastrophic bug is discovered, Cloudflare's atomic deployment hashes allow <strong>instant zero-second rollbacks</strong> to the previous release hash with a single click.</p>
 <h3>6. Security Hardening Comparison: Dynamic CMS vs. BEJSON Edge</h3>
 <p>Let's contrast the operational attack surface of standard CMS hosting against BEJSON CMS edge publishing:</p>
-<div class="table-responsive" style="overflow-x:auto;width:100%;"><table style="width:100%; border-collapse:collapse; margin:24px 0; border:1px solid #333338; font-family:var(--font-mono, monospace); font-size:12px;">
+<div class="table-responsive" style="overflow-x:auto;width:100%;"><table style="width:100%; border-collapse:collapse; margin:24px 0; border:1px solid var(--border-color); font-family:var(--font-mono, monospace); font-size:12px;">
 <thead>
 <tr style="background: var(--bg-card); color: var(--text-main); text-align:left;">
-<th style="padding:10px 12px; border:1px solid #333338;">Attack Vector</th>
-<th style="padding:10px 12px; border:1px solid #333338;">Standard Dynamic CMS (PHP/Node/SQL)</th>
-<th style="padding:10px 12px; border:1px solid #333338; color:#DE2626;">BEJSON CMS (Cloudflare Pages Edge)</th>
+<th style="padding:10px 12px; border:1px solid var(--border-color);">Attack Vector</th>
+<th style="padding:10px 12px; border:1px solid var(--border-color);">Standard Dynamic CMS (PHP/Node/SQL)</th>
+<th style="padding:10px 12px; border:1px solid var(--border-color); color:#DE2626;">BEJSON CMS (Cloudflare Pages Edge)</th>
 </tr>
 </thead>
 <tbody>
-<tr style="background: var(--bg-card); color:#E4E4E7;">
-<td style="padding:10px 12px; border:1px solid #333338; font-weight:bold;">Database Port Probing</td>
-<td style="padding:10px 12px; border:1px solid #333338;">Open port 3306/5432 exposed to internet or VPC scans</td>
-<td style="padding:10px 12px; border:1px solid #333338; color:#4ade80;">Zero open ports. No database daemon exists</td>
+<tr style="background: var(--bg-card); color:var(--text-main);">
+<td style="padding:10px 12px; border:1px solid var(--border-color); font-weight:bold;">Database Port Probing</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color);">Open port 3306/5432 exposed to internet or VPC scans</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color); color:#4ade80;">Zero open ports. No database daemon exists</td>
 </tr>
-<tr style="background: var(--bg-card); color:#E4E4E7;">
-<td style="padding:10px 12px; border:1px solid #333338; font-weight:bold;">Credential Leak via Git</td>
-<td style="padding:10px 12px; border:1px solid #333338;">Accidental <code>.env</code> commit dumps DB password to GitHub</td>
-<td style="padding:10px 12px; border:1px solid #333338; color:#4ade80;">Zero credentials in repo: strictly <code>ENV:&lt;var&gt;</code> pointers</td>
+<tr style="background: var(--bg-card); color:var(--text-main);">
+<td style="padding:10px 12px; border:1px solid var(--border-color); font-weight:bold;">Credential Leak via Git</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color);">Accidental <code>.env</code> commit dumps DB password to GitHub</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color); color:#4ade80;">Zero credentials in repo: strictly <code>ENV:&lt;var&gt;</code> pointers</td>
 </tr>
-<tr style="background: var(--bg-card); color:#E4E4E7;">
-<td style="padding:10px 12px; border:1px solid #333338; font-weight:bold;">DDoS Resource Depletion</td>
-<td style="padding:10px 12px; border:1px solid #333338;">5,000 req/sec exhausts connection pool and crashes server</td>
-<td style="padding:10px 12px; border:1px solid #333338; color:#4ade80;">Cloudflare Anycast edge absorbs multi-Tbps traffic spikes</td>
+<tr style="background: var(--bg-card); color:var(--text-main);">
+<td style="padding:10px 12px; border:1px solid var(--border-color); font-weight:bold;">DDoS Resource Depletion</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color);">5,000 req/sec exhausts connection pool and crashes server</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color); color:#4ade80;">Cloudflare Anycast edge absorbs multi-Tbps traffic spikes</td>
 </tr>
-<tr style="background: var(--bg-card); color:#E4E4E7;">
-<td style="padding:10px 12px; border:1px solid #333338; font-weight:bold;">SSL / TLS Maintenance</td>
-<td style="padding:10px 12px; border:1px solid #333338;">Manual Certbot cron jobs, renewal failures, expired certs</td>
-<td style="padding:10px 12px; border:1px solid #333338; color:#4ade80;">Automated edge SSL/TLS with zero configuration</td>
+<tr style="background: var(--bg-card); color:var(--text-main);">
+<td style="padding:10px 12px; border:1px solid var(--border-color); font-weight:bold;">SSL / TLS Maintenance</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color);">Manual Certbot cron jobs, renewal failures, expired certs</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color); color:#4ade80;">Automated edge SSL/TLS with zero configuration</td>
 </tr>
 </tbody>
 </table></div>
@@ -1189,33 +1189,33 @@ def sanitize_deployment_command(cmd_args: list[str]) -&gt; list[str]:
 <p>In BEJSON CMS, visuals are not downloaded from stock photo repositories. They are <strong>programmatically compiled deterministic vector graphics and canvas slides</strong> rendered directly from source code using <code>bejson-cms-canvas-illustrator</code>, <code>slide_skeleton_embedder.py</code>, and headless Playwright browser automation.</p>
 <h3>1. Policy §8.1 Tri-Color Visual Standards &amp; Sharp Geometry</h3>
 <p>Every graphic generated in the Elton Boehnen ecosystem adheres strictly to the Tri-Color Palette Standard and the Zero-Filler Skeleton Law:</p>
-<div class="table-responsive" style="overflow-x:auto;width:100%;"><table style="width:100%; border-collapse:collapse; margin:24px 0; border:1px solid #333338; font-family:var(--font-mono, monospace); font-size:12px;">
+<div class="table-responsive" style="overflow-x:auto;width:100%;"><table style="width:100%; border-collapse:collapse; margin:24px 0; border:1px solid var(--border-color); font-family:var(--font-mono, monospace); font-size:12px;">
 <thead>
 <tr style="background: var(--bg-card); color: var(--text-main); text-align:left;">
-<th style="padding:10px 12px; border:1px solid #333338;">Color Role</th>
-<th style="padding:10px 12px; border:1px solid #333338;">Hex Value</th>
-<th style="padding:10px 12px; border:1px solid #333338;">RGB Component</th>
-<th style="padding:10px 12px; border:1px solid #333338; color:#DE2626;">Architectural Purpose</th>
+<th style="padding:10px 12px; border:1px solid var(--border-color);">Color Role</th>
+<th style="padding:10px 12px; border:1px solid var(--border-color);">Hex Value</th>
+<th style="padding:10px 12px; border:1px solid var(--border-color);">RGB Component</th>
+<th style="padding:10px 12px; border:1px solid var(--border-color); color:#DE2626;">Architectural Purpose</th>
 </tr>
 </thead>
 <tbody>
-<tr style="background: var(--bg-card); color:#E4E4E7;">
-<td style="padding:10px 12px; border:1px solid #333338; font-weight:bold;">Deep Canvas Background</td>
-<td style="padding:10px 12px; border:1px solid #333338;"><code>#111113</code> / <code>#000000</code></td>
-<td style="padding:10px 12px; border:1px solid #333338;">rgb(17, 17, 19)</td>
-<td style="padding:10px 12px; border:1px solid #333338; color:#4ade80;">Infinite-contrast terminal background, OLED battery conservation</td>
+<tr style="background: var(--bg-card); color:var(--text-main);">
+<td style="padding:10px 12px; border:1px solid var(--border-color); font-weight:bold;">Deep Canvas Background</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color);"><code>#111113</code> / <code>#000000</code></td>
+<td style="padding:10px 12px; border:1px solid var(--border-color);">rgb(17, 17, 19)</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color); color:#4ade80;">Infinite-contrast terminal background, OLED battery conservation</td>
 </tr>
-<tr style="background: var(--bg-card); color:#E4E4E7;">
-<td style="padding:10px 12px; border:1px solid #333338; font-weight:bold;">Structural Contrast Text</td>
-<td style="padding:10px 12px; border:1px solid #333338;"><code>#FFFFFF</code></td>
-<td style="padding:10px 12px; border:1px solid #333338;">rgb(255, 255, 255)</td>
-<td style="padding:10px 12px; border:1px solid #333338; color:#4ade80;">High-readability monospace headlines, data metrics, bounding borders</td>
+<tr style="background: var(--bg-card); color:var(--text-main);">
+<td style="padding:10px 12px; border:1px solid var(--border-color); font-weight:bold;">Structural Contrast Text</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color);"><code>#FFFFFF</code></td>
+<td style="padding:10px 12px; border:1px solid var(--border-color);">rgb(255, 255, 255)</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color); color:#4ade80;">High-readability monospace headlines, data metrics, bounding borders</td>
 </tr>
-<tr style="background: var(--bg-card); color:#E4E4E7;">
-<td style="padding:10px 12px; border:1px solid #333338; font-weight:bold;">Electric Vector Accent</td>
-<td style="padding:10px 12px; border:1px solid #333338;"><code>#DE2626</code></td>
-<td style="padding:10px 12px; border:1px solid #333338;">rgb(222, 38, 38)</td>
-<td style="padding:10px 12px; border:1px solid #333338; color:#4ade80;">Active state indicators, telemetry callouts, execution flow arrows</td>
+<tr style="background: var(--bg-card); color:var(--text-main);">
+<td style="padding:10px 12px; border:1px solid var(--border-color); font-weight:bold;">Electric Vector Accent</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color);"><code>#DE2626</code></td>
+<td style="padding:10px 12px; border:1px solid var(--border-color);">rgb(222, 38, 38)</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color); color:#4ade80;">Active state indicators, telemetry callouts, execution flow arrows</td>
 </tr>
 </tbody>
 </table></div>
@@ -1328,7 +1328,7 @@ atomic_save_bejson("storage/mfdb/site_master/data/mediaasset.bejson", media_doc)
 <p>The asset is immediately available across the entire CMS ecosystem. When the static publisher compiles the article, it matches <code>page_featured_img</code> in <code>pagerecord.bejson</code> against the media ledger and copies the file directly to <code>storage/builds/assets/</code>.</p>
 <h3>6. Playwright Automated Visual Testing Results</h3>
 <p>To verify our graphics before deployment, we ran our Layer 5 Playwright visual testing suite (<code>playwright-visual-testing</code>). Let's review the exact telemetry recorded by the auditor:</p>
-<div class="code-block" style="background: var(--bg-card); border:1px solid #333338; padding:16px; margin:20px 0; font-family:monospace; font-size:12px; line-height:1.6; color:#E4E4E7;">
+<div class="code-block" style="background: var(--bg-card); border:1px solid var(--border-color); padding:16px; margin:20px 0; font-family:monospace; font-size:12px; line-height:1.6; color:var(--text-main);">
   [*] Auditing Viewport Roster:<br/>
   • Mobile Portrait (360x640): 0px overflow — PASS<br/>
   • Tablet Portrait (768x1024): 0px overflow — PASS<br/>
@@ -1363,33 +1363,33 @@ python3 ~/.gemini/config/skills/template-slides-skeleton/scripts/slide_skeleton_
 <p>In BEJSON CMS, we solve interactive architectural visualization with the <strong>3-Tab Spatial Diagram Component</strong> (managed by <code>bejson-diagram-component</code>). It is a self-contained, vanilla HTML5 Canvas and CSS Grid component with <strong>zero external runtime dependencies</strong>.</p>
 <h3>1. Architecture of the 3-Tab Spatial Diagrammer</h3>
 <p>The diagram component embeds directly into any HTML document as an isolated custom component. It provides three specialized architectural views of the system:</p>
-<div class="table-responsive" style="overflow-x:auto;width:100%;"><table style="width:100%; border-collapse:collapse; margin:24px 0; border:1px solid #333338; font-family:var(--font-mono, monospace); font-size:12px;">
+<div class="table-responsive" style="overflow-x:auto;width:100%;"><table style="width:100%; border-collapse:collapse; margin:24px 0; border:1px solid var(--border-color); font-family:var(--font-mono, monospace); font-size:12px;">
 <thead>
 <tr style="background: var(--bg-card); color: var(--text-main); text-align:left;">
-<th style="padding:10px 12px; border:1px solid #333338;">Tab Name</th>
-<th style="padding:10px 12px; border:1px solid #333338;">View Mode</th>
-<th style="padding:10px 12px; border:1px solid #333338;">Canvas Rendering Engine</th>
-<th style="padding:10px 12px; border:1px solid #333338; color:#DE2626;">Diagnostic Purpose</th>
+<th style="padding:10px 12px; border:1px solid var(--border-color);">Tab Name</th>
+<th style="padding:10px 12px; border:1px solid var(--border-color);">View Mode</th>
+<th style="padding:10px 12px; border:1px solid var(--border-color);">Canvas Rendering Engine</th>
+<th style="padding:10px 12px; border:1px solid var(--border-color); color:#DE2626;">Diagnostic Purpose</th>
 </tr>
 </thead>
 <tbody>
-<tr style="background: var(--bg-card); color:#E4E4E7;">
-<td style="padding:10px 12px; border:1px solid #333338; font-weight:bold;">Tab 1: System Topology</td>
-<td style="padding:10px 12px; border:1px solid #333338;">Spatial Node Graph</td>
-<td style="padding:10px 12px; border:1px solid #333338;">2D Vector Canvas with force-directed springs</td>
-<td style="padding:10px 12px; border:1px solid #333338; color:#4ade80;">Maps decoupled boundaries: CLI, Flask Admin, MFDB Store, Static Publisher</td>
+<tr style="background: var(--bg-card); color:var(--text-main);">
+<td style="padding:10px 12px; border:1px solid var(--border-color); font-weight:bold;">Tab 1: System Topology</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color);">Spatial Node Graph</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color);">2D Vector Canvas with force-directed springs</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color); color:#4ade80;">Maps decoupled boundaries: CLI, Flask Admin, MFDB Store, Static Publisher</td>
 </tr>
-<tr style="background: var(--bg-card); color:#E4E4E7;">
-<td style="padding:10px 12px; border:1px solid #333338; font-weight:bold;">Tab 2: Execution Lifecycle</td>
-<td style="padding:10px 12px; border:1px solid #333338;">Animated State Machine</td>
-<td style="padding:10px 12px; border:1px solid #333338;">Deterministic vector pulse animations</td>
-<td style="padding:10px 12px; border:1px solid #333338; color:#4ade80;">Traces flow: <code>Input → O(1) Cache → Atomic Swap → Edge Deploy</code></td>
+<tr style="background: var(--bg-card); color:var(--text-main);">
+<td style="padding:10px 12px; border:1px solid var(--border-color); font-weight:bold;">Tab 2: Execution Lifecycle</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color);">Animated State Machine</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color);">Deterministic vector pulse animations</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color); color:#4ade80;">Traces flow: <code>Input → O(1) Cache → Atomic Swap → Edge Deploy</code></td>
 </tr>
-<tr style="background: var(--bg-card); color:#E4E4E7;">
-<td style="padding:10px 12px; border:1px solid #333338; font-weight:bold;">Tab 3: Schema Matrix</td>
-<td style="padding:10px 12px; border:1px solid #333338;">Tabular Coordinate Grid</td>
-<td style="padding:10px 12px; border:1px solid #333338;">Hardware-accelerated CSS Grid table</td>
-<td style="padding:10px 12px; border:1px solid #333338; color:#4ade80;">Inspectable BEJSON 104 primitive field maps and parent-child foreign keys</td>
+<tr style="background: var(--bg-card); color:var(--text-main);">
+<td style="padding:10px 12px; border:1px solid var(--border-color); font-weight:bold;">Tab 3: Schema Matrix</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color);">Tabular Coordinate Grid</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color);">Hardware-accelerated CSS Grid table</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color); color:#4ade80;">Inspectable BEJSON 104 primitive field maps and parent-child foreign keys</td>
 </tr>
 </tbody>
 </table></div>
@@ -1430,64 +1430,64 @@ canvasContainer.addEventListener('touchend', (event) =&gt; {
 <p>Notice what happens: if a user swipes with one finger, the page scrolls smoothly with <strong>zero stutter and zero coordinate jump</strong>. If they use two fingers, the canvas activates spatial pinch-zoom and pan controls. It is smooth, intuitive, and works flawlessly across iOS Safari and Android Chrome without requiring a 200 KB touch gesture library.</p>
 <h3>3. The Engineering Reality Check: 10-Point Benchmark Matrix</h3>
 <p>Let's lay all the cards on the table. Compare the real-world operational facts of an enterprise CMS stack against the BEJSON CMS flat-file engine:</p>
-<div class="table-responsive" style="overflow-x:auto;width:100%;"><table style="width:100%; border-collapse:collapse; margin:24px 0; border:1px solid #333338; font-family:var(--font-mono, monospace); font-size:12px;">
+<div class="table-responsive" style="overflow-x:auto;width:100%;"><table style="width:100%; border-collapse:collapse; margin:24px 0; border:1px solid var(--border-color); font-family:var(--font-mono, monospace); font-size:12px;">
 <thead>
 <tr style="background: var(--bg-card); color: var(--text-main); text-align:left;">
-<th style="padding:10px 12px; border:1px solid #333338;">Engineering Metric</th>
-<th style="padding:10px 12px; border:1px solid #333338;">Enterprise Headless CMS (Strapi/WP)</th>
-<th style="padding:10px 12px; border:1px solid #333338; color:#DE2626;">BEJSON CMS (O(1) Flat-File)</th>
+<th style="padding:10px 12px; border:1px solid var(--border-color);">Engineering Metric</th>
+<th style="padding:10px 12px; border:1px solid var(--border-color);">Enterprise Headless CMS (Strapi/WP)</th>
+<th style="padding:10px 12px; border:1px solid var(--border-color); color:#DE2626;">BEJSON CMS (O(1) Flat-File)</th>
 </tr>
 </thead>
 <tbody>
-<tr style="background: var(--bg-card); color:#E4E4E7;">
-<td style="padding:10px 12px; border:1px solid #333338; font-weight:bold;">1. Database Daemon</td>
-<td style="padding:10px 12px; border:1px solid #333338;">PostgreSQL 16 / MySQL + Redis</td>
-<td style="padding:10px 12px; border:1px solid #333338; color:#4ade80;">Zero. Pure BEJSON 104 flat files</td>
+<tr style="background: var(--bg-card); color:var(--text-main);">
+<td style="padding:10px 12px; border:1px solid var(--border-color); font-weight:bold;">1. Database Daemon</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color);">PostgreSQL 16 / MySQL + Redis</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color); color:#4ade80;">Zero. Pure BEJSON 104 flat files</td>
 </tr>
-<tr style="background: var(--bg-card); color:#E4E4E7;">
-<td style="padding:10px 12px; border:1px solid #333338; font-weight:bold;">2. Idle Memory Footprint</td>
-<td style="padding:10px 12px; border:1px solid #333338;">850 MB – 2.4 GB (Docker containers)</td>
-<td style="padding:10px 12px; border:1px solid #333338; color:#4ade80;">18.4 MB (Python standard library runtime)</td>
+<tr style="background: var(--bg-card); color:var(--text-main);">
+<td style="padding:10px 12px; border:1px solid var(--border-color); font-weight:bold;">2. Idle Memory Footprint</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color);">850 MB – 2.4 GB (Docker containers)</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color); color:#4ade80;">18.4 MB (Python standard library runtime)</td>
 </tr>
-<tr style="background: var(--bg-card); color:#E4E4E7;">
-<td style="padding:10px 12px; border:1px solid #333338; font-weight:bold;">3. Cold-Boot Launch Time</td>
-<td style="padding:10px 12px; border:1px solid #333338;">15.4 seconds (Container spinup &amp; migrations)</td>
-<td style="padding:10px 12px; border:1px solid #333338; color:#4ade80;">0.082 seconds (Instant POSIX execution)</td>
+<tr style="background: var(--bg-card); color:var(--text-main);">
+<td style="padding:10px 12px; border:1px solid var(--border-color); font-weight:bold;">3. Cold-Boot Launch Time</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color);">15.4 seconds (Container spinup &amp; migrations)</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color); color:#4ade80;">0.082 seconds (Instant POSIX execution)</td>
 </tr>
-<tr style="background: var(--bg-card); color:#E4E4E7;">
-<td style="padding:10px 12px; border:1px solid #333338; font-weight:bold;">4. Field Lookup Latency</td>
-<td style="padding:10px 12px; border:1px solid #333338;">0.8 – 3.5 ms (SQL parse &amp; B-Tree scan)</td>
-<td style="padding:10px 12px; border:1px solid #333338; color:#4ade80;">0.0003 ms (O(1) in-memory array offset)</td>
+<tr style="background: var(--bg-card); color:var(--text-main);">
+<td style="padding:10px 12px; border:1px solid var(--border-color); font-weight:bold;">4. Field Lookup Latency</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color);">0.8 – 3.5 ms (SQL parse &amp; B-Tree scan)</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color); color:#4ade80;">0.0003 ms (O(1) in-memory array offset)</td>
 </tr>
-<tr style="background: var(--bg-card); color:#E4E4E7;">
-<td style="padding:10px 12px; border:1px solid #333338; font-weight:bold;">5. Third-Party Dependencies</td>
-<td style="padding:10px 12px; border:1px solid #333338;">1,842 npm packages (482 MB)</td>
-<td style="padding:10px 12px; border:1px solid #333338; color:#4ade80;">0 runtime dependencies (Zero external pip packages)</td>
+<tr style="background: var(--bg-card); color:var(--text-main);">
+<td style="padding:10px 12px; border:1px solid var(--border-color); font-weight:bold;">5. Third-Party Dependencies</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color);">1,842 npm packages (482 MB)</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color); color:#4ade80;">0 runtime dependencies (Zero external pip packages)</td>
 </tr>
-<tr style="background: var(--bg-card); color:#E4E4E7;">
-<td style="padding:10px 12px; border:1px solid #333338; font-weight:bold;">6. Monthly Hosting Invoices</td>
-<td style="padding:10px 12px; border:1px solid #333338;">$45 – $250 / month (Cloud VM + DB tier)</td>
-<td style="padding:10px 12px; border:1px solid #333338; color:#4ade80;">$0.00 / month (Cloudflare Pages free tier)</td>
+<tr style="background: var(--bg-card); color:var(--text-main);">
+<td style="padding:10px 12px; border:1px solid var(--border-color); font-weight:bold;">6. Monthly Hosting Invoices</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color);">$45 – $250 / month (Cloud VM + DB tier)</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color); color:#4ade80;">$0.00 / month (Cloudflare Pages free tier)</td>
 </tr>
-<tr style="background: var(--bg-card); color:#E4E4E7;">
-<td style="padding:10px 12px; border:1px solid #333338; font-weight:bold;">7. Global Edge Edge Distribution</td>
-<td style="padding:10px 12px; border:1px solid #333338;">Requires expensive multi-region replication</td>
-<td style="padding:10px 12px; border:1px solid #333338; color:#4ade80;">300+ edge data centers out of the box</td>
+<tr style="background: var(--bg-card); color:var(--text-main);">
+<td style="padding:10px 12px; border:1px solid var(--border-color); font-weight:bold;">7. Global Edge Edge Distribution</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color);">Requires expensive multi-region replication</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color); color:#4ade80;">300+ edge data centers out of the box</td>
 </tr>
-<tr style="background: var(--bg-card); color:#E4E4E7;">
-<td style="padding:10px 12px; border:1px solid #333338; font-weight:bold;">8. Backup &amp; Disaster Recovery</td>
-<td style="padding:10px 12px; border:1px solid #333338;">Complex <code>pg_dump</code> &amp; S3 snapshot syncs</td>
-<td style="padding:10px 12px; border:1px solid #333338; color:#4ade80;"><code>git checkout master</code> (or copy directory)</td>
+<tr style="background: var(--bg-card); color:var(--text-main);">
+<td style="padding:10px 12px; border:1px solid var(--border-color); font-weight:bold;">8. Backup &amp; Disaster Recovery</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color);">Complex <code>pg_dump</code> &amp; S3 snapshot syncs</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color); color:#4ade80;"><code>git checkout master</code> (or copy directory)</td>
 </tr>
-<tr style="background: var(--bg-card); color:#E4E4E7;">
-<td style="padding:10px 12px; border:1px solid #333338; font-weight:bold;">9. Server Security Attack Surface</td>
-<td style="padding:10px 12px; border:1px solid #333338;">High: SQL injection, SSRF, RCE, auth bypass</td>
-<td style="padding:10px 12px; border:1px solid #333338; color:#4ade80;">Zero. No server or runtime execution on edge</td>
+<tr style="background: var(--bg-card); color:var(--text-main);">
+<td style="padding:10px 12px; border:1px solid var(--border-color); font-weight:bold;">9. Server Security Attack Surface</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color);">High: SQL injection, SSRF, RCE, auth bypass</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color); color:#4ade80;">Zero. No server or runtime execution on edge</td>
 </tr>
-<tr style="background: var(--bg-card); color:#E4E4E7;">
-<td style="padding:10px 12px; border:1px solid #333338; font-weight:bold;">10. Portability</td>
-<td style="padding:10px 12px; border:1px solid #333338;">Trapped in proprietary DBMS binary dumps</td>
-<td style="padding:10px 12px; border:1px solid #333338; color:#4ade80;">100% human-readable JSON; runs anywhere</td>
+<tr style="background: var(--bg-card); color:var(--text-main);">
+<td style="padding:10px 12px; border:1px solid var(--border-color); font-weight:bold;">10. Portability</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color);">Trapped in proprietary DBMS binary dumps</td>
+<td style="padding:10px 12px; border:1px solid var(--border-color); color:#4ade80;">100% human-readable JSON; runs anywhere</td>
 </tr>
 </tbody>
 </table></div>
@@ -1502,57 +1502,57 @@ canvasContainer.addEventListener('touchend', (event) =&gt; {
 <p>The upgrade pipeline (<code>bejson-105-upgrade-automator</code>) performs in-place, atomic upgrades of legacy 104 tables to 105 with zero downtime. The foundation is built to last decades, not just until the next trendy JavaScript framework comes along.</p>
 <h3>5. The Universal 4-Language Polyglot Parity Matrix</h3>
 <p>In fragmented corporate systems, an operation in Python requires completely different libraries, method names, and mental models than the same operation in TypeScript or Bash. In the Elton Boehnen ecosystem, <strong>Polyglot Parity</strong> is guaranteed 1:1 across all 4 supported languages:</p>
-<div class="table-responsive" style="overflow-x:auto;width:100%;"><table style="width:100%; border-collapse:collapse; margin:24px 0; border:1px solid #333338; font-family:var(--font-mono, monospace); font-size:11px;">
+<div class="table-responsive" style="overflow-x:auto;width:100%;"><table style="width:100%; border-collapse:collapse; margin:24px 0; border:1px solid var(--border-color); font-family:var(--font-mono, monospace); font-size:11px;">
 <thead>
 <tr style="background: var(--bg-card); color: var(--text-main); text-align:left;">
-<th style="padding:8px 10px; border:1px solid #333338;">BEJSON Primitive</th>
-<th style="padding:8px 10px; border:1px solid #333338;">Python (<code>Lib_PY/Core</code>)</th>
-<th style="padding:8px 10px; border:1px solid #333338;">JavaScript (<code>Lib_JS/Core</code>)</th>
-<th style="padding:8px 10px; border:1px solid #333338;">TypeScript (<code>Lib_TS/Core</code>)</th>
-<th style="padding:8px 10px; border:1px solid #333338; color:#DE2626;">Bash (<code>Lib_SH/Core</code>)</th>
+<th style="padding:8px 10px; border:1px solid var(--border-color);">BEJSON Primitive</th>
+<th style="padding:8px 10px; border:1px solid var(--border-color);">Python (<code>Lib_PY/Core</code>)</th>
+<th style="padding:8px 10px; border:1px solid var(--border-color);">JavaScript (<code>Lib_JS/Core</code>)</th>
+<th style="padding:8px 10px; border:1px solid var(--border-color);">TypeScript (<code>Lib_TS/Core</code>)</th>
+<th style="padding:8px 10px; border:1px solid var(--border-color); color:#DE2626;">Bash (<code>Lib_SH/Core</code>)</th>
 </tr>
 </thead>
 <tbody>
-<tr style="background: var(--bg-card); color:#E4E4E7;">
-<td style="padding:8px 10px; border:1px solid #333338; font-weight:bold;">Parse Document</td>
-<td style="padding:8px 10px; border:1px solid #333338;"><code>bejson_core_parse_document()</code></td>
-<td style="padding:8px 10px; border:1px solid #333338;"><code>bejson_core_parse_bejson()</code></td>
-<td style="padding:8px 10px; border:1px solid #333338;"><code>parseBejson()</code></td>
-<td style="padding:8px 10px; border:1px solid #333338; color:#4ade80;"><code>bejson_core_parse_json()</code></td>
+<tr style="background: var(--bg-card); color:var(--text-main);">
+<td style="padding:8px 10px; border:1px solid var(--border-color); font-weight:bold;">Parse Document</td>
+<td style="padding:8px 10px; border:1px solid var(--border-color);"><code>bejson_core_parse_document()</code></td>
+<td style="padding:8px 10px; border:1px solid var(--border-color);"><code>bejson_core_parse_bejson()</code></td>
+<td style="padding:8px 10px; border:1px solid var(--border-color);"><code>parseBejson()</code></td>
+<td style="padding:8px 10px; border:1px solid var(--border-color); color:#4ade80;"><code>bejson_core_parse_json()</code></td>
 </tr>
-<tr style="background: var(--bg-card); color:#E4E4E7;">
-<td style="padding:8px 10px; border:1px solid #333338; font-weight:bold;">O(1) Field Map</td>
-<td style="padding:8px 10px; border:1px solid #333338;"><code>bejson_core_get_field_map()</code></td>
-<td style="padding:8px 10px; border:1px solid #333338;"><code>bejson_core_get_field_map()</code></td>
-<td style="padding:8px 10px; border:1px solid #333338;"><code>getFieldMap()</code></td>
-<td style="padding:8px 10px; border:1px solid #333338; color:#4ade80;"><code>bejson_core_get_field_map()</code></td>
+<tr style="background: var(--bg-card); color:var(--text-main);">
+<td style="padding:8px 10px; border:1px solid var(--border-color); font-weight:bold;">O(1) Field Map</td>
+<td style="padding:8px 10px; border:1px solid var(--border-color);"><code>bejson_core_get_field_map()</code></td>
+<td style="padding:8px 10px; border:1px solid var(--border-color);"><code>bejson_core_get_field_map()</code></td>
+<td style="padding:8px 10px; border:1px solid var(--border-color);"><code>getFieldMap()</code></td>
+<td style="padding:8px 10px; border:1px solid var(--border-color); color:#4ade80;"><code>bejson_core_get_field_map()</code></td>
 </tr>
-<tr style="background: var(--bg-card); color:#E4E4E7;">
-<td style="padding:8px 10px; border:1px solid #333338; font-weight:bold;">Schema Validate</td>
-<td style="padding:8px 10px; border:1px solid #333338;"><code>bejson_validator_check_schema()</code></td>
-<td style="padding:8px 10px; border:1px solid #333338;"><code>bejson_validator_validate()</code></td>
-<td style="padding:8px 10px; border:1px solid #333338;"><code>validateSchema()</code></td>
-<td style="padding:8px 10px; border:1px solid #333338; color:#4ade80;"><code>bejson_validator_validate_file()</code></td>
+<tr style="background: var(--bg-card); color:var(--text-main);">
+<td style="padding:8px 10px; border:1px solid var(--border-color); font-weight:bold;">Schema Validate</td>
+<td style="padding:8px 10px; border:1px solid var(--border-color);"><code>bejson_validator_check_schema()</code></td>
+<td style="padding:8px 10px; border:1px solid var(--border-color);"><code>bejson_validator_validate()</code></td>
+<td style="padding:8px 10px; border:1px solid var(--border-color);"><code>validateSchema()</code></td>
+<td style="padding:8px 10px; border:1px solid var(--border-color); color:#4ade80;"><code>bejson_validator_validate_file()</code></td>
 </tr>
-<tr style="background: var(--bg-card); color:#E4E4E7;">
-<td style="padding:8px 10px; border:1px solid #333338; font-weight:bold;">Append Record</td>
-<td style="padding:8px 10px; border:1px solid #333338;"><code>bejson_core_append_record()</code></td>
-<td style="padding:8px 10px; border:1px solid #333338;"><code>bejson_core_append_record()</code></td>
-<td style="padding:8px 10px; border:1px solid #333338;"><code>appendRecord()</code></td>
-<td style="padding:8px 10px; border:1px solid #333338; color:#4ade80;"><code>bejson_core_append_row()</code></td>
+<tr style="background: var(--bg-card); color:var(--text-main);">
+<td style="padding:8px 10px; border:1px solid var(--border-color); font-weight:bold;">Append Record</td>
+<td style="padding:8px 10px; border:1px solid var(--border-color);"><code>bejson_core_append_record()</code></td>
+<td style="padding:8px 10px; border:1px solid var(--border-color);"><code>bejson_core_append_record()</code></td>
+<td style="padding:8px 10px; border:1px solid var(--border-color);"><code>appendRecord()</code></td>
+<td style="padding:8px 10px; border:1px solid var(--border-color); color:#4ade80;"><code>bejson_core_append_row()</code></td>
 </tr>
-<tr style="background: var(--bg-card); color:#E4E4E7;">
-<td style="padding:8px 10px; border:1px solid #333338; font-weight:bold;">MFDB Ingest</td>
-<td style="padding:8px 10px; border:1px solid #333338;"><code>mfdb_core_load_manifest()</code></td>
-<td style="padding:8px 10px; border:1px solid #333338;"><code>mfdb_core_load_manifest()</code></td>
-<td style="padding:8px 10px; border:1px solid #333338;"><code>loadManifest()</code></td>
-<td style="padding:8px 10px; border:1px solid #333338; color:#4ade80;"><code>mfdb_core_load_manifest()</code></td>
+<tr style="background: var(--bg-card); color:var(--text-main);">
+<td style="padding:8px 10px; border:1px solid var(--border-color); font-weight:bold;">MFDB Ingest</td>
+<td style="padding:8px 10px; border:1px solid var(--border-color);"><code>mfdb_core_load_manifest()</code></td>
+<td style="padding:8px 10px; border:1px solid var(--border-color);"><code>mfdb_core_load_manifest()</code></td>
+<td style="padding:8px 10px; border:1px solid var(--border-color);"><code>loadManifest()</code></td>
+<td style="padding:8px 10px; border:1px solid var(--border-color); color:#4ade80;"><code>mfdb_core_load_manifest()</code></td>
 </tr>
 </tbody>
 </table></div>
 <h3>6. The 57-Column CLI Portrait Discipline</h3>
 <p>When operating in mobile Termux terminal sessions or portrait command-line windows, standard 80-column or 120-column terminal outputs overflow, wrap awkwardly, and become completely unreadable. Under <strong>Policy §8.2 and the 57-Column Portrait Discipline</strong>, all BEJSON CMS management tools format terminal outputs to fit perfectly within a 57-character column ceiling:</p>
-<div class="code-block" style="background: var(--bg-card); border:1px solid #333338; padding:16px; margin:20px 0; font-family:monospace; font-size:12px; line-height:1.6; color:#E4E4E7;">
+<div class="code-block" style="background: var(--bg-card); border:1px solid var(--border-color); padding:16px; margin:20px 0; font-family:monospace; font-size:12px; line-height:1.6; color:var(--text-main);">
   +-------------------------------------------------------+<br/>
   | [BEJSON CMS ENGINE] :: 57-COL PORTRAIT CLI HUD        |<br/>
   +-------------------------------------------------------+<br/>
@@ -1575,7 +1575,7 @@ canvasContainer.addEventListener('touchend', (event) =&gt; {
     
     <hr style="border:0; border-top:1px solid #eee; margin:40px 0;">
     <h3 style="margin-bottom:20px; font-weight:800; color:#333;">Related Content</h3>
-    <div class="grid"><a href="../../../projects/bejson-105/index.html" class="card"><div class="card-img-container card-theme-dark"><img src="../../../assets/BEJSON_105_Project_Image.jpg" class="card-img" style="" alt="BEJSON_105 (Libraries_105)" onerror="this.onerror=null;this.src='../../../assets/feed_img_dark.webp';this.parentElement.classList.add('card-default-media','card-overlay-visible')"><div class="card-text-overlay card-text-overlay-fallback"><span class="card-overlay-title">BEJSON_105 (Libraries_105)</span><span class="card-overlay-accent"></span><span class="card-overlay-meta">Projects</span></div></div><div class="card-content"><span class="card-type">PROJECT</span><h3>BEJSON_105 (Libraries_105)</h3><div class="card-meta">2026-11-24</div></div></a><a href="../../../page/projects/github/index.html" class="card"><div class="card-img-container card-theme-dark"><img src="../../../assets/project_chunker_ecosystem_hero.webp" class="card-img" style="" alt="GitHub Ecosystem and Open Source Architecture" onerror="this.onerror=null;this.src='../../../assets/feed_img_dark.webp';this.parentElement.classList.add('card-default-media','card-overlay-visible')"><div class="card-text-overlay card-text-overlay-fallback"><span class="card-overlay-title">GitHub Ecosystem and Open Source Architecture</span><span class="card-overlay-accent"></span><span class="card-overlay-meta">Projects</span></div></div><div class="card-content"><span class="card-type">PAGE</span><h3>GitHub Ecosystem and Open Source Architecture</h3><div class="card-meta">2026-11-10</div></div></a><a href="../../../projects/bejson-104/index.html" class="card"><div class="card-img-container card-theme-dark"><img src="../../../assets/legacy_bejson_104_libraries_polyglot_feed.webp" class="card-img" style="" alt="BEJSON_104 (Libraries_104)" onerror="this.onerror=null;this.src='../../../assets/feed_img_dark.webp';this.parentElement.classList.add('card-default-media','card-overlay-visible')"><div class="card-text-overlay card-text-overlay-fallback"><span class="card-overlay-title">BEJSON_104 (Libraries_104)</span><span class="card-overlay-accent"></span><span class="card-overlay-meta">Projects</span></div></div><div class="card-content"><span class="card-type">PROJECT</span><h3>BEJSON_104 (Libraries_104)</h3><div class="card-meta">2026-11-24</div></div></a></div>
+    <div class="grid"><a href="../../../projects/bejson-105/index.html" class="card"><div class="card-img-container card-theme-dark"><img src="../../../assets/BEJSON_105_Project_Image.jpg" class="card-img" style="" alt="BEJSON_105 (Libraries_105)" onerror="this.onerror=null;this.src='../../../assets/feed_img_dark.webp';this.parentElement.classList.add('card-default-media','card-overlay-visible')"><div class="card-text-overlay card-text-overlay-fallback"><span class="card-overlay-title">BEJSON_105 (Libraries_105)</span><span class="card-overlay-accent"></span><span class="card-overlay-meta">Projects</span></div></div><div class="card-content"><span class="card-type">PROJECT</span><h3>BEJSON_105 (Libraries_105)</h3><div class="card-meta">2026-11-24</div></div></a><a href="../../../projects/bejson-cms/index.html" class="card"><div class="card-img-container card-theme-dark"><img src="../../../assets/bejson_cms_architecture_hero.svg" class="card-img" style="" alt="BEJSON CMS Static Publishing Engine Architecture" onerror="this.onerror=null;this.src='../../../assets/feed_img_dark.webp';this.parentElement.classList.add('card-default-media','card-overlay-visible')"><div class="card-text-overlay card-text-overlay-fallback"><span class="card-overlay-title">BEJSON CMS Static Publishing Engine Architecture</span><span class="card-overlay-accent"></span><span class="card-overlay-meta">Projects</span></div></div><div class="card-content"><span class="card-type">PROJECT</span><h3>BEJSON CMS Static Publishing Engine Architecture</h3><div class="card-meta">2026-12-08</div></div></a><a href="../../../projects/shadow-link-awakening/index.html" class="card"><div class="card-img-container card-theme-dark"><img src="../../../assets/Project_Image.jpg" class="card-img" style="" alt="Shadow Link&#39;s Awakening" onerror="this.onerror=null;this.src='../../../assets/feed_img_dark.webp';this.parentElement.classList.add('card-default-media','card-overlay-visible')"><div class="card-text-overlay card-text-overlay-fallback"><span class="card-overlay-title">Shadow Link&#39;s Awakening</span><span class="card-overlay-accent"></span><span class="card-overlay-meta">Projects</span></div></div><div class="card-content"><span class="card-type">PROJECT</span><h3>Shadow Link&#x27;s Awakening</h3><div class="card-meta">2026-11-24</div></div></a></div>
     
 </article>
         </main>
@@ -1597,7 +1597,7 @@ canvasContainer.addEventListener('touchend', (event) =&gt; {
                 </button>
                 <div class="collapse-content">
                     <ul class="category-list">
-                        <li><a href="../../../apps/index.html">All Applications</a></li><li><a href="../../../apps/bejson-web-editor/BEJSON_Editor_JS.html">BEJSON Web Editor</a></li><li><a href="../../../apps/bejson-benchmark-suite/BEJSON_Interactive_Benchmark_Suite.html">BEJSON Benchmark Suite</a></li><li><a href="../../../apps/sword-slasher--shadow-link-s-awakening/standalone-game.html">Sword Slasher: Shadow Link&#x27;s Awakening</a></li>
+                        <li><a href="../../../apps/index.html">All Applications</a></li><li><a href="../../../apps/bejson-web-editor/BEJSON_Editor_JS.html">BEJSON Web Editor</a></li><li><a href="../../../apps/bejson-benchmark-suite/BEJSON_Interactive_Benchmark_Suite.html">BEJSON Benchmark Suite</a></li><li><a href="../../../apps/sword-slasher--shadow-link-s-awakening/standalone-game.html">Sword Slasher: Shadow Link&#x27;s Awakening</a></li><li><a href="../../../apps/bejson-105-metrics-and-converter-toolkit/index.html">BEJSON 105 Metrics and Converter Toolkit</a></li>
                     </ul>
                 </div>
             </div>
@@ -1608,7 +1608,7 @@ canvasContainer.addEventListener('touchend', (event) =&gt; {
                 </button>
                 <div class="collapse-content">
                     <ul class="category-list">
-                        <li><a href="../../../projects/index.html">All Projects</a></li><li><a href="../../../projects/shadow-link-awakening/index.html">Shadow Link&#x27;s Awakening</a></li><li><a href="../../../projects/bejson-104/index.html">BEJSON_104 (Libraries_104)</a></li><li><a href="../../../projects/bejson-105/index.html">BEJSON_105 (Libraries_105)</a></li>
+                        <li><a href="../../../projects/index.html">All Projects</a></li><li><a href="../../../projects/shadow-link-awakening/index.html">Shadow Link&#x27;s Awakening</a></li><li><a href="../../../projects/bejson-104/index.html">BEJSON_104 (Libraries_104)</a></li><li><a href="../../../projects/bejson-105/index.html">BEJSON_105 (Libraries_105)</a></li><li><a href="../../../projects/bejson-cms/index.html">BEJSON CMS Static Publishing Engine Architecture</a></li>
                     </ul>
                 </div>
             </div>

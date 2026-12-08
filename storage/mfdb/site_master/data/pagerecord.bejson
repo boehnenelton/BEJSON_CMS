@@ -400,6 +400,54 @@
       null,
       "",
       ""
+    ],
+    [
+      "dd928889-ec3f-452f-891a-62c6be132914",
+      "BEJSON 105 Fair Benchmarking Engine Autopsy",
+      "bejson-105-fair-benchmarking-engine-autopsy",
+      "BEJSON",
+      "article",
+      "2026-12-08",
+      null,
+      "Leethaxor69",
+      "bejson_105_metrics_engine_hero.svg",
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      "9ef5701e-76d5-47df-8012-481aa76d602a",
+      "BEJSON and MFDB Flat-File Architecture Benchmarks",
+      "bejson-and-mfdb-flat-file-architecture-benchmarks",
+      "BEJSON",
+      "article",
+      "2026-12-08",
+      null,
+      "Leethaxor69",
+      "bejson_mfdb_flatfile_benchmarks_hero.svg",
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      "9d55dfb4-91cd-4018-bb31-1a5dd97f348e",
+      "BEJSON CMS Static Publishing Engine Architecture",
+      "bejson-cms",
+      "Projects",
+      "project",
+      "2026-12-08",
+      null,
+      "Leethaxor69",
+      "bejson_cms_architecture_hero.svg",
+      null,
+      "",
+      null,
+      "",
+      null
     ]
   ]
 }

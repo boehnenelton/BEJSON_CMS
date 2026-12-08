@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BEJSON 105 to JSON Converter</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <h1>BEJSON 105 to JSON Converter</h1>
+      <span id="status" class="status">Ready</span>
+    </header>
+
+    <section class="source-controls" aria-label="Input Source">
+      <div class="radio-row" role="radiogroup" aria-label="Input Mode">
+        <label class="radio-label">
+          <input type="radio" name="input-mode" value="file" checked>
+          <span>Import File</span>
+        </label>
+        <label class="radio-label">
+          <input type="radio" name="input-mode" value="sample">
+          <span>Sample Datasets</span>
+        </label>
+      </div>
+
+      <div id="view-file" class="input-row">
+        <button id="btn-import" type="button">Choose File</button>
+        <span id="file-label" class="file-label">No file selected</span>
+        <input id="file-input" class="hidden" type="file" accept=".bejson,.json,application/json,text/plain">
+      </div>
+
+      <div id="view-sample" class="input-row hidden">
+        <select id="sample-select" aria-label="Sample Dataset">
+          <option value="inventory105">Inventory 105 (8 rows - Small)</option>
+          <option value="telemetry105">Telemetry 105 (100 rows - Medium)</option>
+          <option value="metrics1000">Telemetry Matrix 105 (1,000 rows - Large)</option>
+          <option value="ledger5000">Enterprise Ledger 105 (5,000 rows - Very Large)</option>
+          <option value="sensor10000">High-Density Sensor Grid 105 (10,000 rows - Ultra)</option>
+          <option value="config105a">Config 105a (Headers)</option>
+          <option value="multi105db">Multi-Entity 105db</option>
+        </select>
+        <button id="btn-load-sample" type="button">Load</button>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="Converter Views">
+      <button id="tab-bejson" class="tab active" role="tab" aria-selected="true" data-tab="bejson" type="button">BEJSON Schema</button>
+      <button id="tab-json" class="tab" role="tab" aria-selected="false" data-tab="json" type="button">JSON Converted</button>
+      <button id="tab-metrics" class="tab" role="tab" aria-selected="false" data-tab="metrics" type="button">Metrics</button>
+    </nav>
+
+    <main class="workspace">
+      <!-- Tab 1: BEJSON Schema -->
+      <section id="panel-bejson" class="panel active" role="tabpanel" aria-labelledby="tab-bejson">
+        <textarea id="bejson-box" class="text-box" spellcheck="false" placeholder="Import a BEJSON 105 file, load a sample, or paste schema here..."></textarea>
+        <div class="action-row">
+          <button id="btn-convert" class="btn-accent" type="button">Convert</button>
+          <button id="btn-copy-bejson" type="button">Copy</button>
+          <button id="btn-select-bejson" type="button">Select All</button>
+        </div>
+      </section>
+
+      <!-- Tab 2: JSON Converted -->
+      <section id="panel-json" class="panel" role="tabpanel" aria-labelledby="tab-json">
+        <pre id="json-box" class="text-box" aria-live="polite"></pre>
+        <div class="action-row">
+          <button id="btn-download" class="btn-accent" type="button">Download JSON</button>
+          <button id="btn-copy-json" type="button">Copy</button>
+          <button id="btn-select-json" type="button">Select All</button>
+        </div>
+      </section>
+
+      <!-- Tab 3: Metrics -->
+      <section id="panel-metrics" class="panel" role="tabpanel" aria-labelledby="tab-metrics">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th class="num">BEJSON 105</th>
+                <th class="num">Standard JSON</th>
+                <th class="num">JSON Waste / BEJSON Savings</th>
+              </tr>
+            </thead>
+            <tbody id="metrics-tbody">
+              <tr><td class="empty-cell" colspan="4">Load a BEJSON 105 file and click Convert to view metrics.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="action-row">
+          <button id="btn-export-html" class="btn-accent" type="button">Export HTML Presentation</button>
+          <button id="btn-export-md" class="btn-accent" type="button">Export Markdown</button>
+          <button id="btn-copy-metrics" type="button">Copy Metrics JSON</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="lib/lib_bejson.js"></script>
+  <script src="js/bejson105_translator.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

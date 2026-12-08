@@ -1,3 +1,13 @@
+## [19.3.3] - 2026-12-08 - v31 Tri-Color Callout Remediation (PKG 10)
+- Replaced off-palette callout border colors (`#2563EB`, `#16A34A`, `#7C3AED`, `#D97706`, `#DC2626`) in `resources/styles/dark.css`, `resources/styles/light.css`, and `src/domain/dom_theme_engine.py` with strict tri-color variables (`var(--primary-color, #DE2626)` for `.callout-important`, `.callout-warning`, `.callout-caution`; `var(--text-main)` for `.callout-note`; `var(--text-muted)` for `.callout-tip`).
+- Rebuilt `storage/builds/` via `SiteBuildManager` with `dark.css` and packaged clean `v31.zip`.
+
+## [19.3.2] - 2026-12-08 - v30 Post Theme Normalization & Clean Release Packaging (PKG 9)
+- Converted 4 white-background benchmark chart SVGs (`bejson_105_metrics_wide50_storage_chart.svg`, `bejson_mfdb_5k_storage_chart.svg`, `bejson_mfdb_5k_tokens_chart.svg`, `bejson_mfdb_lookup_speed_chart.svg`) to the canonical dark tri-color palette (`#0C0C10` canvas, `#FFFFFF` text/bars, `#DE2626` accents) across `storage/mfdb/assets/` and `storage/mfdb/assets/svg/`.
+- Normalized the 3 new v29 posts (`9d55dfb4`, `9ef5701e`, `dd928889`): stripped redundant leading `<h1>` tags inside `.bejson-cms-article`, replaced `#000000` chart/CTA borders with `#DE2626` / `var(--primary-color, #DE2626)`, and normalized captions and video wrappers to theme CSS variables (`--text-muted`, `--bg-card`).
+- Normalized 3 legacy posts (`6da9e375`, `a72368ee`, `11a1a1b1`): replaced hardcoded hex colors/borders with canonical CSS variables (`--text-main`, `--text-muted`, `--border-color`, `--code-bg`, `--code-text`) and locked red-background badge text to `#FFFFFF` to prevent black-on-red contrast violations.
+- Rebuilt `storage/builds/` cleanly via `SiteBuildManager` with `dark.css` and excluded `.git/` and `.wrangler/` from the release archive.
+
 ## [19.3.1] - 2026-12-08 - BKS-1 V103 Writing, Job & AI Writing Call Compliance (PKG 7)
 - Replaced all 10 `src/lib/lib_bejson_Writing_bks_*.py` modules with the BKS-1 V103 (kit 1.1.6) compliant set from `libraries_104` v5.7.4.
 - Installed the 4 BKS-1 compliant `src/lib/lib_bejson_Job_*.py` modules (`bejson_errors` 1.0.0, `job_core` 1.0.2, `job_validator` 1.0.0, `job_runner` 1.0.1) and `src/lib/lib_bejson_AI_ai_writing_call.py` (1.0.0).

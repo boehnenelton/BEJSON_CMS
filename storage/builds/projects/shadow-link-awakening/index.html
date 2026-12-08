@@ -48,13 +48,13 @@
                         <li class="nav-dropdown">
                             <a href="#" onclick="return toggleNavDropdown(this, event);">Applications <span class="chevron">▼</span></a>
                             <ul class="dropdown-content">
-                                <li><a href="../../apps/index.html">All Applications</a></li><li><a href="../../apps/bejson-web-editor/BEJSON_Editor_JS.html">BEJSON Web Editor</a></li><li><a href="../../apps/bejson-benchmark-suite/BEJSON_Interactive_Benchmark_Suite.html">BEJSON Benchmark Suite</a></li><li><a href="../../apps/sword-slasher--shadow-link-s-awakening/standalone-game.html">Sword Slasher: Shadow Link&#x27;s Awakening</a></li>
+                                <li><a href="../../apps/index.html">All Applications</a></li><li><a href="../../apps/bejson-web-editor/BEJSON_Editor_JS.html">BEJSON Web Editor</a></li><li><a href="../../apps/bejson-benchmark-suite/BEJSON_Interactive_Benchmark_Suite.html">BEJSON Benchmark Suite</a></li><li><a href="../../apps/sword-slasher--shadow-link-s-awakening/standalone-game.html">Sword Slasher: Shadow Link&#x27;s Awakening</a></li><li><a href="../../apps/bejson-105-metrics-and-converter-toolkit/index.html">BEJSON 105 Metrics and Converter Toolkit</a></li>
                             </ul>
                         </li>
                         <li class="nav-dropdown">
                             <a href="#" onclick="return toggleNavDropdown(this, event);">Projects <span class="chevron">▼</span></a>
                             <ul class="dropdown-content">
-                                <li><a href="../../projects/index.html">All Projects</a></li><li><a href="../../projects/shadow-link-awakening/index.html">Shadow Link&#x27;s Awakening</a></li><li><a href="../../projects/bejson-104/index.html">BEJSON_104 (Libraries_104)</a></li><li><a href="../../projects/bejson-105/index.html">BEJSON_105 (Libraries_105)</a></li>
+                                <li><a href="../../projects/index.html">All Projects</a></li><li><a href="../../projects/shadow-link-awakening/index.html">Shadow Link&#x27;s Awakening</a></li><li><a href="../../projects/bejson-104/index.html">BEJSON_104 (Libraries_104)</a></li><li><a href="../../projects/bejson-105/index.html">BEJSON_105 (Libraries_105)</a></li><li><a href="../../projects/bejson-cms/index.html">BEJSON CMS Static Publishing Engine Architecture</a></li>
                             </ul>
                         </li>
                         <li><a href='../../page/bejson/bejson-mfdb-crash-course-23/index.html'>Crash Course 23</a></li><li><a href='../../page/projects/github/index.html'>GitHub</a></li>
@@ -201,7 +201,7 @@
 <p>
   Given Shadow Link's continuous position $(X, Y)$ within the 16-bit world space $[0, 4095] 	imes [0, 4095]$, the engine executes the following fast bit-shift and bitwise masking routines:
 </p>
-<pre style="background:#111111;color:#F0F0F0;padding:16px;border-radius:4px;overflow-x:auto;font-size:0.84rem;line-height:1.5;"><code>// 1. Global Metatile Coordinates (16x16 px cells)
+<pre style="background:var(--code-bg, #0A0A0A);color:var(--code-text, #E0E0E0);padding:16px;border-radius:4px;overflow-x:auto;font-size:0.84rem;line-height:1.5;"><code>// 1. Global Metatile Coordinates (16x16 px cells)
 const tile_x = X &gt;&gt; 4;
 const tile_y = Y &gt;&gt; 4;
 
@@ -236,7 +236,7 @@ const cell_idx = (local_ty &lt;&lt; 5) | local_tx;  // Range: 0..1023 (32x32 arr
 <p>
   When Shadow Link traverses within a linked region, the camera smoothly tracks the player without edge stutter. The camera clamp boundaries are computed dynamically based on the root sector's coordinates:
 </p>
-<pre style="background:#111111;color:#F0F0F0;padding:16px;border-radius:4px;overflow-x:auto;font-size:0.84rem;line-height:1.5;"><code>const root_col = sec_root_sector_id &amp; 0x07;
+<pre style="background:var(--code-bg, #0A0A0A);color:var(--code-text, #E0E0E0);padding:16px;border-radius:4px;overflow-x:auto;font-size:0.84rem;line-height:1.5;"><code>const root_col = sec_root_sector_id &amp; 0x07;
 const root_row = (sec_root_sector_id &gt;&gt; 3) &amp; 0x07;
 
 const region_min_x = root_col * 512;
@@ -285,7 +285,7 @@ camera_y = Math.max(region_min_y, Math.min(player_y - Vh / 2, region_max_y - Vh)
 <ul>
 <li><strong>Supertile 0x00 — Shadow Cave</strong>: Dedicated exclusively to Shadow Link's starting sanctuary and campaign headquarters. Supertiles <code>0x01</code> through <code>0xFF</code> remain empty slots ready for future multi-floor labyrinths.</li>
 <li><strong>4-Quadrant Internal Subdivision</strong>: Every $512 	imes 512	ext{ px}$ supertile can be partitioned into four $256 	imes 256	ext{ px}$ quadrants (<code>NW = 0</code>, <code>NE = 1</code>, <code>SW = 2</code>, <code>SE = 3</code>) resolved via:
-    <code style="background:#222;color:#FFF;padding:2px 6px;border-radius:3px;">quadrant_id = ((local_y &gt;&gt; 8) &lt;&lt; 1) | (local_x &gt;&gt; 8)</code>.
+    <code style="background:var(--code-bg, #0A0A0A);color:var(--code-text, #E0E0E0);padding:2px 6px;border-radius:3px;">quadrant_id = ((local_y &gt;&gt; 8) &lt;&lt; 1) | (local_x &gt;&gt; 8)</code>.
   </li>
 <li><strong>Quadrant Layout Topologies</strong>:
     <ul>
@@ -306,7 +306,7 @@ camera_y = Math.max(region_min_y, Math.min(player_y - Vh / 2, region_max_y - Vh)
 <p>
   Isolated single-exit interiors (cottages, fairy shrines, item vaults) are held in a secondary index of 40 standalone rooms (<code>0x100</code> to <code>0x127</code>). Whenever Shadow Link steps across an interior threshold, the engine caches his exact exit point:
 </p>
-<pre style="background:#111111;color:#F0F0F0;padding:16px;border-radius:4px;overflow-x:auto;font-size:0.84rem;line-height:1.5;"><code>overworldReturnAnchor = {
+<pre style="background:var(--code-bg, #0A0A0A);color:var(--code-text, #E0E0E0);padding:16px;border-radius:4px;overflow-x:auto;font-size:0.84rem;line-height:1.5;"><code>overworldReturnAnchor = {
   realmId:  activeRealmId,
   sectorId: activeSectorId,
   worldX:   playerWorldX,
@@ -341,7 +341,7 @@ camera_y = Math.max(region_min_y, Math.min(player_y - Vh / 2, region_max_y - Vh)
 <ul>
 <li><strong>TileMutationBuffer</strong>:
     When Shadow Link slashes a bush, lifts a jar, or bombs a cracked cavern wall, modifying the immutable BEJSON file would corrupt disk assets. Instead, all dynamic alterations are recorded in an in-memory $O(1)$ lookup table:
-    <code style="background:#222;color:#FFF;padding:2px 6px;border-radius:3px;">Map&lt;cell_idx, replacement_tile_id&gt;</code>.
+    <code style="background:var(--code-bg, #0A0A0A);color:var(--code-text, #E0E0E0);padding:2px 6px;border-radius:3px;">Map&lt;cell_idx, replacement_tile_id&gt;</code>.
     The collision bitmask is immediately zeroed in RAM, enabling real-time environmental destruction without persistent file churn.
   </li>
 <li><strong>RoomPersistenceFlags (Uint32Array[320])</strong>:
@@ -424,7 +424,7 @@ camera_y = Math.max(region_min_y, Math.min(player_y - Vh / 2, region_max_y - Vh)
 <h3>Outdoors Projection — Overworld 8×8 Field Map</h3>
 <ul>
 <li><strong>Downscaled Virtual Canvas</strong>: Projects the complete $4096 	imes 4096	ext{ px}$ overworld onto a $1024 	imes 1024	ext{ px}$ buffer using clean 1:4 coordinate downscaling:
-    <code style="background:#222;color:#FFF;padding:2px 6px;border-radius:3px;">map_x = world_x &gt;&gt; 2</code>, <code style="background:#222;color:#FFF;padding:2px 6px;border-radius:3px;">map_y = world_y &gt;&gt; 2</code>.
+    <code style="background:var(--code-bg, #0A0A0A);color:var(--code-text, #E0E0E0);padding:2px 6px;border-radius:3px;">map_x = world_x &gt;&gt; 2</code>, <code style="background:var(--code-bg, #0A0A0A);color:var(--code-text, #E0E0E0);padding:2px 6px;border-radius:3px;">map_y = world_y &gt;&gt; 2</code>.
   </li>
 <li><strong>8×8 Sector Grid Display</strong>: Renders all 64 sector rectangles with high-contrast outlines, dynamically color-coding discovered sectors (based on <code>BIT_VISITED</code>) and highlighting <strong>Shadow Cave</strong> at Sector <code>0x1B</code>.</li>
 <li><strong>Player Reticle &amp; Live Heading</strong>: Draws a pulsating scarlet marker at Shadow Link's exact screen-space coordinates $(S_x, S_y)$, indicating current facing orientation.</li>
@@ -460,7 +460,7 @@ camera_y = Math.max(region_min_y, Math.min(player_y - Vh / 2, region_max_y - Vh)
     
     <hr style="border:0; border-top:1px solid #eee; margin:40px 0;">
     <h3 style="margin-bottom:20px; font-weight:800; color:#333;">Related Content</h3>
-    <div class="grid"><a href="../../projects/bejson-105/index.html" class="card"><div class="card-img-container card-theme-dark"><img src="../../assets/BEJSON_105_Project_Image.jpg" class="card-img" style="" alt="BEJSON_105 (Libraries_105)" onerror="this.onerror=null;this.src='../../assets/feed_img_dark.webp';this.parentElement.classList.add('card-default-media','card-overlay-visible')"><div class="card-text-overlay card-text-overlay-fallback"><span class="card-overlay-title">BEJSON_105 (Libraries_105)</span><span class="card-overlay-accent"></span><span class="card-overlay-meta">Projects</span></div></div><div class="card-content"><span class="card-type">PROJECT</span><h3>BEJSON_105 (Libraries_105)</h3><div class="card-meta">2026-11-24</div></div></a><a href="../../projects/bejson-104/index.html" class="card"><div class="card-img-container card-theme-dark"><img src="../../assets/legacy_bejson_104_libraries_polyglot_feed.webp" class="card-img" style="" alt="BEJSON_104 (Libraries_104)" onerror="this.onerror=null;this.src='../../assets/feed_img_dark.webp';this.parentElement.classList.add('card-default-media','card-overlay-visible')"><div class="card-text-overlay card-text-overlay-fallback"><span class="card-overlay-title">BEJSON_104 (Libraries_104)</span><span class="card-overlay-accent"></span><span class="card-overlay-meta">Projects</span></div></div><div class="card-content"><span class="card-type">PROJECT</span><h3>BEJSON_104 (Libraries_104)</h3><div class="card-meta">2026-11-24</div></div></a><a href="../../article/projects/designing-2d-action-rpgs-in-bejson-105/index.html" class="card"><div class="card-img-container card-theme-dark"><img src="../../assets/designing_2d_action_rpgs_bejson_105_feed.webp" class="card-img" style="" alt="Designing 2D Action RPGs in BEJSON 105" onerror="this.onerror=null;this.src='../../assets/feed_img_dark.webp';this.parentElement.classList.add('card-default-media','card-overlay-visible')"><div class="card-text-overlay card-text-overlay-fallback"><span class="card-overlay-title">Designing 2D Action RPGs in BEJSON 105</span><span class="card-overlay-accent"></span><span class="card-overlay-meta">Projects</span></div></div><div class="card-content"><span class="card-type">ARTICLE</span><h3>Designing 2D Action RPGs in BEJSON 105</h3><div class="card-meta">2026-11-19</div></div></a></div>
+    <div class="grid"><a href="../../page/projects/github/index.html" class="card"><div class="card-img-container card-theme-dark"><img src="../../assets/project_chunker_ecosystem_hero.webp" class="card-img" style="" alt="GitHub Ecosystem and Open Source Architecture" onerror="this.onerror=null;this.src='../../assets/feed_img_dark.webp';this.parentElement.classList.add('card-default-media','card-overlay-visible')"><div class="card-text-overlay card-text-overlay-fallback"><span class="card-overlay-title">GitHub Ecosystem and Open Source Architecture</span><span class="card-overlay-accent"></span><span class="card-overlay-meta">Projects</span></div></div><div class="card-content"><span class="card-type">PAGE</span><h3>GitHub Ecosystem and Open Source Architecture</h3><div class="card-meta">2026-11-10</div></div></a><a href="../../projects/bejson-104/index.html" class="card"><div class="card-img-container card-theme-dark"><img src="../../assets/legacy_bejson_104_libraries_polyglot_feed.webp" class="card-img" style="" alt="BEJSON_104 (Libraries_104)" onerror="this.onerror=null;this.src='../../assets/feed_img_dark.webp';this.parentElement.classList.add('card-default-media','card-overlay-visible')"><div class="card-text-overlay card-text-overlay-fallback"><span class="card-overlay-title">BEJSON_104 (Libraries_104)</span><span class="card-overlay-accent"></span><span class="card-overlay-meta">Projects</span></div></div><div class="card-content"><span class="card-type">PROJECT</span><h3>BEJSON_104 (Libraries_104)</h3><div class="card-meta">2026-11-24</div></div></a><a href="../../blog/projects/zero-sql-zero-orm-zero-saas-inside-the-bejson-cms-flat-file-engine/index.html" class="card"><div class="card-img-container card-theme-dark"><img src="../../assets/bejson_cms_engine_architecture_hero.webp" class="card-img" style="" alt="The Zero-SQL BEJSON CMS Architecture" onerror="this.onerror=null;this.src='../../assets/feed_img_dark.webp';this.parentElement.classList.add('card-default-media','card-overlay-visible')"><div class="card-text-overlay card-text-overlay-fallback"><span class="card-overlay-title">The Zero-SQL BEJSON CMS Architecture</span><span class="card-overlay-accent"></span><span class="card-overlay-meta">Projects</span></div></div><div class="card-content"><span class="card-type">BLOG</span><h3>The Zero-SQL BEJSON CMS Architecture</h3><div class="card-meta">2026-11-07 05:06:44</div></div></a></div>
     
 </article>
         </main>
@@ -482,7 +482,7 @@ camera_y = Math.max(region_min_y, Math.min(player_y - Vh / 2, region_max_y - Vh)
                 </button>
                 <div class="collapse-content">
                     <ul class="category-list">
-                        <li><a href="../../apps/index.html">All Applications</a></li><li><a href="../../apps/bejson-web-editor/BEJSON_Editor_JS.html">BEJSON Web Editor</a></li><li><a href="../../apps/bejson-benchmark-suite/BEJSON_Interactive_Benchmark_Suite.html">BEJSON Benchmark Suite</a></li><li><a href="../../apps/sword-slasher--shadow-link-s-awakening/standalone-game.html">Sword Slasher: Shadow Link&#x27;s Awakening</a></li>
+                        <li><a href="../../apps/index.html">All Applications</a></li><li><a href="../../apps/bejson-web-editor/BEJSON_Editor_JS.html">BEJSON Web Editor</a></li><li><a href="../../apps/bejson-benchmark-suite/BEJSON_Interactive_Benchmark_Suite.html">BEJSON Benchmark Suite</a></li><li><a href="../../apps/sword-slasher--shadow-link-s-awakening/standalone-game.html">Sword Slasher: Shadow Link&#x27;s Awakening</a></li><li><a href="../../apps/bejson-105-metrics-and-converter-toolkit/index.html">BEJSON 105 Metrics and Converter Toolkit</a></li>
                     </ul>
                 </div>
             </div>
@@ -493,7 +493,7 @@ camera_y = Math.max(region_min_y, Math.min(player_y - Vh / 2, region_max_y - Vh)
                 </button>
                 <div class="collapse-content">
                     <ul class="category-list">
-                        <li><a href="../../projects/index.html">All Projects</a></li><li><a href="../../projects/shadow-link-awakening/index.html">Shadow Link&#x27;s Awakening</a></li><li><a href="../../projects/bejson-104/index.html">BEJSON_104 (Libraries_104)</a></li><li><a href="../../projects/bejson-105/index.html">BEJSON_105 (Libraries_105)</a></li>
+                        <li><a href="../../projects/index.html">All Projects</a></li><li><a href="../../projects/shadow-link-awakening/index.html">Shadow Link&#x27;s Awakening</a></li><li><a href="../../projects/bejson-104/index.html">BEJSON_104 (Libraries_104)</a></li><li><a href="../../projects/bejson-105/index.html">BEJSON_105 (Libraries_105)</a></li><li><a href="../../projects/bejson-cms/index.html">BEJSON CMS Static Publishing Engine Architecture</a></li>
                     </ul>
                 </div>
             </div>

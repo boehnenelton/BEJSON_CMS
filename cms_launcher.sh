@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Domains: [global, bash, data_bejson, branding, libraries_104]
 # ==============================================================================
 # BEJSON CMS: MODULAR LAUNCHER
 # PURPOSE: Ensure only ONE service runs at a time for maximum RAM efficiency.

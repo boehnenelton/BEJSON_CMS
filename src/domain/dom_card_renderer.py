@@ -1,3 +1,4 @@
+# Domains: [global, python, data_bejson, branding, libraries_104]
 """
 Tier 3 Domain Engine: Deterministic Feed Cards, Dynamic Light/Dark Default
 Overlay Media, Navigation Bars, Sidebar, Excerpts, Ads, Related Blocks, and

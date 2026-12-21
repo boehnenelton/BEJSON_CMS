@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Domains: [global, python, data_bejson, branding, libraries_104]
 """
 SCRIPT_NAME:    BEJSON_CMS_PageEditor
 SCRIPT_VERSION: 16.3

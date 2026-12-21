@@ -1,4 +1,5 @@
 # Intro to BEJSON and MFDB Part 1
+- **Domains**: `[global, document, data_bejson, branding, libraries_104]`
 
 ## Foundations, Context & Problem Statement
 

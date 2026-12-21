@@ -1,3 +1,4 @@
+# Domains: [global, python, data_bejson, branding, libraries_104]
 """
 Tier 2 Infrastructure: Single Canonical Source of Truth for ALL BEJSON_CMS Paths
 and Default Media Constants.

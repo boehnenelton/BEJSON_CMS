@@ -1,3 +1,4 @@
+# Domains: [global, python, data_bejson, branding, libraries_104]
 """
 File:            src/web/BEJSON_CMS_FileBrowser.py
 Library:         BEJSON_CMS_FileBrowser

@@ -1,4 +1,5 @@
 # BEJSON_CMS
+- **Domains**: `[global, document, data_bejson, branding, libraries_104]`
 
 [![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/License-PolyForm_Noncommercial_1.0.0-black.svg)](./LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-red.svg)](https://www.python.org/)

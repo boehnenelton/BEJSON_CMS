@@ -1,3 +1,4 @@
+# Domains: [global, python, data_bejson, branding, libraries_104]
 """
 Tier 4 Application Service: Media Pipeline (Upload Queue Worker, Chunked SHA-256
 Deduplication, PIL Thumbnailing, Asset CRUD, ExternalMedia CRUD).

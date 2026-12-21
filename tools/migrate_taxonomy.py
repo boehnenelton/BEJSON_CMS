@@ -1,3 +1,4 @@
+# Domains: [global, python, data_bejson, branding, libraries_104]
 """
 Script:        migrate_taxonomy.py
 Description:   Renames entity fields in live BEJSON data files to canonical

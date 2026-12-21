@@ -1,3 +1,4 @@
+# Domains: [global, python, data_bejson, branding, libraries_104]
 """
 Tier 3 Domain Engine: BEJSON 104a Schema Blueprint Cache & Anti-Regression Guard.
 

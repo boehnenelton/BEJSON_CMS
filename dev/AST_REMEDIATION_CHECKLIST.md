@@ -1,4 +1,5 @@
 # BEJSON_CMS Ground-Up AST Remediation Checklist
+- **Domains**: `[global, document, data_bejson, branding, libraries_104]`
 
 **Audit Target:** `BEJSON_CMS` (v19.0.1 → v19.1.0)
 **Baseline AST Score:** 64 / 100

@@ -1,4 +1,5 @@
 # AI Agentic Loops
+- **Domains**: `[global, document, data_bejson, branding, libraries_104]`
 
 ## Core Architecture, Schema & Structural Invariants
 

@@ -1,3 +1,4 @@
+# Domains: [global, python, data_bejson, branding, libraries_104]
 """
 Tier 3 Domain Engine: SEO Sitemap, Robots.txt, Web Manifest, OpenGraph & JSON-LD Generator.
 

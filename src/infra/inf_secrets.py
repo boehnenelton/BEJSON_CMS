@@ -1,3 +1,4 @@
+# Domains: [global, python, data_bejson, branding, libraries_104]
 """
 Tier 2 Infrastructure: Unified Secrets Adapter (`ENV:` / `secureenv_file.json`).
 

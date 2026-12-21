@@ -1,3 +1,4 @@
+# Domains: [global, python, data_bejson, branding, libraries_104]
 # Technical Note: Unified primary Flask admin shell hosting Dashboard, Publisher (/publish), Content, Media, GitHub, FileBrowser, and System blueprints.
 """
 Library:         BEJSON_CMS_Admin

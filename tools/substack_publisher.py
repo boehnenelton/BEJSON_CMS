@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Domains: [global, python, data_bejson, branding, libraries_104]
 """
 # ==============================================================================
 # Tool:        substack_publisher.py

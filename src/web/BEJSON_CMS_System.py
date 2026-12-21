@@ -1,3 +1,4 @@
+# Domains: [global, python, data_bejson, branding, libraries_104]
 """
 Library:         BEJSON_CMS_System (Backward-Compatibility Shim)
 Family:          BEJSON_CMS

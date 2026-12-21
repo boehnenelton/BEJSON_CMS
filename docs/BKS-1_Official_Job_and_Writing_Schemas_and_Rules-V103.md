@@ -1,3 +1,4 @@
+- **Domains**: `[global, document, data_bejson, branding, libraries_104]`
 ---
 Name: BKS-1_Official_Job_and_Writing_Schemas_and_Rules-V103.md
 Description: The official reference card for the BEJSON job schema (JobMaker plan), the writing schema (Book Document and BookType) and the rules that bind them, including the publish rules added after the CMS audit.

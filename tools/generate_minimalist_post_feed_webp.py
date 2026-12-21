@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Domains: [global, python, data_bejson, branding, libraries_104]
 # ==============================================================================
 # Script Name: generate_minimalist_post_feed_webp.py
 # Description: Batch generate minimalist, lightweight 840x420 WebP post feed graphics

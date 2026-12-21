@@ -1,3 +1,4 @@
+# Domains: [global, python, data_bejson, branding, libraries_104]
 """
 Tier 5 Web Blueprint: Unified Publisher UI (`/publish/*`).
 

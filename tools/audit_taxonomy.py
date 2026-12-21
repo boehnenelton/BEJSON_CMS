@@ -1,3 +1,4 @@
+# Domains: [global, python, data_bejson, branding, libraries_104]
 """
 Script:        audit_taxonomy.py
 Description:   Dry-run field audit — reads all live entity BEJSON files and

@@ -1,3 +1,4 @@
+# Domains: [global, python, data_bejson, branding, libraries_104]
 """
 Tier 4 Application Service: Managed Local HTTP Preview Server Lifecycle.
 

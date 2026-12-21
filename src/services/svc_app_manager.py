@@ -1,3 +1,4 @@
+# Domains: [global, python, data_bejson, branding, libraries_104]
 """
 Tier 4 Application Service: Standalone Apps Manager (ZIP Scan, Slip-Safe
 Extraction, Entry File Detection, and StandaloneApp CRUD).

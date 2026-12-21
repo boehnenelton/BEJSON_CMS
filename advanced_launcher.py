@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Domains: [global, python, data_bejson, branding, libraries_104]
 """
 Name:            advanced_launcher.py
 Family:          BEJSON_CMS

@@ -1,4 +1,5 @@
 # Test Coverage and Quality Audit (Deep Audit)
+- **Domains**: `[global, document, data_bejson, branding, libraries_104]`
 
 - **Repository / Root Path**: `BEJSON_CMS`
 - **Target Scope**: All production modules under `src/{infra,domain,services,web}` + `src/cms-manage.py` mapped against `tests/` (16 test files, 154+ test functions)

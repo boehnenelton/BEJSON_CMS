@@ -1,4 +1,5 @@
 # Plan: `news` Post Type & Editorial Homepage Skeleton (`Home_News_Skeleton.html`)
+- **Domains**: `[global, document, data_bejson, branding, libraries_104]`
 
 **Target System:** `BEJSON_CMS` (v19.2.x / Unified Admin & 6-Tier Architecture)  
 **Date:** 2026-12-06  

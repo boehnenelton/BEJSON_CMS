@@ -1,3 +1,4 @@
+- **Domains**: `[global, document, data_bejson, branding, libraries_104]`
 ## [19.3.0] - 2026-12-06 — `news` Post Type & Editorial Homepage Skeleton (`Home_News_Skeleton.html`)
 - Added `news` (bulletin) post type across `dom_page_renderers.py`, `dom_card_renderer.py` (`Home / News / <Category> / <Title>` breadcrumbs), `svc_site_builder.py`, and `bp_pages.py`.
 - Created `Home_News_Skeleton.html` (and `SkeletonBuilder.build_home_news_skeleton()`):

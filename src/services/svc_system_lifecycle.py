@@ -1,3 +1,4 @@
+# Domains: [global, python, data_bejson, branding, libraries_104]
 """
 Tier 4 Application Service: System Lifecycle, Schema Migration, Seeding,
 Exports, and Authoritative Factory Reset.

@@ -1,3 +1,4 @@
+# Domains: [global, python, data_bejson, branding, libraries_104]
 """
 Tier 2 Infrastructure: Thread-Safe MFDB Database Context & Write Mutex.
 

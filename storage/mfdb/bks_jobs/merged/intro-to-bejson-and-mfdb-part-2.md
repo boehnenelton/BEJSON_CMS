@@ -1,4 +1,5 @@
 # Intro to BEJSON and MFDB Part 2
+- **Domains**: `[global, document, data_bejson, branding, libraries_104]`
 
 *Eliminating AI Hallucinations and ORM Latency via Positional Memory Arrays and Cryptographic Integrity*
 

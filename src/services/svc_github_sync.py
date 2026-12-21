@@ -1,3 +1,4 @@
+# Domains: [global, python, data_bejson, branding, libraries_104]
 """
 Tier 4 Application Service: GitHub Hub Sync, Connectivity Probe, BEJSON 104a
 Stats Cache, and Repo-to-Project Importer.

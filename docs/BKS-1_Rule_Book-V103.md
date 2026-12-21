@@ -1,3 +1,4 @@
+- **Domains**: `[global, document, data_bejson, branding, libraries_104]`
 ---
 Name: BKS-1_Rule_Book-V103.md
 Description: The rules only: job, value, write, gate, BookType, render, publish, conformance and error codes of BKS-1, numbered and exact. Schemas are in BKS-1_Official_Job_and_Writing_Schemas_and_Rules-V103.md.

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Domains: [global, python, data_bejson, branding, libraries_104]
 # Technical Note: Process lifecycle manager for CMS Flask admin/publisher services (start/stop/status via PID tracking).
 """
 Name:           server_manager.py

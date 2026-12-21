@@ -1,3 +1,4 @@
+- **Domains**: `[global, document, data_bejson, branding, libraries_104]`
 ## [19.3.3] - 2026-12-08 - v31 Tri-Color Callout Remediation (PKG 10)
 - Replaced off-palette callout border colors (`#2563EB`, `#16A34A`, `#7C3AED`, `#D97706`, `#DC2626`) in `resources/styles/dark.css`, `resources/styles/light.css`, and `src/domain/dom_theme_engine.py` with strict tri-color variables (`var(--primary-color, #DE2626)` for `.callout-important`, `.callout-warning`, `.callout-caution`; `var(--text-main)` for `.callout-note`; `var(--text-muted)` for `.callout-tip`).
 - Rebuilt `storage/builds/` via `SiteBuildManager` with `dark.css` and packaged clean `v31.zip`.

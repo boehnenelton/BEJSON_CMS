@@ -1,3 +1,4 @@
+# Domains: [global, python, data_bejson, branding, libraries_104]
 """
 Tier 4 Application Service: Content Manager (Atomic 2-part PageRecord + pages_db
 CRUD, Duplicate, Delete, ProjectMeta, Categories, External Links, Authors).

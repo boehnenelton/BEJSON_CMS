@@ -1,3 +1,4 @@
+# Domains: [global, python, data_bejson, branding, libraries_104]
 """
 Tier 3 Domain Engine: Skeleton Builder, Slot Discovery, Tag Interpolation, and
 Home Bulletin Compiler.

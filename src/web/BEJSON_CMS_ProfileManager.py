@@ -1,3 +1,4 @@
+# Domains: [global, python, data_bejson, branding, libraries_104]
 # Technical Note: Admin blueprint for managing AI author personas and BEJSON 104 AI_Profile records.
 """
 SCRIPT_NAME:    BEJSON_CMS_ProfileManager

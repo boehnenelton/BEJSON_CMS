@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BEJSON 105 Core Four-Language Parity Guide | boehnenelton2024</title>
+    <meta name="description" content="Subtitle: Stop importing 80MB of npm trash: how Python, JS, TypeScript, and Bash share one zero-dependency Integrity Era Core—and where the language gaps actually bite. Author: Leethaxor69 Repository: https://github.com/boehnenelton/BEJSON_CMS Core...">
+    <meta name="author" content="Leethaxor69">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://boehnenelton2024.pages.dev/article/bejson/bejson-105-core-four-language-parity-guide/index.html">
+    <link rel="icon" href="../../../favicon.ico" sizes="32x32">
+    <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+    <link rel="manifest" href="../../../site.webmanifest">
+    <meta property="og:site_name" content="boehnenelton2024">
+    <meta property="og:title" content="BEJSON 105 Core Four-Language Parity Guide">
+    <meta property="og:description" content="Subtitle: Stop importing 80MB of npm trash: how Python, JS, TypeScript, and Bash share one zero-dependency Integrity Era Core—and where the language gaps actually bite. Author: Leethaxor69 Repository: https://github.com/boehnenelton/BEJSON_CMS Core...">
+    <meta property="og:image" content="https://boehnenelton2024.pages.dev/assets/og/default_og_dark.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:alt" content="BEJSON 105 Core Four-Language Parity Guide — boehnenelton2024">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://boehnenelton2024.pages.dev/article/bejson/bejson-105-core-four-language-parity-guide/index.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="BEJSON 105 Core Four-Language Parity Guide">
+    <meta name="twitter:description" content="Subtitle: Stop importing 80MB of npm trash: how Python, JS, TypeScript, and Bash share one zero-dependency Integrity Era Core—and where the language gaps actually bite. Author: Leethaxor69 Repository: https://github.com/boehnenelton/BEJSON_CMS Core...">
+    <meta name="twitter:image" content="https://boehnenelton2024.pages.dev/assets/og/default_og_dark.png">
+    <meta name="twitter:image:alt" content="BEJSON 105 Core Four-Language Parity Guide — boehnenelton2024">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "BEJSON 105 Core Four-Language Parity Guide", "description": "Subtitle: Stop importing 80MB of npm trash: how Python, JS, TypeScript, and Bash share one zero-dependency Integrity Era Core—and where the language gaps actually bite. Author: Leethaxor69 Repository: https://github.com/boehnenelton/BEJSON_CMS Core...", "url": "https://boehnenelton2024.pages.dev/article/bejson/bejson-105-core-four-language-parity-guide/index.html", "image": ["https://boehnenelton2024.pages.dev/assets/og/default_og_dark.png", "https://boehnenelton2024.pages.dev/assets/rich/default_rich_16x9.jpg", "https://boehnenelton2024.pages.dev/assets/rich/default_rich_4x3.jpg", "https://boehnenelton2024.pages.dev/assets/rich/default_rich_1x1.jpg"]}</script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Source+Code+Pro&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="nav-wrap">
+                <a href="../../../index.html" class="logo">boehnenelton2024</a>
+                <nav>
+                    <ul class="nav-menu" id="main-nav">
+                        <li><a href="../../../index.html">Home</a></li>
+                        <li class="nav-dropdown">
+                            <a href="#" onclick="return toggleNavDropdown(this, event);">Categories <span class="chevron">▼</span></a>
+                            <ul class="dropdown-content">
+                                <li><a href="../../../category/uncategorized/index.html">Uncategorized</a></li><li><a href="../../../category/bejson/index.html">BEJSON</a></li><li><a href="../../../category/projects/index.html">Projects</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-dropdown">
+                            <a href="#" onclick="return toggleNavDropdown(this, event);">Applications <span class="chevron">▼</span></a>
+                            <ul class="dropdown-content">
+                                <li><a href="../../../apps/index.html">All Applications</a></li><li><a href="../../../apps/bejson-web-editor/BEJSON_Editor_JS.html">BEJSON Web Editor</a></li><li><a href="../../../apps/bejson-benchmark-suite/BEJSON_Interactive_Benchmark_Suite.html">BEJSON Benchmark Suite</a></li><li><a href="../../../apps/sword-slasher--shadow-link-s-awakening/standalone-game.html">Sword Slasher: Shadow Link&#x27;s Awakening</a></li><li><a href="../../../apps/bejson-105-metrics-and-converter-toolkit/index.html">BEJSON 105 Metrics and Converter Toolkit</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-dropdown">
+                            <a href="#" onclick="return toggleNavDropdown(this, event);">Projects <span class="chevron">▼</span></a>
+                            <ul class="dropdown-content">
+                                <li><a href="../../../projects/index.html">All Projects</a></li><li><a href="../../../projects/shadow-link-awakening/index.html">Shadow Link&#x27;s Awakening</a></li><li><a href="../../../projects/bejson-104/index.html">BEJSON_104 (Libraries_104)</a></li><li><a href="../../../projects/bejson-105/index.html">BEJSON_105 (Libraries_105)</a></li><li><a href="../../../projects/bejson-cms/index.html">BEJSON CMS Static Publishing Engine Architecture</a></li>
+                            </ul>
+                        </li>
+                        <li><a href='../../../page/bejson/bejson-mfdb-crash-course-23/index.html'>Crash Course 23</a></li><li><a href='../../../page/projects/github/index.html'>GitHub</a></li>
+                    </ul>
+                </nav>
+                <button class="mobile-menu-toggle" onclick="toggleMenu()">&#9776;</button>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container main-layout">
+        <main class="main-content">
+            <nav class="site-breadcrumbs" aria-label="Breadcrumb"><a href="../../../index.html" class="crumb-link">Home</a><span class="crumb-sep" aria-hidden="true">/</span><a href="../../../index.html" class="crumb-link">Posts</a><span class="crumb-sep" aria-hidden="true">/</span><a href="../../../category/bejson/index.html" class="crumb-link">BEJSON</a><span class="crumb-sep" aria-hidden="true">/</span><span class="crumb-current" aria-current="page">BEJSON 105 Core Four-Language Parity Guide</span></nav>
+            <article>
+    <header class="article-header">
+        <div class="article-meta">BEJSON &bull; 2026-12-13 • Leethaxor69</div>
+        <h1 class="article-title">BEJSON 105 Core Four-Language Parity Guide</h1>
+    </header>
+    <img src="../../../assets/bejson_105_integrity_era_hero.svg" class="article-featured-image">
+    
+    <div class="article-body"><article class="bejson-cms-article">
+<p><strong>Subtitle:</strong> <em>Stop importing 80MB of npm trash: how Python, JS, TypeScript, and Bash share one zero-dependency Integrity Era Core—and where the language gaps actually bite.</em></p>
+<ul>
+<li><strong>Author:</strong> Leethaxor69</li>
+<li><strong>Repository:</strong> https://github.com/boehnenelton/BEJSON_CMS</li>
+<li><strong>Core Ecosystem:</strong> <code>libraries_105</code> (<code>Release_Version: 320</code>, <code>AGENTS.MD</code> <code>VERSION = 10101</code>)</li>
+<li><strong>Attribution:</strong> Elton Boehnen · boehnenelton2024@gmail.com · boehnenelton2024.pages.dev · github.com/boehnenelton</li>
+<li><strong>License:</strong> PolyForm-Noncommercial-1.0.0</li>
+</ul>
+<hr>
+<h2 id="chapter-1-release-320-architecture-105sf-in-104db-quarantined">Chapter 1: Release 320 Architecture — <code>105SF</code> In, <code>104db</code> Quarantined</h2>
+<p>Per my last message, if your engineering team is still mixing legacy <code>104db</code> multi-entity tables into the Integrity Era Core path, escalate that ticket immediately because you are running deprecated trash in production. With <code>Release_Version: 320</code> in <code>/storage/emulated/0/Admin/Libraries/libraries_105</code>, Elton Boehnen drew a hard architectural boundary across all four runtimes (<code>Lib_PY</code>, <code>Lib_JS</code>, <code>Lib_TS</code>, <code>Lib_SH</code>). Most corporate teams would have left three incompatible schema eras tangled inside one 4,000-line god-module and called it "backwards compatibility." Here, the legacy path was cleanly severed, quarantined, and documented.</p>
+<p>Let's look at the actual ground truth inside <code>Lib_PY/Core/__init__.py</code> (<code>Version: 3.1.0</code>, <code>Release_Version: 320</code>, <code>Date: 2026-12-06</code>). The official Core family supports three Integrity Era document formats plus the MFDB v1.40 multi-file layer:</p>
+<ol>
+<li>**<code>105</code>** — Single-entity Integrity Era table with an implicit <code>record_uuid</code> (RFC 4122 Version 4 UUID) at column index <code>0</code> of every row in <code>Values</code>, and a unique <code>field_uuid</code> on every field descriptor in <code>Fields</code>.</li>
+<li>**<code>105a</code>** — Single-entity Integrity Era table supporting custom header metadata keys alongside the mandatory <code>105</code> envelope (note: <code>_</code>-prefixed header keys are reserved for runtime metadata and stripped on serialization).</li>
+<li>**<code>105SF</code>** — Single-file multi-entity format holding two or more entity types inside one <code>.105sf.bejson</code> document using the <code>Record_Type_Parent</code> discriminator at column <code>0</code>, <code>record_uuid</code> at column <code>1</code>, and null-padding for non-owning columns. **<code>105SF</code> officially replaces <code>105db</code>** in the Core libraries.</li>
+<li><strong>MFDB v1.40</strong> — Not a single-file format and not <code>104db</code>. It is a multi-file database layer composed of one <code>104a</code> manifest (<code>105a.mfdb.bejson</code>) plus dense entity files linked via <code>Parent_Hierarchy</code>. When packed into a single <code>Chunked-105a</code> transport document, that container is <code>mfdb140</code>.</li>
+</ol>
+<p>Meanwhile, <code>104db</code> (officially deprecated for all new projects) and Nested BEJSON Core were moved out of the primary Core path into dedicated legacy modules across every single language runtime:</p>
+<ul>
+<li><strong>Python:</strong> <code>Lib_PY/Core/lib_bejson_Core_legacy_core.py</code> (<code>v1.0.0</code>, 1,028 lines) + <code>Lib_PY/Core/lib_bejson_Core_legacy_validator.py</code> (15,631 B)</li>
+<li><strong>JavaScript:</strong> <code>Lib_JS/Core/lib_bejson_Core_legacy_core.js</code> (32,553 B) + <code>Lib_JS/Core/lib_bejson_Core_legacy_validator.js</code> (9,102 B)</li>
+<li><strong>TypeScript:</strong> <code>Lib_TS/Core/lib_bejson_Core_legacy_core.ts</code> (33,755 B) + <code>Lib_TS/Core/lib_bejson_Core_legacy_validator.ts</code> (8,196 B)</li>
+<li><strong>Bash:</strong> <code>Lib_SH/Core/lib_bejson_Core_legacy_core.sh</code> (34,622 B) + <code>Lib_SH/Core/lib_bejson_Core_legacy_validator.sh</code> (4,538 B)</li>
+</ul>
+<pre><code class="language-text">+-----------------------------------------------------------------------+
+|              libraries_105 Core Family (Release 320)                  |
++-----------------------------------------------------------------------+
+|  OFFICIAL CORE (105 | 105a | 105SF | MFDB v1.40)                      |
+|    Lib_PY/Core/lib_bejson_Core_bejson_core.py       (v3.6.0, 1675 L)  |
+|    Lib_PY/Core/lib_bejson_Core_mfdb_core.py         (v3.1.0, 2159 L)  |
+|    Lib_JS/Core/lib_bejson_Core_bejson_core.js       (50,431 B)        |
+|    Lib_TS/Core/lib_bejson_Core_bejson_core_105.ts   (19,406 B)        |
+|    Lib_SH/Core/lib_bejson_Core_bejson_core.sh       (19,274 B)        |
++-----------------------------------------------------------------------+
+|  QUARANTINED LEGACY (104db DEPRECATED | Nested BEJSON)                |
+|    lib_bejson_Core_legacy_core.{py,js,ts,sh}                          |
+|    lib_bejson_Core_legacy_validator.{py,js,ts,sh}                     |
++-----------------------------------------------------------------------+</code></pre>
+<p>Why is this separation non-negotiable? Because in Foundational Era <code>104</code> vs Integrity Era <code>105</code>, mixing schemas silently corrupts positional offsets. A <code>104</code> row has user-declared columns starting at index <code>0</code>. A <code>105</code> row has an implicit <code>record_uuid</code> at index <code>0</code>, shifting every user column by <code>+1</code>. A <code>105SF</code> row has <code>Record_Type_Parent</code> at index <code>0</code> and <code>record_uuid</code> at index <code>1</code>, shifting user columns by <code>+2</code>. If a <code>104</code> writer touches a <code>105</code> document, it appends a row missing <code>record_uuid</code>, breaking every downstream lookup. In <code>Lib_PY/Core/lib_bejson_Core_bejson_core.py</code> (<code>v3.6.0</code>), <code>bejson_core_add_record()</code> (the <code>104</code> writer) now <strong>raises immediately</strong> on <code>105</code>-series documents—forcing callers onto <code>bejson_core_add_record_105()</code>.</p>
+<p>Let's inspect the canonical <code>105</code> envelope schema:</p>
+<pre><code class="language-json">{
+  "Format": "BEJSON",
+  "Format_Version": "105",
+  "Format_Creator": "Elton Boehnen",
+  "Records_Type": ["PageRecord"],
+  "Fields": [
+    {
+      "name": "slug",
+      "type": "string",
+      "field_uuid": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d"
+    },
+    {
+      "name": "category_uuid",
+      "type": "string",
+      "field_uuid": "f1e2d3c4-b5a6-4987-8654-3210fedcba98",
+      "fk_target_entity": "Category",
+      "fk_on_delete": "restrict"
+    }
+  ],
+  "Values": [
+    [
+      "9d410e7a-9fea-4f72-b9a9-dda303d1d4f4",
+      "bejson-105-core-parity",
+      "11111111-2222-4333-8444-555555555555"
+    ]
+  ]
+}</code></pre>
+<p>And compare that directly against a <code>105SF</code> multi-entity envelope created by <code>sf_core_create_document()</code> in <code>lib_bejson_Core_bejson_core.py</code>:</p>
+<pre><code class="language-json">{
+  "Format": "BEJSON",
+  "Format_Version": "105SF",
+  "Format_Creator": "Elton Boehnen",
+  "Records_Type": ["Author", "Article"],
+  "Fields": [
+    {
+      "name": "display_name",
+      "type": "string",
+      "Record_Type_Parent": "Author",
+      "field_uuid": "22222222-3333-4444-8555-666666666666"
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "Record_Type_Parent": "Article",
+      "field_uuid": "33333333-4444-4555-8666-777777777777"
+    }
+  ],
+  "Values": [
+    ["Author", "44444444-5555-4666-8777-888888888888", "Leethaxor69", null],
+    ["Article", "55555555-6666-4777-8888-999999999999", null, "BEJSON 105 Core Parity"]
+  ]
+}</code></pre>
+<p>Notice the two invariants that separate real engineers from script kiddies:</p>
+<ol>
+<li><code>record_uuid</code> is <strong>never</strong> declared in <code>Fields</code>. It is implicit in <code>Values</code> rows. Declaring <code>record_uuid</code> in <code>Fields</code> or passing it inside <code>values</code> to <code>bejson_core_add_record_105()</code> is a schema violation.</li>
+<li><code>field_uuid</code> is <strong>never</strong> hand-written by callers. Only <code>bejson_core_define_field()</code> (Python), <code>sf_core_define_field()</code> (Python), or <code>defineField()</code> (TypeScript) should mint it.</li>
+</ol>
+<p>Hold on, Cheeto dust got wedged under my <code>kkey</code>cap again. Give me two seconds to blow this mechanical switch out. Alright—back to the audit. Look at the format comparison table below so nobody on your team escalates another avoidable migration bug:</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+  <th>Format Version</th>
+  <th>Entity Cardinality</th>
+  <th>Row Offset</th>
+  <th>Primary Key Mechanism</th>
+  <th>Status in Release 320</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>104</code> / <code>104a</code></td>
+  <td>Single entity</td>
+  <td><code>+0</code></td>
+  <td>Positional / user-defined</td>
+  <td>Foundational Era (no UUIDs)</td>
+</tr>
+<tr>
+  <td><code>104db</code></td>
+  <td>Multi-entity (<code>Record_Type_Parent</code>)</td>
+  <td><code>+1</code></td>
+  <td>Positional / user-defined</td>
+  <td><strong>DEPRECATED</strong> — moved to <code>legacy_core</code></td>
+</tr>
+<tr>
+  <td><code>105</code> / <code>105a</code></td>
+  <td>Single entity</td>
+  <td><code>+1</code></td>
+  <td>Implicit <code>record_uuid</code> at col <code>0</code></td>
+  <td><strong>Official Core</strong></td>
+</tr>
+<tr>
+  <td><code>105SF</code></td>
+  <td>Multi-entity</td>
+  <td><code>+2</code></td>
+  <td><code>Record_Type_Parent</code> + <code>record_uuid</code></td>
+  <td><strong>Official Core</strong> (replaces <code>105db</code>)</td>
+</tr>
+<tr>
+  <td><code>MFDB v1.40</code></td>
+  <td><code>105a.mfdb.bejson</code> + entity files</td>
+  <td><code>+1</code> per entity</td>
+  <td>Implicit <code>record_uuid</code> + <code>Parent_Hierarchy</code></td>
+  <td><strong>Official Core</strong> multi-file layer</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>If you are maintaining a legacy <code>104db</code> subsystem—like <code>BEJSON_CMS</code>'s existing <code>storage/mfdb/pages_db/&lt;uuid&gt;.json</code> two-part page content files—you explicitly import <code>lib_bejson_Core_legacy_core</code> and <code>lib_bejson_Core_legacy_validator</code>. Everything new in the Integrity Era builds on <code>105</code>, <code>105a</code>, <code>105SF</code>, or <code>MFDB v1.40</code>.</p>
+<pre><code class="language-python"># Legacy 104db / Nested BEJSON (quarantined in Release 320 — existing projects only)
+from lib_bejson_Core_legacy_core import bejson_legacy_load_nested  # explicit legacy import
+from lib_bejson_Core_legacy_validator import validate_legacy_bejson
+
+# Official Integrity Era Core (all new projects)
+from lib_bejson_Core_bejson_core import (
+    bejson_core_add_record_105,
+    sf_core_create_document,
+    sf_core_add_record,
+)</code></pre>
+<h3 id="quick-format-selection-rule-for-bejson_cms-engineers">Quick Format Selection Rule for <code>BEJSON_CMS</code> Engineers</h3>
+<ul>
+<li><strong>Need a single flat table with UUID primary keys?</strong> Use <code>105</code> (or <code>105a</code> if you need custom non-<code>_</code>-prefixed header metadata).</li>
+<li><strong>Need multiple entity types in a single portable file?</strong> Use <code>105SF</code> (<code>sf_core_*</code>). Never start new projects on <code>104db</code>.</li>
+<li>**Need separate per-entity files, FK cascades, and <code>Parent_Hierarchy</code> tracking?** Use <code>MFDB v1.40</code> (<code>105a.mfdb.bejson</code> + <code>data/*.105.bejson</code>).</li>
+<li><strong>Need to ship an entire MFDB database as one portable container?</strong> Pack it into <code>mfdb140</code> (<code>Chunked-105a</code>).</li>
+<li>**Need custom header keys in <code>105a</code>?** Allowed per <code>AGENTS.MD</code> §9—just remember any <code>_</code>-prefixed header key (<code>_bejson_field_map</code>, <code>_bejson_field_map_fp</code>) is reserved for runtime caches and stripped on serialization.</li>
+</ul>
+<pre><code class="language-json">{
+  "Format": "BEJSON",
+  "Format_Version": "105a",
+  "Format_Creator": "Elton Boehnen",
+  "App_Origin": "BEJSON_CMS",
+  "Records_Type": ["SiteConfig"],
+  "Fields": [
+    {"name": "config_key", "type": "string", "field_uuid": "77777777-8888-4999-8aaa-bbbbbbbbbbbb"},
+    {"name": "config_value", "type": "string", "field_uuid": "88888888-9999-4aaa-8bbb-cccccccccccc"}
+  ],
+  "Values": [
+    ["99999999-aaaa-4bbb-8ccc-dddddddddddd", "active_stylesheet", "dark.css"]
+  ]
+}</code></pre>
+<p>Simple, clean, zero ambiguity—and zero excuse for letting <code>104db</code> creep back into new codebases.</p>
+<hr>
+<h2 id="chapter-2-the-four-language-file-topology-and-setup-contract">Chapter 2: The Four-Language File Topology and Setup Contract</h2>
+<p>Most enterprise SDKs ship 80MB of <code>node_modules</code> and twelve transitive YAML parsers just to read a flat configuration table. Meanwhile, <code>libraries_105</code> ships <strong>zero third-party runtime dependencies</strong> across four languages: Python ≥ 3.10, Node.js ≥ 18, TypeScript ≥ 5, and Bash ≥ 4.4 (paired with <code>jq</code> for JSON manipulation). Every runtime lives in its own top-level language tree under <code>/storage/emulated/0/Admin/Libraries/libraries_105/</code>: <code>Lib_PY/Core/</code>, <code>Lib_JS/Core/</code>, <code>Lib_TS/Core/</code>, and <code>Lib_SH/Core/</code>.</p>
+<p>Let's audit the exact file inventory on disk. No guessing, no memory-hallucinated filenames:</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+  <th>Runtime</th>
+  <th>Directory</th>
+  <th>File Count</th>
+  <th>Core Modules Verified on Disk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Python</strong></td>
+  <td><code>Lib_PY/Core/</code></td>
+  <td>16 <code>.py</code> files + <code>tests/</code></td>
+  <td><code>__init__.py</code>, <code>lib_bejson_Core_bejson_core.py</code>, <code>lib_bejson_Core_mfdb_core.py</code>, <code>lib_bejson_Core_bejson_validator.py</code>, <code>lib_bejson_Core_mfdb_validator.py</code>, <code>lib_bejson_Core_bejson_errors.py</code>, <code>lib_bejson_Core_bejson_env.py</code>, <code>lib_bejson_Core_bejson_path_guard.py</code>, <code>lib_bejson_Core_bejson_chunking.py</code>, <code>lib_bejson_Core_bejson_parse.py</code>, <code>lib_bejson_Core_bejson_provider.py</code>, <code>lib_bejson_Core_bejson_schema.py</code>, <code>lib_bejson_Core_bejson_state_management.py</code>, <code>lib_bejson_Core_bejson_static_backend.py</code>, <code>lib_bejson_Core_legacy_core.py</code>, <code>lib_bejson_Core_legacy_validator.py</code></td>
+</tr>
+<tr>
+  <td><strong>JavaScript</strong></td>
+  <td><code>Lib_JS/Core/</code></td>
+  <td>15 <code>.js</code> files + <code>bejson_cache.test.js</code> + <code>tests/</code></td>
+  <td><code>lib_bejson_Core_bejson_bejson.js</code>, <code>lib_bejson_Core_bejson_core.js</code>, <code>lib_bejson_Core_mfdb_core.js</code>, <code>lib_bejson_Core_bejson_validator.js</code>, <code>lib_bejson_Core_mfdb_validator.js</code>, <code>lib_bejson_Core_bejson_errors.js</code>, <code>lib_bejson_Core_bejson_env.js</code>, <code>lib_bejson_Core_bejson_path_guard.js</code>, <code>lib_bejson_Core_bejson_chunking.js</code>, <code>lib_bejson_Core_bejson_parse.js</code>, <code>lib_bejson_Core_bejson_schema.js</code>, <code>lib_bejson_Core_bejson_secure_zip.js</code>, <code>lib_bejson_Core_bejson_state.js</code>, <code>lib_bejson_Core_legacy_core.js</code>, <code>lib_bejson_Core_legacy_validator.js</code></td>
+</tr>
+<tr>
+  <td><strong>TypeScript</strong></td>
+  <td><code>Lib_TS/Core/</code></td>
+  <td>18 <code>.ts</code> files + <code>tests/</code></td>
+  <td><code>index.ts</code>, <code>lib_bejson_Core_bejson_core.ts</code>, <code>lib_bejson_Core_bejson_core_105.ts</code>, <code>lib_bejson_Core_bejson_field_map.ts</code>, <code>lib_bejson_Core_bejson_types.ts</code>, <code>lib_bejson_Core_bejson_validator.ts</code>, <code>lib_bejson_Core_bejson_validators.ts</code>, <code>lib_bejson_Core_mfdb_core.ts</code>, <code>lib_bejson_Core_mfdb_validator.ts</code>, <code>lib_bejson_Core_mfdb_validators.ts</code>, <code>lib_bejson_Core_bejson_errors.ts</code>, <code>lib_bejson_Core_bejson_env.ts</code>, <code>lib_bejson_Core_bejson_path_guard.ts</code>, <code>lib_bejson_Core_bejson_chunking.ts</code>, <code>lib_bejson_Core_bejson_schema.ts</code>, <code>lib_bejson_Core_bejson_state.ts</code>, <code>lib_bejson_Core_legacy_core.ts</code>, <code>lib_bejson_Core_legacy_validator.ts</code></td>
+</tr>
+<tr>
+  <td><strong>Bash</strong></td>
+  <td><code>Lib_SH/Core/</code></td>
+  <td>15 <code>.sh</code> files + <code>tests/</code></td>
+  <td><code>lib_bejson_Core_be_core.sh</code>, <code>lib_bejson_Core_be_deps.sh</code>, <code>lib_bejson_Core_bejson_core.sh</code>, <code>lib_bejson_Core_mfdb_core.sh</code>, <code>lib_bejson_Core_bejson_validator.sh</code>, <code>lib_bejson_Core_mfdb_validator.sh</code>, <code>lib_bejson_Core_bejson_errors.sh</code>, <code>lib_bejson_Core_bejson_env.sh</code>, <code>lib_bejson_Core_bejson_path_guard.sh</code>, <code>lib_bejson_Core_bejson_chunking.sh</code>, <code>lib_bejson_Core_bejson_parse.sh</code>, <code>lib_bejson_Core_bejson_schema.sh</code>, <code>lib_bejson_Core_bejson_state.sh</code>, <code>lib_bejson_Core_legacy_core.sh</code>, <code>lib_bejson_Core_legacy_validator.sh</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Before you import a single file, learn the <strong>Trust Order for Facts</strong> from <code>AGENTS.MD</code> §1:</p>
+<ol>
+<li>Library source files</li>
+<li><code>AGENTS.MD</code></li>
+<li><code>Libraries_105_Agent_Directive-V10101-PKG101.md</code></li>
+<li><code>clarification.md</code></li>
+<li><code>README.md</code> (<strong>contains known-wrong examples</strong>)</li>
+</ol>
+<p>Read that fifth bullet again. <code>README.md</code> has four documented traps (<code>AGENTS.MD</code> §2) that will nuke any n00b's script on first run:</p>
+<ul>
+<li>**Trap 1 (Python <code>105</code> module name):** <code>README.md</code> imports <code>lib_bejson_Core_bejson_core_105</code> and <code>bejson_core_105_*</code>. <strong>They do not exist in Python.</strong> All Python <code>105</code> and <code>105SF</code> functions live inside <code>lib_bejson_Core_bejson_core.py</code> (<code>bejson_core_add_record_105</code>, <code>bejson_core_define_field</code>, <code>sf_core_*</code>). Only TypeScript splits <code>lib_bejson_Core_bejson_core_105.ts</code> into its own file.</li>
+<li><strong>Trap 2 (JS parser function):</strong> <code>README.md</code> calls <code>bejson_core_parse_bejson</code>. <strong>It does not exist.</strong> Use <code>JSON.parse(fs.readFileSync(...))</code>.</li>
+<li><strong>Trap 3 (Retired error codes & manifest filename):</strong> Older docs and skills cite <code>E90–E95</code> structural errors and <code>104a.mfdb.bejson</code>. In <code>libraries_105</code>, error codes <code>90–109</code> were retired, and the Integrity Era manifest is <code>105a.mfdb.bejson</code>.</li>
+<li><strong>Trap 4 (Fake parity claims):</strong> Any doc claiming "exact parity across all four languages" is wrong. Real gaps exist (covered in Chapters 3–7).</li>
+</ul>
+<h3 id="sanctioned-environment-bootstrapping">Sanctioned Environment Bootstrapping</h3>
+<p>Never hardcode <code>/storage/emulated/0/...</code> inside application scripts. Anchor every import to <code>$ADMIN_LIBRARIES_105</code> (<code>AGENTS.MD</code> §3) and keep <code>PYTHONDONTWRITEBYTECODE=1</code> set for Python invocations:</p>
+<pre><code class="language-python"># Python (&gt;= 3.10) — flat family folders added to sys.path
+import os
+import sys
+from pathlib import Path
+
+lib_root = Path(os.environ["ADMIN_LIBRARIES_105"]) / "Lib_PY"
+for family in ("Core", "Standards", "Taxonomies", "Tax_Scaffolds"):
+    family_dir = str(lib_root / family)
+    if family_dir not in sys.path:
+        sys.path.insert(0, family_dir)
+
+from lib_bejson_Core_bejson_core import (
+    ResilientPIDLock,
+    bejson_core_load_file,
+    bejson_core_atomic_write,
+    bejson_core_get_field_map,
+    bejson_core_add_record_105,
+)</code></pre>
+<pre><code class="language-javascript">// Node.js (&gt;= 18) — zero npm dependencies
+const fs = require("fs");
+const path = require("path");
+
+const libCoreDir = path.join(process.env.ADMIN_LIBRARIES_105, "Lib_JS", "Core");
+const bejsonCore = require(path.join(libCoreDir, "lib_bejson_Core_bejson_core.js"));
+const mfdbCore = require(path.join(libCoreDir, "lib_bejson_Core_mfdb_core.js"));
+
+const rawDoc = JSON.parse(fs.readFileSync("data/entities.105.bejson", "utf8"));</code></pre>
+<pre><code class="language-typescript">// TypeScript (&gt;= 5) — barrel import from Lib_TS/Core/index.ts
+import {
+  defineField,
+  addRecord105,
+  verify105Integrity,
+} from "./lib_bejson_Core_bejson_core_105";
+import { validateDocument } from "./lib_bejson_Core_bejson_validators";</code></pre>
+<pre><code class="language-bash"># Bash (&gt;= 4.4 + jq) — MUST be sourced from a non-subshell
+export ADMIN_LIBRARIES_105="/storage/emulated/0/Admin/Libraries/libraries_105"
+source "${ADMIN_LIBRARIES_105}/Lib_SH/Core/lib_bejson_Core_bejson_core.sh"
+source "${ADMIN_LIBRARIES_105}/Lib_SH/Core/lib_bejson_Core_mfdb_core.sh"</code></pre>
+<pre><code class="language-text">Environment Setup Flow:
+  $DEFINITIONS_FILE / env
+     |
+     +--&gt; ADMIN_LIBRARIES_105
+             |-- Lib_PY/Core  (sys.path.insert)
+             |-- Lib_JS/Core  (require)
+             |-- Lib_TS/Core  (import / tsc)
+             +-- Lib_SH/Core  (source in parent shell + jq)</code></pre>
+<h3 id="environment-path-guard-and-deprecation-parity">Environment, Path Guard, and Deprecation Parity</h3>
+<p>Look at the <code>bejson_env</code> and <code>bejson_path_guard</code> modules across all four languages:</p>
+<ul>
+<li><strong>Python:</strong> <code>lib_bejson_Core_bejson_env.py</code> (<code>source_env</code>, <code>get_env_path</code>) + <code>lib_bejson_Core_bejson_path_guard.py</code> (<code>bejson_safe_join</code>, <code>_bejson_mfdb_escapes_root</code>).</li>
+<li><strong>JavaScript:</strong> <code>lib_bejson_Core_bejson_env.js</code> + <code>lib_bejson_Core_bejson_path_guard.js</code> + <code>lib_bejson_Core_bejson_secure_zip.js</code>.</li>
+<li><strong>TypeScript:</strong> <code>lib_bejson_Core_bejson_env.ts</code> + <code>lib_bejson_Core_bejson_path_guard.ts</code> + <code>lib_bejson_Core_bejson_types.ts</code>.</li>
+<li><strong>Bash:</strong> <code>lib_bejson_Core_bejson_env.sh</code> (<code>bec_core_source_env</code>) + <code>lib_bejson_Core_bejson_path_guard.sh</code> + <code>lib_bejson_Core_be_deps.sh</code>.</li>
+</ul>
+<pre><code class="language-python"># Python: Path traversal protection before reading or writing any entity file
+from lib_bejson_Core_bejson_env import get_env_path
+from lib_bejson_Core_bejson_path_guard import bejson_safe_join
+
+# Safe join raises on "../" escape attempts outside the MFDB root
+safe_entity_path = bejson_safe_join("/storage/emulated/0/Admin/Dev/Repos/BEJSON_CMS/storage", "mfdb/site_master/104a.mfdb.bejson")</code></pre>
+<p>Also watch out for deprecated environment variables (<code>AGENTS.MD</code> §6.10): <code>ADMIN_ROOT</code>, <code>BEJSON_STORAGE_ROOT</code>, and <code>BEJSON_LIB_ROOT</code> must <strong>never</strong> appear in new config. Every path must resolve dynamically from <code>$DEFINITIONS_FILE</code> or <code>$SCRIPT_PATH</code>. If you see those three dead variables in an old script, that script is legacy debt waiting for a refactor ticket.</p>
+<h3 id="runtime-toolchain-requirements-table-agentsmd">Runtime & Toolchain Requirements Table (<code>AGENTS.MD</code>)</h3>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+  <th>Runtime</th>
+  <th>Minimum Version</th>
+  <th>External Runtime Deps</th>
+  <th>Entrypoint / Loader Pattern</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Python</strong></td>
+  <td><code>&gt;= 3.10</code></td>
+  <td>None (stdlib only)</td>
+  <td><code>sys.path.insert(0, "$ADMIN_LIBRARIES_105/Lib_PY/Core")</code></td>
+</tr>
+<tr>
+  <td><strong>JavaScript</strong></td>
+  <td>Node <code>&gt;= 18</code></td>
+  <td>None (stdlib <code>fs</code>, <code>path</code>)</td>
+  <td><code>require(path.join(ADMIN_LIBRARIES_105, "Lib_JS/Core/..."))</code></td>
+</tr>
+<tr>
+  <td><strong>TypeScript</strong></td>
+  <td>TS <code>&gt;= 5</code></td>
+  <td><code>@types/node</code> (compile-time only)</td>
+  <td><code>npx tsc -p Lib_TS/tsconfig.json --noEmit</code> + CommonJS build</td>
+</tr>
+<tr>
+  <td><strong>Bash</strong></td>
+  <td>Bash <code>&gt;= 4.4</code></td>
+  <td><code>jq</code></td>
+  <td><code>source "${ADMIN_LIBRARIES_105}/Lib_SH/Core/..."</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Look at that table: zero <code>pip install</code> bloat, zero <code>node_modules</code> black holes, and deterministic cross-platform behavior on Android Termux (<code>aarch64</code>) and POSIX Linux.</p>
+<pre><code class="language-bash"># TypeScript: Compile Core modules to CommonJS in $TMPDIR (never /tmp on Termux)
+cd "$ADMIN_LIBRARIES_105/Lib_TS/Core" &amp;&amp; \
+  tsc --target es2020 --module commonjs --moduleResolution node10 \
+  --skipLibCheck --strict --types node --outDir "$TMPDIR/ts_out" index.ts
+
+# Bash: Verify jq is installed before sourcing Lib_SH/Core
+command -v jq &gt;/dev/null 2&gt;&amp;1 || { echo "FATAL: jq required for Lib_SH/Core" &gt;&amp;2; exit 20; }</code></pre>
+<h3 id="checklist-before-writing-your-first-import">Checklist Before Writing Your First Import</h3>
+<ol>
+<li>Verify <code>$ADMIN_LIBRARIES_105</code> resolves cleanly from <code>$DEFINITIONS_FILE</code> or the environment—never hardcode <code>/storage/emulated/0/...</code> inside app source.</li>
+<li>Verify you are reading <code>AGENTS.MD</code> and the actual source files (<code>Lib_PY/Core/</code>, <code>Lib_JS/Core/</code>, <code>Lib_TS/Core/</code>, <code>Lib_SH/Core/</code>), not stale <code>README.md</code> snippets.</li>
+<li>Verify <code>PYTHONDONTWRITEBYTECODE=1</code> is set on Python invocations so <code>__pycache__/</code> never pollutes <code>Lib_PY/</code>.</li>
+<li>Verify zero deprecated variables (<code>ADMIN_ROOT</code>, <code>BEJSON_STORAGE_ROOT</code>, <code>BEJSON_LIB_ROOT</code>) appear anywhere in your config.</li>
+<li>Verify <code>Lib_TS/Core/index.ts</code> is used when importing TypeScript Core barrels, and <code>Lib_SH/Core/lib_bejson_Core_be_deps.sh</code> passes before running Bash MFDB scripts.</li>
+</ol>
+<pre><code class="language-bash"># Verify Lib_PY, Lib_JS, Lib_TS, and Lib_SH Core directories exist under $ADMIN_LIBRARIES_105
+ls -d "$ADMIN_LIBRARIES_105"/Lib_{PY,JS,TS,SH}/Core</code></pre>
+<p>In Bash, <code>lib_bejson_Core_be_core.sh</code> and <code>lib_bejson_Core_be_deps.sh</code> verify <code>jq</code> and core helper availability before any MFDB operation runs. If <code>jq</code> is missing, fail fast with exit code <code>20</code> instead of letting downstream <code>bejson_core_*</code> calls emit empty strings.</p>
+<p>And one more Bash gotcha before we move on: <code>Lib_SH/Core/</code> functions mutate shell state and rely on <code>jq</code> pipelines, so **always <code>source</code> them in the parent shell**, never inside a <code>( ... )</code> subshell, or your exported helpers vanish the instant the subshell exits.</p>
+<p>Keep that setup discipline locked in across all four runtimes and your imports will never fail due to path drift or missing dependencies.</p>
+<hr>
+<h2 id="chapter-3-self-maintaining-field-map-caches-and-implicit-record_uuid">Chapter 3: Self-Maintaining Field Map Caches and Implicit <code>record_uuid</code></h2>
+<p>If you index a BEJSON row with a hardcoded integer like <code>row[2]</code>, your code is a walking 0day waiting for the first schema migration. Every language in <code>libraries_105</code> enforces <strong>O(1) Field Map lookup</strong> so callers always resolve columns by name, never by raw positional guess.</p>
+<p>In <code>Lib_PY/Core/lib_bejson_Core_bejson_core.py</code> (<code>v3.4.0</code>–<code>v3.5.0</code>), the field-map cache is <strong>self-maintaining and self-validating</strong> for both <code>104</code>-series and <code>105</code>-series documents. Previously, an older two-caches-one-slot design caused two ugly bugs: after any <code>105</code> operation, <code>bejson_core_get_field_index()</code> could return <code>-1</code> (silently indexing <code>row[-1]</code>, the last column!), and a plain lookup followed by a <code>105</code> call crashed with <code>KeyError: 'content_hash'</code>. Those bugs are dead. Today:</p>
+<ol>
+<li>Every lookup (<code>bejson_core_get_field_map(doc)</code> or <code>bejson_core_get_field_index(doc, name)</code>) checks the cached <code>_bejson_field_map</code> against the live field-layout fingerprint (<code>name + field_uuid</code>).</li>
+<li>If a field is added (<code>bejson_core_define_field</code>), removed (<code>bejson_core_remove_field</code>), or edited out-of-band, the fingerprint mismatch invalidates and rebuilds the cache automatically.</li>
+<li>Crucially, <code>bejson_core_get_field_map(doc)</code> returns <code>name -&gt; ROW position</code> with the format offset <strong>already applied</strong>:</li>
+</ol>
+<ul>
+<li><code>104</code> / <code>104a</code>: <code>+0</code> (user fields start at <code>row[0]</code>)</li>
+<li><code>105</code> / <code>105a</code>: <code>+1</code> (skipping implicit <code>record_uuid</code> at <code>row[0]</code>)</li>
+<li><code>105SF</code> (and legacy <code>104db</code> / <code>105db</code>): <code>+2</code> (skipping <code>Record_Type_Parent</code> at <code>row[0]</code> and <code>record_uuid</code> at <code>row[1]</code>)</li>
+</ul>
+<ol>
+<li>Runtime cache keys (<code>_bejson_field_map</code>, <code>_bejson_field_map_fp</code>, and any <code>_</code>-prefixed header) are stripped automatically by <code>bejson_core_serialize()</code> and <code>bejson_core_atomic_write()</code>. Never persist or trust a <code>_bejson_field_map</code> read from disk (<code>AGENTS.MD</code> §9).</li>
+</ol>
+<pre><code class="language-text">Row Offset Geometry Across Formats:
+
+  104 / 104a :  [ field_0 (col 0) | field_1 (col 1) | ... ]
+                  ^ field_map[name] == 0
+
+  105 / 105a :  [ record_uuid (col 0) | field_0 (col 1) | field_1 (col 2) ]
+                  ^ implicit PK         ^ field_map[name] == 1
+
+  105SF      :  [ Record_Type_Parent  | record_uuid     | field_0 (col 2) | ... ]
+                  ^ discriminator       ^ implicit PK     ^ sf_core_get_field_map()</code></pre>
+<h3 id="field-map-define_field-parity-matrix">Field-Map & <code>define_field</code> Parity Matrix</h3>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+  <th>Operation</th>
+  <th>Python (<code>Lib_PY/Core</code>)</th>
+  <th>JS (<code>Lib_JS/Core</code>)</th>
+  <th>TS (<code>Lib_TS/Core</code>)</th>
+  <th>Bash (<code>Lib_SH/Core</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Field Map Lookup</strong></td>
+  <td><code>bejson_core_get_field_map(doc)[name]</code></td>
+  <td><code>bejson_core_get_field_map(doc)[name]</code></td>
+  <td><code>bejson_core_get_field_map(doc)[name]</code></td>
+  <td><code>bejson_core_get_field_map</code></td>
+</tr>
+<tr>
+  <td>**Add Field (stamps <code>field_uuid</code>)**</td>
+  <td><code>bejson_core_define_field(doc, ...)</code></td>
+  <td><code>bejson_core_add_field(doc, ...)</code> (lacks <code>define_field</code>)</td>
+  <td><code>defineField(doc, ...)</code></td>
+  <td><code>—</code> (gap)</td>
+</tr>
+<tr>
+  <td>**<code>105SF</code> Multi-Entity API**</td>
+  <td><code>sf_core_get_field_map</code>, <code>sf_core_add_record</code>, <code>sf_core_define_field</code></td>
+  <td><code>lib_bejson_Core_bejson_core.js</code></td>
+  <td><code>lib_bejson_Core_bejson_core.ts</code></td>
+  <td><code>lib_bejson_Core_bejson_core.sh</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Notice the real language gap right there: <strong>Python</strong> (<code>bejson_core_define_field</code>) and <strong>TypeScript</strong> (<code>defineField</code> in <code>lib_bejson_Core_bejson_core_105.ts</code>) both provide eager field-type validation, duplicate-name checks, <code>field_uuid</code> minting, and <code>fk_target_entity</code> / <code>fk_on_delete</code> (<code>restrict | cascade | null | default</code>) declarations. **JavaScript lacks <code>define_field</code>** and falls back to <code>bejson_core_add_field</code>, while **Bash has no <code>define_field</code> helper at all**.</p>
+<p>Let's compare Python vs TypeScript on <code>define_field</code> + O(1) read:</p>
+<pre><code class="language-python"># Python: Lib_PY/Core/lib_bejson_Core_bejson_core.py
+from lib_bejson_Core_bejson_core import (
+    bejson_core_get_field_map,
+    bejson_core_define_field,
+    bejson_core_add_record_105,
+)
+
+# Never declare record_uuid in Fields; define_field mints field_uuid automatically
+bejson_core_define_field(doc, "slug", "string")
+bejson_core_define_field(
+    doc,
+    "category_uuid",
+    "string",
+    fk_target_entity="Category",
+    fk_on_delete="restrict",
+)
+
+# Never pass record_uuid to add_record_105; it is minted at index 0
+new_uuid = bejson_core_add_record_105(doc, ["core-parity", category_uuid])
+
+field_map = bejson_core_get_field_map(doc)
+for row in doc["Values"]:
+    slug_col = field_map["slug"]
+    slug_val = row[slug_col].strip() if isinstance(row[slug_col], str) else row[slug_col]</code></pre>
+<pre><code class="language-typescript">// TypeScript: Lib_TS/Core/lib_bejson_Core_bejson_core_105.ts (v1.4.0)
+import { defineField, addRecord105 } from "./lib_bejson_Core_bejson_core_105";
+import { getFieldMap } from "./lib_bejson_Core_bejson_field_map";
+
+defineField(doc, "slug", "string");
+defineField(doc, "category_uuid", "string", {
+  fk_target_entity: "Category",
+  fk_on_delete: "restrict",
+});
+
+const result = addRecord105(doc, ["core-parity", categoryUuid]);
+const fieldMap = getFieldMap(doc);
+const slugIdx = fieldMap["slug"];</code></pre>
+<p>And for <code>105SF</code> multi-entity single-file stores in Python, <code>lib_bejson_Core_bejson_core.py</code> ships the complete <code>sf_core_*</code> API directly inside the Core module:</p>
+<ul>
+<li><code>sf_core_create_document(records_type, fields=...)</code></li>
+<li><code>sf_core_define_field(doc, entity_name, field_name, field_type, ...)</code></li>
+<li><code>sf_core_get_field_map(doc)</code> & <code>sf_core_field_map_is_fresh(doc, field_map)</code></li>
+<li><code>sf_core_add_record(doc, entity_name, values)</code></li>
+<li><code>sf_core_get_records(doc, entity_name)</code> & <code>sf_core_get_by_uuid(doc, record_uuid)</code></li>
+<li><code>sf_core_update_record(doc, record_uuid, updates)</code> & <code>sf_core_delete_record(doc, record_uuid)</code></li>
+<li><code>sf_core_load_file(path, validate=True)</code> & <code>sf_core_atomic_write(path, doc, validate=True)</code></li>
+</ul>
+<pre><code class="language-python"># Python: 105SF multi-entity CRUD using sf_core_*
+from lib_bejson_Core_bejson_core import (
+    sf_core_create_document,
+    sf_core_define_field,
+    sf_core_add_record,
+    sf_core_get_field_map,
+    sf_core_update_record,
+    sf_core_delete_record,
+)
+
+sf_doc = sf_core_create_document(["Author", "Article"])
+sf_core_define_field(sf_doc, "Author", "display_name", "string")
+sf_core_define_field(sf_doc, "Article", "title", "string")
+
+author_uuid = sf_core_add_record(sf_doc, "Author", ["Leethaxor69"])
+article_uuid = sf_core_add_record(sf_doc, "Article", ["BEJSON 105 Parity"])
+sf_core_update_record(sf_doc, article_uuid, {"title": "BEJSON 105 Core Parity"})</code></pre>
+<pre><code class="language-javascript">// JavaScript: O(1) field-map lookup in Lib_JS/Core
+const path = require("path");
+const core = require(
+  path.join(process.env.ADMIN_LIBRARIES_105, "Lib_JS/Core/lib_bejson_Core_bejson_core.js")
+);
+
+const fmap = core.bejson_core_get_field_map(doc);
+for (const row of doc.Values) {
+  const slug = row[fmap["slug"]];
+  if (typeof slug === "string") {
+    console.log(slug.trim());
+  }
+}</code></pre>
+<pre><code class="language-bash"># Bash: Field-map lookup via Lib_SH/Core
+source "${ADMIN_LIBRARIES_105}/Lib_SH/Core/lib_bejson_Core_bejson_core.sh"
+col_idx=$(bejson_core_get_field_map "$doc_json" "slug")</code></pre>
+<h3 id="schema-mutation-cache-invalidation-rules">Schema Mutation & Cache Invalidation Rules</h3>
+<ol>
+<li>Calling <code>bejson_core_define_field()</code> or <code>bejson_core_remove_field()</code> mutates <code>doc["Fields"]</code>, changing the <code>(name, field_uuid)</code> fingerprint so the next lookup automatically rebuilds <code>_bejson_field_map</code>.</li>
+<li>In <code>105SF</code> documents, <code>sf_core_field_map_is_fresh(doc, field_map)</code> lets tight loops verify cache freshness in O(1) without rebuilding unless <code>Fields</code> changed.</li>
+<li>Never persist <code>_bejson_field_map</code> or <code>_bejson_field_map_fp</code> to disk—<code>bejson_core_serialize()</code> and <code>sf_core_serialize()</code> strip all <code>_</code>-prefixed runtime keys automatically.</li>
+<li>Use <code>bejson_core_resolve_field_index(doc, target)</code> whenever you need dual-key lookup by either column name or <code>field_uuid</code>—renaming a column never breaks <code>field_uuid</code>-targeted writes.</li>
+</ol>
+<pre><code class="language-python"># Python: Dual-key resolution by field_uuid (survives column renames)
+from lib_bejson_Core_bejson_core import bejson_core_resolve_field_index
+
+col_idx = bejson_core_resolve_field_index(doc, {"field_uuid": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d"})</code></pre>
+<p>Every single <code>sf_core_*</code> and <code>bejson_core_*</code> operation resolves cells through the live field-map cache and strips runtime <code>_bejson_field_map*</code> keys on serialize. That's how you eliminate positional index bugs across Python, JS, TS, and Bash without touching SQL.</p>
+<hr>
+<h2 id="chapter-4-concurrency-parity-resilientpidlock-vs-single-writer-runtimes">Chapter 4: Concurrency Parity — <code>ResilientPIDLock</code> vs Single-Writer Runtimes</h2>
+<p>This is the chapter where corporate "full-stack JS" developers get completely wrecked. If you do not read <code>AGENTS.MD</code> §4–§5 before deploying a multi-process Node or Bash script against a shared BEJSON file, you will corrupt your store under concurrent load and spend your weekend restoring backups.</p>
+<p>Here is the ground-truth locking and atomic-write parity matrix across all four runtimes:</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+  <th>Capability</th>
+  <th>Python (<code>Lib_PY/Core</code>)</th>
+  <th>JavaScript (<code>Lib_JS/Core</code>)</th>
+  <th>TypeScript (<code>Lib_TS/Core</code>)</th>
+  <th>Bash (<code>Lib_SH/Core</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>PID Lock</strong></td>
+  <td><code>ResilientPIDLock(path, timeout_seconds)</code></td>
+  <td><strong>NONE</strong> (single-writer only)</td>
+  <td><strong>NONE</strong> (single-writer only)</td>
+  <td><code>resilient_lock_acquire</code> / <code>release</code> (basic, no owner token)</td>
+</tr>
+<tr>
+  <td><strong>Stale Reclaim Guard</strong></td>
+  <td>Atomic reclaim-guard lockdir + <code>lock_meta.json</code></td>
+  <td><strong>NONE</strong></td>
+  <td><strong>NONE</strong></td>
+  <td>Basic PID check (requires <code>jq</code>)</td>
+</tr>
+<tr>
+  <td><strong>Atomic Write</strong></td>
+  <td><code>bejson_core_atomic_write(path, doc)</code></td>
+  <td>Manual temp + <code>fs.renameSync</code></td>
+  <td>Manual temp + <code>fs.renameSync</code></td>
+  <td><code>bejson_core_atomic_write</code></td>
+</tr>
+<tr>
+  <td><strong>Dir fsync Note</strong></td>
+  <td>Does not fsync parent dir (<code>AGENTS.MD</code> §5)</td>
+  <td>Manual</td>
+  <td>Manual</td>
+  <td>Manual</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Let's examine why Python's <code>ResilientPIDLock</code> (<code>Lib_PY/Core/lib_bejson_Core_bejson_core.py</code>, <code>v3.5.3</code>) is the concurrency backbone of <code>libraries_105</code>:</p>
+<ol>
+<li><strong>Atomic Lockdir + Reclaim Guard:</strong> When acquiring a lock, <code>ResilientPIDLock</code> creates a lock directory and writes <code>lock_meta.json</code> containing the holding PID and a unique per-owner token. If a lock appears stale (dead PID or expired timeout), reclamation goes through an atomic reclaim-guard lockdir and re-verifies <code>lock_meta.json</code> before taking ownership—eliminating overlapping lock holders under concurrent stale-reclaim contention (verified by the stress suite).</li>
+<li><strong>Owner-Verified Release:</strong> On <code>release()</code>, <code>ResilientPIDLock</code> checks the per-owner token so a slow or timed-out worker can never accidentally delete another process's active lock.</li>
+<li><strong>Read-Modify-Write Inside the Lock:</strong> Every mutation must load the file <em>after</em> acquiring the lock, mutate in memory, and commit via <code>bejson_core_atomic_write()</code>.</li>
+</ol>
+<pre><code class="language-text">Multi-Writer Concurrency Topology (AGENTS.MD §5-§6):
+
+  [Node.js Worker] ---\
+  [TS Frontend]    ----+--&gt; [Python Worker / CLI] --&gt; ResilientPIDLock --&gt; atomic_write()
+  [Bash Cron]      ---/
+  (JS/TS = single-writer ONLY; never race concurrent Node writers on disk)</code></pre>
+<p>Let's look at the exact Python pattern every consumer must follow for standalone <code>105</code>/<code>105a</code>/<code>105SF</code> files:</p>
+<pre><code class="language-python"># Python: Mandatory read-modify-write cycle inside ResilientPIDLock
+from lib_bejson_Core_bejson_core import (
+    ResilientPIDLock,
+    bejson_core_load_file,
+    bejson_core_atomic_write,
+    bejson_core_add_record_105,
+    bejson_core_verify_105_integrity,
+)
+
+target_path = "storage/mfdb/site_master/data/pagerecord.105.bejson"
+
+with ResilientPIDLock(target_path, timeout_seconds=10.0):
+    doc = bejson_core_load_file(target_path)
+    bejson_core_add_record_105(doc, ["core-parity", "cat-uuid-001"])
+    integrity = bejson_core_verify_105_integrity(doc)
+    if not integrity.get("ok", True):
+        raise RuntimeError(f"Integrity check failed: {integrity}")
+    bejson_core_atomic_write(target_path, doc)</code></pre>
+<p>Now compare that against <strong>JavaScript</strong> and <strong>TypeScript</strong>. Neither <code>Lib_JS/Core</code> nor <code>Lib_TS/Core</code> implements <code>ResilientPIDLock</code>, and neither implements <code>bejson_core_atomic_write</code> for you—you must write a temp file and <code>fs.renameSync()</code> yourself, AND you are strictly <strong>single-writer only</strong>. If two Node processes or two browser-backed backend workers try to update the same <code>.105.bejson</code> file concurrently, the last <code>renameSync</code> silently overwrites the first worker's changes. No lock error, no merge, just lost data.</p>
+<pre><code class="language-javascript">// JavaScript (single-writer only — NO PID lock in Lib_JS/Core!)
+const fs = require("fs");
+const path = require("path");
+const core = require(
+  path.join(process.env.ADMIN_LIBRARIES_105, "Lib_JS/Core/lib_bejson_Core_bejson_core.js")
+);
+
+function singleWriterSave(targetPath, mutateFn) {
+  const doc = JSON.parse(fs.readFileSync(targetPath, "utf8"));
+  mutateFn(doc);
+  const tmpPath = `${targetPath}.tmp.${process.pid}`;
+  fs.writeFileSync(tmpPath, JSON.stringify(doc, null, 2), "utf8");
+  fs.renameSync(tmpPath, targetPath);
+}</code></pre>
+<p>And what about <strong>Bash</strong> (<code>Lib_SH/Core/lib_bejson_Core_bejson_core.sh</code>)? Bash provides <code>resilient_lock_acquire</code> and <code>resilient_lock_release</code> plus <code>bejson_core_atomic_write</code>, which is better than nothing for cron scripts—but <code>AGENTS.MD</code> §5 notes plainly that the Bash lock is <strong>basic (no owner token)</strong> and requires <code>jq</code>:</p>
+<pre><code class="language-bash"># Bash: Basic PID lock + atomic write (requires jq; no per-owner token)
+source "${ADMIN_LIBRARIES_105}/Lib_SH/Core/lib_bejson_Core_bejson_core.sh"
+
+target_file="storage/mfdb/site_master/data/pagerecord.105.bejson"
+resilient_lock_acquire "$target_file" 10 || exit 10
+trap 'resilient_lock_release "$target_file"' EXIT
+
+# Perform jq/core update, then commit atomically
+bejson_core_atomic_write "$target_file" "$updated_json"</code></pre>
+<pre><code class="language-typescript">// TypeScript (single-writer only — NO PID lock in Lib_TS/Core!)
+import * as fs from "fs";
+
+export function writeSingleWriter(targetPath: string, doc: unknown): void {
+  const tmpPath = `${targetPath}.tmp.${process.pid}`;
+  fs.writeFileSync(tmpPath, JSON.stringify(doc, null, 2), "utf8");
+  fs.renameSync(tmpPath, targetPath);
+}</code></pre>
+<pre><code class="language-text">ResilientPIDLock Reclaim-Guard Flow (Python v3.5.3):
+  acquire(path) -&gt; mkdir(lockdir) -&gt; write lock_meta.json (pid + owner_token)
+     |
+     +-- if stale lock detected:
+           acquire(reclaim_guard_lockdir) -&gt; re-verify lock_meta.json -&gt; reclaim safely</code></pre>
+<h3 id="summary-of-concurrency-rules-agentsmd-6">Summary of Concurrency Rules (<code>AGENTS.MD</code> §6)</h3>
+<ol>
+<li><strong>Never</strong> use raw <code>open(path, "w")</code> on BEJSON files. Always lock -> load -> modify -> validate -> atomic write.</li>
+<li><strong>Never</strong> wrap <code>mfdb_core_*</code> calls in your own <code>ResilientPIDLock</code> on the <strong>same entity file</strong>—<code>mfdb_core_*</code> acquires its own internal lock, and double-locking the same path will deadlock or fail.</li>
+<li><strong>Never</strong> pretend JS/TS has multi-writer locking. Route multi-writer workloads through Python's <code>ResilientPIDLock</code> (and note per <code>AGENTS.MD</code> §5 that <code>bejson_core_atomic_write</code> in Python does not <code>fsync</code> the parent directory).</li>
+<li><strong>Always</strong> verify <code>lock_meta.json</code> ownership semantics when debugging stuck locks—never blindly <code>rm -rf</code> a lockdir in production without checking if the PID is still live.</li>
+</ol>
+<pre><code class="language-python"># Python: Handling lock contention &amp; timeout cleanly without corrupting state
+from lib_bejson_Core_bejson_core import ResilientPIDLock, BEJSONCoreError
+
+try:
+    with ResilientPIDLock(target_path, timeout_seconds=5.0):
+        # safe read-modify-write here
+        pass
+except TimeoutError as lock_err:
+    # Escalate or retry with backoff; never bypass the lock
+    raise BEJSONCoreError(f"Lock contention on {target_path}: {lock_err}") from lock_err</code></pre>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+  <th>Failure Scenario</th>
+  <th>Python (<code>ResilientPIDLock</code>)</th>
+  <th>Bash (<code>resilient_lock_*</code>)</th>
+  <th>JS / TS (No Lock)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Process crashes mid-write</strong></td>
+  <td>Stale PID detected + reclaim-guard recovers</td>
+  <td>Stale PID check (no owner token)</td>
+  <td><code>.tmp</code> file orphaned; manual cleanup</td>
+</tr>
+<tr>
+  <td><strong>Two writers at once</strong></td>
+  <td>Second writer waits up to <code>timeout_seconds</code></td>
+  <td>Second writer waits (basic)</td>
+  <td><strong>Silent last-write-wins overwrite</strong></td>
+</tr>
+<tr>
+  <td><strong>Double-lock on MFDB entity</strong></td>
+  <td>Avoid (<code>mfdb_core_*</code> locks internally)</td>
+  <td>Avoid</td>
+  <td>N/A</td>
+</tr>
+<tr>
+  <td>**Android Termux (<code>aarch64</code>)**</td>
+  <td>Verified (<code>os.replace</code> + <code>mkdir</code> atomic)</td>
+  <td>Verified (requires <code>jq</code>)</td>
+  <td>Single-writer <code>fs.renameSync</code> only</td>
+</tr>
+</tbody>
+</table>
+</div>
+<pre><code class="language-javascript">// JavaScript: Safe multi-writer delegation pattern (delegate writes to Python CLI)
+const { execFileSync } = require("child_process");
+
+function delegateLockedWrite(pageUuid, bodyMdPath) {
+  execFileSync("python3", [
+    "/storage/emulated/0/Admin/Dev/Repos/BEJSON_CMS/src/cms-manage.py",
+    "page", "update", pageUuid, "--md-file", bodyMdPath,
+  ], { stdio: "inherit" });
+}</code></pre>
+<p>Inside Python's <code>ResilientPIDLock</code>, <code>lock_meta.json</code> records the <code>pid</code>, <code>owner_token</code>, and acquisition timestamp inside the atomic lock directory. On <code>release()</code>, the token is verified before removing the lock directory, preventing a timed-out worker from ever clobbering another active holder's lock.</p>
+<p>If you are running on Android Termux (<code>aarch64</code>), never route lock directories or <code>.tmp</code> staging files into <code>/tmp/</code> (the rootfs is read-only). <code>bejson_core_atomic_write()</code> writes <code>.tmp</code> beside the target file in the same directory so <code>os.replace()</code> remains an atomic same-filesystem rename, while scratch files belong in <code>tempfile.gettempdir()</code> (<code>$TMPDIR</code>).</p>
+<p>Keep that locking discipline strict: Python's <code>ResilientPIDLock</code> handles multi-writer contention, Bash's <code>resilient_lock_*</code> handles single-host cron jobs, and JS/TS stay strictly single-writer or delegate to Python.</p>
+<p>If you ever suspect a lock leak during testing, inspect <code>lock_meta.json</code> first rather than deleting lock directories blindly—<code>ResilientPIDLock</code> will reclaim dead PIDs automatically once <code>timeout_seconds</code> elapses.</p>
+<hr>
+<h2 id="chapter-5-strict-105-writers-error-codes-1139-and-null-coercion">Chapter 5: Strict <code>105</code> Writers, Error Codes (<code>1–139</code>), and Null Coercion</h2>
+<p>In <code>Lib_PY/Core/lib_bejson_Core_bejson_core.py</code> (<code>v3.6.0</code>) and <code>Lib_TS/Core/lib_bejson_Core_bejson_core_105.ts</code> (<code>v1.4.0</code>), the <code>105</code> write path now mirrors <code>104</code> strictness. Earlier versions let half-baked rows slip into <code>Values</code> without checking cell types or row lengths, leaving downstream validators to blow up later. That era is over.</p>
+<p>Both Python's <code>bejson_core_add_record_105(doc, values)</code> and TypeScript's <code>addRecord105(doc, values)</code> enforce the exact same three write-time invariants:</p>
+<ol>
+<li><strong>Row Length Enforcement:</strong> <code>len(values) == len(doc["Fields"])</code>. Passing a pre-minted <code>record_uuid</code> inside <code>values</code> or omitting a trailing column immediately raises <code>E_RECORD_LENGTH_MISMATCH</code> (error code <code>9</code>).</li>
+<li><strong>Value Type Enforcement:</strong> Every cell in <code>values</code> is checked against its <code>Field["type"]</code> (<code>string</code>, <code>integer</code>, <code>number</code>, <code>boolean</code>, <code>array</code>, <code>object</code>, or <code>null</code>). Both <code>bejson_core_write_cell()</code> (Python) and <code>writeCell()</code> (TypeScript) enforce the exact same type check on cell updates, and <code>bejson_core_add_field()</code> / <code>defineField()</code> validate the type string before adding a field.</li>
+<li><strong>104 vs 105 Fail-on-Switch Guard:</strong> In Python <code>v3.6.0</code>, calling the legacy <code>104</code> writer <code>bejson_core_add_record()</code> on a <code>105</code>-series document **raises <code>E_FORMAT_UNSUPPORTED</code>** instead of silently appending a row without <code>record_uuid</code>.</li>
+</ol>
+<pre><code class="language-typescript">// TypeScript: Lib_TS/Core/lib_bejson_Core_bejson_core_105.ts (v1.4.0)
+export function addRecord105(doc: BEJSONDocument, values: BEJSONValue[]): AddRecordResult {
+  _assert105(doc, "addRecord105");
+  if (values.length !== doc.Fields.length) {
+    throw new BEJSONCoreError(
+      9,
+      "E_RECORD_LENGTH_MISMATCH: addRecord105 expects " + doc.Fields.length +
+      " values, got " + values.length
+    );
+  }
+  doc.Fields.forEach((f, j) =&gt; _checkValueType(f, values[j], "addRecord105 value"));
+  const record_uuid = _generateUUIDv4();
+  doc.Values.push([record_uuid, ...values]);
+  return { record_uuid, row_index: doc.Values.length - 1 };
+}</code></pre>
+<p>And here is the matching Python batch transaction pattern (<code>bejson_core_transaction(doc)</code>), which suspends intermediate cache rebuilds during bulk inserts and validates cleanly:</p>
+<pre><code class="language-python"># Python: Bulk 105 inserts inside a transaction block
+from lib_bejson_Core_bejson_core import (
+    bejson_core_transaction,
+    bejson_core_add_record_105,
+)
+
+rows_to_insert = [
+    ["alpha-node", 10, True],
+    ["beta-node", None, False],
+]
+
+with bejson_core_transaction(doc):
+    for row_values in rows_to_insert:
+        bejson_core_add_record_105(doc, row_values)</code></pre>
+<h3 id="cross-language-error-code-null-coercion-parity-agentsmd-69-11">Cross-Language Error Code & Null Coercion Parity (<code>AGENTS.MD</code> §6.9 & §11)</h3>
+<p>Error codes <code>1–139</code> are shared across Python, JavaScript, TypeScript, and Bash (<code>lib_bejson_Core_bejson_errors.{py,js,ts,sh}</code>). Every language must emit the exact same numeric code for the same failure mode—for example, <code>57 E_MFDB_CORE_DUPLICATE_ENTITY_NAME</code> must be <code>57</code> in Python, JS, TS, and Bash.</p>
+<p>Look at the official error code ownership map in <code>AGENTS.MD</code> §6.9 so you never collide with reserved system ranges:</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+  <th>Code Range</th>
+  <th>Owner / Domain</th>
+  <th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>1–129</code></td>
+  <td><strong>Core</strong></td>
+  <td><code>90–109</code> retired; <code>110–114</code> = Format 105 schema constraints</td>
+</tr>
+<tr>
+  <td><code>130–159</code></td>
+  <td>Nesting</td>
+  <td>Legacy nested BEJSON</td>
+</tr>
+<tr>
+  <td><code>160–189</code></td>
+  <td>Extension</td>
+  <td>Core extensions</td>
+</tr>
+<tr>
+  <td><code>190–199</code></td>
+  <td><strong>FREE</strong></td>
+  <td>Safe for consumer apps</td>
+</tr>
+<tr>
+  <td><code>200–249</code></td>
+  <td>AI_Core</td>
+  <td><code>ERR_AI_*</code></td>
+</tr>
+<tr>
+  <td><code>250–289</code></td>
+  <td>Standards / Cognition</td>
+  <td><code>250–269</code> Standards, <code>270–289</code> Cognition</td>
+</tr>
+<tr>
+  <td><code>300–499</code></td>
+  <td>BEHTML / Menus / Job / Diagrams / Bookmaker / EBook / Lists</td>
+  <td>Domain-reserved blocks</td>
+</tr>
+<tr>
+  <td><code>500–539</code></td>
+  <td>Graphics / Gaming_Editors</td>
+  <td><code>500–519</code> Graphics, <code>520–539</code> Gaming_Editors</td>
+</tr>
+<tr>
+  <td><code>540–579</code></td>
+  <td>Agent Core</td>
+  <td>Reserved for Agent Core</td>
+</tr>
+<tr>
+  <td><code>580–669</code></td>
+  <td>Metrics / Browser / Canvas / Canvas_Flow</td>
+  <td>Subsystem-reserved blocks</td>
+</tr>
+<tr>
+  <td><code>670+</code></td>
+  <td><strong>FREE</strong></td>
+  <td>Safe for consumer apps</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Now let's talk about <strong>Null Coercion Parity</strong> (<code>AGENTS.MD</code> §11). In JavaScript and TypeScript, naive coercion helpers love turning <code>null</code> into <code>NaN</code> (via <code>Number(null)</code> or <code>parseInt(null)</code>) or throwing <code>WRITE_TYPE_MISMATCH</code> on optional <code>integer</code> or <code>number</code> columns. In <code>libraries_105</code>, <code>_coerceValue</code> MUST pass <code>null</code> (<code>None</code> in Python) straight through untouched on typed cells without throwing <code>NaN</code> or <code>WRITE_TYPE_MISMATCH</code>.</p>
+<pre><code class="language-text">Null Coercion Gate (PY / JS / TS / SH):
+  input == null / None  ---&gt;  pass through as null / None (NO NaN, NO throw)
+  input != null         ---&gt;  validate against Field["type"] (string|integer|number|boolean|array|object)</code></pre>
+<p>Let's be crystal clear on why that invariant is non-negotiable: in <code>105SF</code> multi-entity files, every row from <code>Entity A</code> stores <code>null</code> in all columns belonging to <code>Entity B</code>. If <code>_coerceValue</code> ever turned <code>null</code> into <code>NaN</code> or threw a type error, <code>105SF</code> would implode on its very first insert. Cross-language null pass-through is what keeps <code>105SF</code> and nullable <code>105</code> columns portable across Python, Node.js, TypeScript, and Bash.</p>
+<p>Look at how <code>write_cell</code> / <code>writeCell</code> and error-code parity behave across Python, JavaScript, and Bash:</p>
+<pre><code class="language-python"># Python: Dual-key write_cell (addresses row by record_uuid and field by name or field_uuid)
+from lib_bejson_Core_bejson_core import bejson_core_write_cell
+from lib_bejson_Core_bejson_errors import E_RECORD_LENGTH_MISMATCH, E_TYPE_MISMATCH
+
+# Type-checked update: passing "not-an-int" into an integer column raises E_TYPE_MISMATCH
+bejson_core_write_cell(doc, record_uuid, "priority", 42)
+bejson_core_write_cell(doc, record_uuid, "priority", None)  # Nullable pass-through</code></pre>
+<pre><code class="language-javascript">// JavaScript: Lib_JS/Core/lib_bejson_Core_bejson_core.js + bejson_errors.js
+const path = require("path");
+const core = require(
+  path.join(process.env.ADMIN_LIBRARIES_105, "Lib_JS/Core/lib_bejson_Core_bejson_core.js")
+);
+const errors = require(
+  path.join(process.env.ADMIN_LIBRARIES_105, "Lib_JS/Core/lib_bejson_Core_bejson_errors.js")
+);
+
+// Null value in integer column passes through as null, never NaN
+const uuid = core.bejson_core_add_record_105(doc, ["gamma-node", null, true]);</code></pre>
+<pre><code class="language-bash"># Bash: Lib_SH/Core/lib_bejson_Core_bejson_errors.sh
+source "${ADMIN_LIBRARIES_105}/Lib_SH/Core/lib_bejson_Core_bejson_errors.sh"
+# Core error codes 1-139 (e.g. 57 E_MFDB_CORE_DUPLICATE_ENTITY_NAME) match PY/JS/TS 1:1</code></pre>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+  <th>Parity Check</th>
+  <th>Python (<code>Lib_PY</code>)</th>
+  <th>JS (<code>Lib_JS</code>)</th>
+  <th>TS (<code>Lib_TS</code>)</th>
+  <th>Bash (<code>Lib_SH</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Row Length Guard</strong></td>
+  <td><code>E_RECORD_LENGTH_MISMATCH</code> (<code>9</code>)</td>
+  <td><code>E_RECORD_LENGTH_MISMATCH</code> (<code>9</code>)</td>
+  <td><code>BEJSONCoreError(9, ...)</code></td>
+  <td>Exit / error code <code>9</code></td>
+</tr>
+<tr>
+  <td><strong>Cell Type Guard</strong></td>
+  <td><code>E_TYPE_MISMATCH</code></td>
+  <td><code>E_TYPE_MISMATCH</code></td>
+  <td><code>_checkValueType</code></td>
+  <td><code>bejson_core_*</code> type check</td>
+</tr>
+<tr>
+  <td><strong>Null Pass-Through</strong></td>
+  <td><code>None</code> preserved</td>
+  <td><code>null</code> preserved (no <code>NaN</code>)</td>
+  <td><code>null</code> preserved (no <code>NaN</code>)</td>
+  <td><code>null</code> preserved in <code>jq</code></td>
+</tr>
+<tr>
+  <td><strong>104-on-105 Guard</strong></td>
+  <td><code>bejson_core_add_record</code> raises</td>
+  <td><code>add_record_105</code> required</td>
+  <td><code>_assert105</code></td>
+  <td><code>105</code>-specific handler</td>
+</tr>
+</tbody>
+</table>
+</div>
+<pre><code class="language-python"># Python: Consumer error-code allocation (190-199 or 670+ ONLY per AGENTS.MD §6.9)
+from lib_bejson_Core_bejson_errors import BEJSONCoreError
+
+ERR_APP_INVALID_SLUG = 190  # Free consumer range (never hijack 1-189 or 200-669)
+
+def assert_valid_slug(slug: str) -&gt; None:
+    if not slug or " " in slug:
+        raise BEJSONCoreError(f"[{ERR_APP_INVALID_SLUG}] Invalid slug: {slug!r}")</code></pre>
+<pre><code class="language-json">{
+  "Format_Version": "105SF",
+  "Records_Type": ["Metric", "Alert"],
+  "Fields": [
+    {"name": "count", "type": "integer", "Record_Type_Parent": "Metric", "field_uuid": "11111111-1111-4111-8111-111111111111"},
+    {"name": "message", "type": "string", "Record_Type_Parent": "Alert", "field_uuid": "22222222-2222-4222-8222-222222222222"}
+  ],
+  "Values": [
+    ["Metric", "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa", 42, null],
+    ["Alert", "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb", null, "Disk threshold reached"]
+  ]
+}</code></pre>
+<p>Notice how <code>Metric</code> stores <code>null</code> in the <code>Alert.message</code> column and <code>Alert</code> stores <code>null</code> in the <code>Metric.count</code> column—both pass through <code>_coerceValue</code> untouched across Python, JavaScript, TypeScript, and Bash.</p>
+<p>If a JS or TS module ever turns a nullable <code>integer</code> cell into <code>NaN</code>, that is a Core parity violation—fix <code>_coerceValue</code> in the library (only when explicitly authorized), never paper over it with <code>if (val === "NaN")</code> hacks in application code. Remember: cross-language error-code and null-coercion parity is what makes polyglot BEJSON pipelines deterministic.</p>
+<p>When in doubt, run <code>lib_bejson_Core_bejson_errors</code> parity checks in your test suite so every runtime emits identical numeric codes (<code>1–139</code>) and preserves <code>null</code>/<code>None</code> across all six canonical field types.</p>
+<hr>
+<h2 id="chapter-6-mfdb-v140-orchestration-and-the-return-shape-gotcha">Chapter 6: MFDB v1.40 Orchestration and the Return-Shape Gotcha</h2>
+<p>Single-file <code>105</code> and <code>105SF</code> tables are great until your application grows ten entity types, binary media manifests, and cross-table foreign keys. That is where <strong>MFDB v1.40</strong> takes over: one <code>105a.mfdb.bejson</code> manifest coordinating dense <code>105</code> entity files (<code>data/*.105.bejson</code>) linked by <code>Parent_Hierarchy</code>.</p>
+<p>First, watch the default trap in <code>AGENTS.MD</code> §6.6: when creating a new MFDB via <code>mfdb_core_create_database()</code>, you <strong>must</strong> pass <code>mfdb_version="1.40"</code> explicitly. If you omit it, the function defaults to <code>"1.31"</code> (Foundational Era).</p>
+<p>Look at what an Integrity Era <code>105a.mfdb.bejson</code> manifest tracks for each child entity:</p>
+<ul>
+<li>Entity name, relative <code>data/&lt;entity&gt;.105.bejson</code> path, <code>record_count</code>, and SHA-256 table digest.</li>
+<li>Child entity files declare <code>Parent_Hierarchy: "../105a.mfdb.bejson"</code> and <code>Network_Role: "Slave"</code> for bidirectional verification.</li>
+</ul>
+<p>Now look at the actual four-language MFDB v1.40 parity matrix:</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+  <th>MFDB Capability</th>
+  <th>Python (<code>mfdb_core.py</code>, 2,159 L)</th>
+  <th>JavaScript (<code>mfdb_core.js</code>, 56,582 B)</th>
+  <th>TypeScript (<code>mfdb_core.ts</code>, 36,413 B)</th>
+  <th>Bash (<code>mfdb_core.sh</code>, 67,271 B)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>105 Entity CRUD</strong></td>
+  <td><code>mfdb_core_add/update/delete_entity_record_105</code></td>
+  <td><code>mfdb_core_add/update/delete_entity_record_105</code></td>
+  <td><strong>NONE</strong> (language gap)</td>
+  <td><code>mfdb_core_add/update/delete_entity_record_105</code></td>
+</tr>
+<tr>
+  <td><strong>Add Return Shape</strong></td>
+  <td>Returns **entity <code>doc</code>** (<code>doc["Values"][-1][0]</code> = UUID)</td>
+  <td>Returns **<code>{ record_uuid, doc }</code>**</td>
+  <td>N/A</td>
+  <td>CLI / stdout</td>
+</tr>
+<tr>
+  <td><strong>FK Referential Integrity</strong></td>
+  <td><code>mfdb_core_enable_ref_integrity</code> (<code>restrict</code>/<code>cascade</code>/<code>null</code>)</td>
+  <td><code>mfdb_core_enable_ref_integrity</code></td>
+  <td>N/A</td>
+  <td>Basic</td>
+</tr>
+<tr>
+  <td><strong>Meta-GUID Debug Log</strong></td>
+  <td><code>mfdb_core_enable_debug</code>, <code>detect_schema_drift</code></td>
+  <td>Partial</td>
+  <td>Partial</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td><strong>Federation</strong></td>
+  <td><code>mfdb_federation_push_config</code> / <code>poll_dropzone</code> / <code>distill_logs</code></td>
+  <td>—</td>
+  <td>—</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td><strong>Deep Verify & Self-Heal</strong></td>
+  <td><code>mfdb_core_deep_verify</code>, <code>mfdb_core_self_heal</code></td>
+  <td>Partial</td>
+  <td>—</td>
+  <td>Partial</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="the-return-shape-gotcha-agentsmd-9">The Return-Shape Gotcha (<code>AGENTS.MD</code> §9)</h3>
+<p>Look closely at row 2 of that table. This is the single sharpest parity trap in <code>libraries_105</code>:</p>
+<ul>
+<li>In <strong>Python</strong>, <code>mfdb_core_add_entity_record_105(manifest_path, entity_name, values)</code> returns the <strong>updated entity document dict</strong> (<code>doc</code>). To grab the newly minted UUID, you read <code>doc["Values"][-1][0]</code>.</li>
+<li>In <strong>JavaScript</strong>, <code>mfdb_core_add_entity_record_105(manifest_path, entity_name, values)</code> returns **<code>{ record_uuid, doc }</code>**.</li>
+<li>Also watch <strong>entity vs document indexing</strong> (<code>AGENTS.MD</code> §9): <code>mfdb_core_load_entity(manifest, entity_name)</code> returns a <strong>list of dicts</strong> (row dictionaries keyed by field name), whereas document-level functions (<code>bejson_core_load_file</code>) return a <strong>BEJSON document dict</strong> whose <code>Values</code> are positional lists. Never mix the two indexing styles.</li>
+</ul>
+<pre><code class="language-python"># Python: Lib_PY/Core/lib_bejson_Core_mfdb_core.py (v3.1.0)
+from lib_bejson_Core_mfdb_core import (
+    mfdb_core_create_database,
+    mfdb_core_enable_ref_integrity,
+    mfdb_core_add_entity_record_105,
+    mfdb_core_update_entity_record_105,
+    mfdb_core_delete_entity_record_105,
+    mfdb_core_load_entity,
+)
+
+manifest = "storage/mfdb/site_master/105a.mfdb.bejson"
+mfdb_core_enable_ref_integrity(manifest)
+
+# Returns the entity doc! New UUID is at doc["Values"][-1][0]
+entity_doc = mfdb_core_add_entity_record_105(
+    manifest,
+    "PageRecord",
+    ["core-parity-guide", "cat-uuid-001"],
+)
+new_record_uuid = entity_doc["Values"][-1][0]
+
+# Update and delete by record_uuid
+mfdb_core_update_entity_record_105(
+    manifest, "PageRecord", new_record_uuid, {"slug": "core-parity-v2"}
+)
+
+# Load entity rows as dicts (NOT positional lists)
+rows = mfdb_core_load_entity(manifest, "PageRecord")
+for rec in rows:
+    print(rec["record_uuid"], rec["slug"])
+
+mfdb_core_delete_entity_record_105(manifest, "PageRecord", new_record_uuid)</code></pre>
+<pre><code class="language-javascript">// JavaScript: Lib_JS/Core/lib_bejson_Core_mfdb_core.js
+const path = require("path");
+const mfdb = require(
+  path.join(process.env.ADMIN_LIBRARIES_105, "Lib_JS/Core/lib_bejson_Core_mfdb_core.js")
+);
+
+// Returns { record_uuid, doc } — NOT just doc!
+const { record_uuid, doc } = mfdb.mfdb_core_add_entity_record_105(
+  "storage/mfdb/site_master/105a.mfdb.bejson",
+  "PageRecord",
+  ["core-parity-guide", "cat-uuid-001"]
+);</code></pre>
+<pre><code class="language-bash"># Bash: Lib_SH/Core/lib_bejson_Core_mfdb_core.sh (requires jq)
+source "${ADMIN_LIBRARIES_105}/Lib_SH/Core/lib_bejson_Core_mfdb_core.sh"
+mfdb_core_add_entity_record_105 \
+  "storage/mfdb/site_master/105a.mfdb.bejson" \
+  "PageRecord" \
+  '["core-parity-guide", "cat-uuid-001"]'</code></pre>
+<p>Assuming Python's return shape inside a Node script will crash your pipeline faster than my mechanical switches jam on Cheeto dust. Also note <strong>TypeScript's gap</strong>: <code>Lib_TS/Core/lib_bejson_Core_mfdb_core.ts</code> has <strong>no MFDB entity-record CRUD</strong> (<code>AGENTS.MD</code> §5). If you are building a TypeScript service that needs MFDB writes, you either use standalone <code>105</code>/<code>105SF</code> documents or shell out to a Python CLI worker.</p>
+<h3 id="phase-6-referential-integrity-restrict-cascade-null">Phase 6 Referential Integrity (<code>restrict | cascade | null</code>)</h3>
+<p>In Python (<code>lib_bejson_Core_mfdb_core.py</code>, <code>v3.1.0</code>), Phase 6 Referential Integrity is controlled by a manifest switch (<code>mfdb_core_enable_ref_integrity</code> / <code>mfdb_core_disable_ref_integrity</code>), giving <strong>zero overhead when off</strong>. When enabled:</p>
+<pre><code class="language-text">Delete Cascade Graph (mfdb_core_delete_entity_record_105):
+  Target Row (Category: cat-uuid-001)
+     |-- Child Entity A (fk_on_delete="restrict") -&gt; ABORT (E_MFDB_FK_RESTRICT_VIOLATION)
+     |-- Child Entity B (fk_on_delete="cascade")  -&gt; Delete child rows (cycle-guarded)
+     +-- Child Entity C (fk_on_delete="null")     -&gt; Set FK cell to null/None</code></pre>
+<ol>
+<li>On every <code>105</code> write (<code>add</code> / <code>update</code>), any field declaring <code>fk_target_entity</code> is checked against the target entity's live <code>record_uuid</code> set. Missing targets raise <code>E_MFDB_FK_UNRESOLVED</code>.</li>
+<li>On <code>mfdb_core_delete_entity_record_105</code>, the engine walks every referencing entity and applies <code>fk_on_delete</code> (<code>restrict</code>, <code>cascade</code> with cycle guard <code>E_MFDB_FK_CASCADE_CYCLE</code>, or <code>null</code>).</li>
+<li><code>mfdb_core_check_entity_droppable(manifest_path, entity_name)</code> provides a read-only check before dropping an entity table.</li>
+</ol>
+<pre><code class="language-python"># Python: Creating an MFDB v1.40 store + batch updates + Meta-GUID debug telemetry
+from lib_bejson_Core_mfdb_core import (
+    mfdb_core_create_database,
+    mfdb_core_update_entity_record_batch_105,
+    mfdb_core_check_entity_droppable,
+    mfdb_core_enable_debug,
+    mfdb_core_detect_schema_drift,
+)
+
+# Always pass mfdb_version="1.40" explicitly (default is "1.31")
+mfdb_core_create_database("storage/mfdb/new_portal/105a.mfdb.bejson", mfdb_version="1.40")
+
+# Batch update multiple 105 rows by record_uuid in a single lock acquisition
+mfdb_core_update_entity_record_batch_105(
+    manifest,
+    "PageRecord",
+    [
+        (new_record_uuid, {"slug": "core-parity-v2"}),
+    ],
+)
+
+# Read-only FK dependency check before dropping an entity
+blockers = mfdb_core_check_entity_droppable(manifest, "Category")
+if blockers:
+    raise RuntimeError(f"Cannot drop Category, still referenced by: {blockers}")
+
+# Meta-GUID debug entity (meta-{uuid4}): zero overhead when Debug_Mode is off
+mfdb_core_enable_debug(manifest)
+drift = mfdb_core_detect_schema_drift(manifest)  # returns {} when clean</code></pre>
+<h3 id="federation-journal-recovery-python-only">Federation & Journal Recovery (Python Only)</h3>
+<p>In <code>Lib_PY/Core/lib_bejson_Core_mfdb_core.py</code>, multi-node deployments can also use:</p>
+<ul>
+<li><code>mfdb_federation_push_config(config_doc, slave_target_path)</code> — atomic drop-zone push from Master to Slave.</li>
+<li><code>mfdb_federation_poll_dropzone(...)</code> — Slave polls its drop-zone for incoming configs.</li>
+<li><code>mfdb_federation_distill_logs(...)</code> — Slave truncates overflow rows and pushes distilled metrics to Master.</li>
+<li><code>mfdb_core_recover_journal(manifest_path)</code> — recovers incomplete operations from write-ahead journals.</li>
+<li><code>mfdb_core_sync_manifest_count(manifest_path, entity_name)</code> & <code>mfdb_core_get_stats(manifest_path)</code> — synchronize manifest <code>record_count</code> values and inspect per-entity row counts.</li>
+</ul>
+<p>And remember the locking rule from Chapter 4: <code>mfdb_core_add/update/delete_entity_record_105</code> lock internally via <code>ResilientPIDLock</code>, so <strong>never</strong> wrap them in an external <code>ResilientPIDLock</code> on the same entity file. Always inspect <code>Doc["Values"][-1][0]</code> in Python versus <code>{ record_uuid, doc }</code> in JS.</p>
+<p>That single return-shape check saves hours of cross-language debugging when mixing Python and Node.js MFDB consumers.</p>
+<hr>
+<h2 id="chapter-7-cross-language-validators-and-104105-upgrade-asymmetry">Chapter 7: Cross-Language Validators and <code>104→105</code> Upgrade Asymmetry</h2>
+<p>Never trust <code>py_compile</code>, <code>tsc --noEmit</code>, or a bare <code>JSON.parse()</code> to tell you a BEJSON store is valid. Syntax checks only prove your brackets match; they do not prove your <code>field_uuid</code> headers, <code>record_uuid</code> offsets, <code>105SF</code> discriminators, or MFDB <code>Parent_Hierarchy</code> links are intact. Every Core write path in <code>libraries_105</code> must pass structural validation before it ever touches production builds.</p>
+<p>Here is the validator and <code>104→105</code> upgrade parity matrix across all four languages:</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+  <th>Validation / Upgrade Task</th>
+  <th>Python (<code>Lib_PY/Core</code>)</th>
+  <th>JS (<code>Lib_JS/Core</code>)</th>
+  <th>TS (<code>Lib_TS/Core</code>)</th>
+  <th>Bash (<code>Lib_SH/Core</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Full Document Validate</strong></td>
+  <td><code>validate_bejson(data, is_file=...)</code></td>
+  <td><code>validate_bejson(...)</code></td>
+  <td><code>validateDocument(...)</code></td>
+  <td><code>bejson_validator_validate_file</code></td>
+</tr>
+<tr>
+  <td>**<code>105SF</code> Validate**</td>
+  <td><code>validate_sf_document</code> / <code>validate_sf_file</code></td>
+  <td><code>lib_bejson_Core_bejson_validator.js</code></td>
+  <td><code>lib_bejson_Core_bejson_validators.ts</code></td>
+  <td><code>lib_bejson_Core_bejson_validator.sh</code></td>
+</tr>
+<tr>
+  <td><strong>MFDB Validate</strong></td>
+  <td><code>validate_mfdb_database(manifest, strict_fk=...)</code></td>
+  <td><code>lib_bejson_Core_mfdb_validator.js</code></td>
+  <td><code>lib_bejson_Core_mfdb_validators.ts</code></td>
+  <td><code>lib_bejson_Core_mfdb_validator.sh</code></td>
+</tr>
+<tr>
+  <td>**<code>mfdb140</code> Package Check**</td>
+  <td><code>mfdb_validator_validate_mfdb140_package</code></td>
+  <td><code>lib_bejson_Core_mfdb_validator.js</code></td>
+  <td><code>lib_bejson_Core_mfdb_validators.ts</code></td>
+  <td><code>lib_bejson_Core_mfdb_validator.sh</code></td>
+</tr>
+<tr>
+  <td>**<code>104 → 105</code> Upgrade**</td>
+  <td><code>bejson_core_upgrade_to_105</code> / <code>_dry_run</code></td>
+  <td><strong>NONE</strong> (language gap)</td>
+  <td><code>upgradeTo105</code> (memory-only)</td>
+  <td><strong>NONE</strong> (language gap)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="watch-the-validator-return-shapes-agentsmd-9">Watch the Validator Return Shapes (<code>AGENTS.MD</code> §9)</h3>
+<p>Do not assume every validator returns a boolean or a uniform dict. <code>AGENTS.MD</code> §9 documents three distinct return shapes across the Core validators, and mixing them up is a classic <code>skill issue</code>:</p>
+<ol>
+<li>**<code>validate_*</code> functions** (<code>validate_bejson</code>, <code>validate_sf_document</code>, <code>validate_mfdb_database</code>) return <strong>result objects</strong> exposing <code>.valid</code> (<code>bool</code>) plus <code>.errors</code> and <code>.warnings</code>.</li>
+<li><strong>Deep/integrity scanners</strong> (<code>*_deep_verify</code>, <code>*_check_referential_integrity</code>, <code>*_check_105_*</code>) return <strong>lists</strong> (<code>[]</code> = clean, non-empty = failures found).</li>
+<li><strong>Schema drift checks</strong> (<code>mfdb_core_detect_schema_drift</code>) return a <strong>dict</strong> (<code>{}</code> = no drift).</li>
+</ol>
+<pre><code class="language-python"># Python: Mandatory validation gate before shipping any store or MFDB change
+from lib_bejson_Core_bejson_validator import validate_bejson, validate_sf_file
+from lib_bejson_Core_mfdb_validator import (
+    validate_mfdb_database,
+    mfdb_validator_check_referential_integrity,
+    mfdb_validator_validate_mfdb140_package,
+)
+
+# 1. Standalone 105 / 105a file
+doc_res = validate_bejson("data/categories.105.bejson", is_file=True)
+assert doc_res.valid, f"BEJSON validation failed: {doc_res.errors}"
+
+# 2. 105SF multi-entity file
+sf_res = validate_sf_file("data/unified_store.105sf.bejson", strict_fk=True)
+assert sf_res.valid, f"105SF validation failed: {sf_res.errors}"
+
+# 3. Full MFDB v1.40 database + FK integrity list
+mfdb_res = validate_mfdb_database("storage/mfdb/site_master/105a.mfdb.bejson", strict_fk=True)
+assert mfdb_res.valid, f"MFDB validation failed: {mfdb_res.errors}"
+
+fk_issues = mfdb_validator_check_referential_integrity("storage/mfdb/site_master/105a.mfdb.bejson")
+assert fk_issues == [], f"FK violations: {fk_issues}"</code></pre>
+<p>And here is the exact same validation gate in JavaScript, TypeScript, and Bash:</p>
+<pre><code class="language-javascript">// JavaScript: Lib_JS/Core/lib_bejson_Core_bejson_validator.js
+const path = require("path");
+const validator = require(
+  path.join(process.env.ADMIN_LIBRARIES_105, "Lib_JS/Core/lib_bejson_Core_bejson_validator.js")
+);
+const result = validator.validate_bejson("data/categories.105.bejson", true);
+if (!result.valid) {
+  throw new Error("Validation failed: " + JSON.stringify(result.errors));
+}</code></pre>
+<pre><code class="language-typescript">// TypeScript: Lib_TS/Core/lib_bejson_Core_bejson_validators.ts
+import { validateDocument } from "./lib_bejson_Core_bejson_validators";
+
+const check = validateDocument(doc);
+if (!check.valid) {
+  throw new Error(`TS validation failed: ${check.errors.join("; ")}`);
+}</code></pre>
+<pre><code class="language-bash"># Bash: Lib_SH/Core/lib_bejson_Core_bejson_validator.sh
+source "${ADMIN_LIBRARIES_105}/Lib_SH/Core/lib_bejson_Core_bejson_validator.sh"
+bejson_validator_validate_file "data/categories.105.bejson" || exit 30</code></pre>
+<h3 id="what-lib_bejson_core_bejson_validatorpy-v350-enforces">What <code>lib_bejson_Core_bejson_validator.py</code> (<code>v3.5.0</code>) Enforces</h3>
+<p>Look at the actual enforcement pipeline inside <code>Lib_PY/Core/lib_bejson_Core_bejson_validator.py</code>:</p>
+<ul>
+<li>**Canonical Field Types (<code>VALID_FIELD_TYPES</code>):** Unconditionally rejects any <code>Field["type"]</code> outside the 6 canonical JSON primitive/container types (<code>string</code>, <code>integer</code>, <code>number</code>, <code>boolean</code>, <code>array</code>, <code>object</code>) across all versions (<code>104</code> and <code>105</code>).</li>
+<li>**Strict Integrity (<code>bejson_validator_check_105_strict_integrity</code>):** Enforces unique <code>field_uuid</code> per field, unique <code>record_uuid</code> at the format-correct row offset (<code>0</code> for <code>105</code>/<code>105a</code>, <code>1</code> for <code>105SF</code>), and the <strong>Fail-on-Switch</strong> constraint—meaning a <code>104</code> file whose <code>Format_Version</code> header was manually edited to <code>"105"</code> without minting UUIDs fails loudly here instead of silently corrupting data downstream.</li>
+<li>**105 Value & Offset Parity (<code>bejson_validator_check_105_values</code>):** Enforces row length (<code>len(Fields) + 1</code>), offset-aware cell types, <code>Records_Type</code> count, <code>105a</code> primitives-only rules, and <code>Record_Type_Parent</code> ownership rules.</li>
+<li>**Advisory UUID Format Check (<code>bejson_validator_check_105_uuid_format</code>):** Emits warnings for malformed UUID strings without breaking legacy recovery paths.</li>
+<li><strong>Removed Schema-Value Bloat:</strong> Per <code>v3.3.0</code>, <code>bejson_validator_check_105_schema_constraints()</code> (<code>required</code>, <code>unique</code>, <code>enum</code>, <code>min</code>/<code>max</code>, <code>minLength</code>/<code>maxLength</code>) was removed completely—only UUID integrity, FK structural checks, and canonical types remain.</li>
+</ul>
+<pre><code class="language-text">Validation Pipeline (105 / 105a / 105SF):
+  validate_bejson() / validate_sf_document()
+     |-- 1. Envelope &amp; Format_Version check
+     |-- 2. VALID_FIELD_TYPES check (6 canonical types)
+     |-- 3. field_uuid + record_uuid uniqueness + Fail-on-Switch
+     |-- 4. Offset-aware row length &amp; cell type check
+     +-- 5. Strict FK check (when strict_fk=True)</code></pre>
+<h3 id="104-105-atomic-upgrade-asymmetry"><code>104 → 105</code> Atomic Upgrade Asymmetry</h3>
+<p>If you are migrating Foundational Era <code>104</code> files to Integrity Era <code>105</code>, <strong>Python is the only runtime with a complete atomic upgrade pipeline</strong>:</p>
+<ul>
+<li><strong>Python:</strong> <code>bejson_core_upgrade_to_105</code> (and <code>bejson_core_upgrade_to_105_dry_run</code>) performs in-place atomic upgrades with UUID minting and post-upgrade validation.</li>
+<li><strong>TypeScript:</strong> <code>upgradeTo105</code> operates <strong>in memory only</strong>—you must handle locking/persistence yourself (and TS has no PID lock).</li>
+<li><strong>JavaScript & Bash:</strong> **No <code>104 → 105</code> upgrade tool exists.**</li>
+</ul>
+<pre><code class="language-python"># Python: Safe dry-run + atomic 104 -&gt; 105 upgrade
+from lib_bejson_Core_bejson_core import (
+    ResilientPIDLock,
+    bejson_core_upgrade_to_105_dry_run,
+    bejson_core_upgrade_to_105,
+)
+
+legacy_file = "data/legacy_table.104.bejson"
+preview = bejson_core_upgrade_to_105_dry_run(legacy_file)
+if preview["ready"]:
+    with ResilientPIDLock(legacy_file, timeout_seconds=10.0):
+        bejson_core_upgrade_to_105(legacy_file)</code></pre>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+  <th>Validator / Scanner Function</th>
+  <th>Return Type</th>
+  <th>Clean Condition</th>
+  <th>Failure Condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>validate_bejson()</code> / <code>validateDocument()</code></td>
+  <td>Result object</td>
+  <td><code>.valid is True</code></td>
+  <td><code>.errors</code> non-empty</td>
+</tr>
+<tr>
+  <td><code>validate_sf_file()</code> / <code>validate_mfdb_database()</code></td>
+  <td>Result object</td>
+  <td><code>.valid is True</code></td>
+  <td><code>.errors</code> non-empty</td>
+</tr>
+<tr>
+  <td><code>mfdb_core_deep_verify()</code></td>
+  <td><code>list[dict]</code></td>
+  <td><code>[]</code> (empty list)</td>
+  <td>Non-empty issue dicts</td>
+</tr>
+<tr>
+  <td><code>mfdb_validator_check_referential_integrity()</code></td>
+  <td><code>list</code></td>
+  <td><code>[]</code> (empty list)</td>
+  <td>Non-empty FK violations</td>
+</tr>
+<tr>
+  <td><code>mfdb_core_detect_schema_drift()</code></td>
+  <td><code>dict</code></td>
+  <td><code>{}</code> (empty dict)</td>
+  <td>Non-empty entity drift map</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="format-105-integrity-constraint-codes-110114">Format 105 Integrity Constraint Codes (<code>110–114</code>)</h3>
+<p>Remember from <code>AGENTS.MD</code> §6.9: codes <code>90–109</code> (<code>E90–E95</code>) were retired; Format 105 structural constraints now live in codes <code>110–114</code>:</p>
+<ul>
+<li>Missing or duplicate <code>field_uuid</code> in <code>Fields</code></li>
+<li>Missing or duplicate <code>record_uuid</code> at column <code>0</code> (<code>105</code>/<code>105a</code>) or column <code>1</code> (<code>105SF</code>)</li>
+<li>Fail-on-Switch violation (<code>Format_Version: "105"</code> on a <code>104</code> payload without UUIDs)</li>
+<li>Offset-aware row length or type mismatch</li>
+<li>Broken <code>Parent_Hierarchy</code> or missing manifest entity checksum in <code>MFDB v1.40</code></li>
+</ul>
+<p>Always run <code>bejson_core_upgrade_to_105_dry_run()</code> before executing <code>bejson_core_upgrade_to_105()</code> in production so you catch malformed legacy rows before touching disk.</p>
+<pre><code class="language-python"># Python: Validate a packed mfdb140 (Chunked-105a) container before unpacking
+from lib_bejson_Core_mfdb_validator import (
+    mfdb_validator_is_mfdb140_package,
+    mfdb_validator_validate_mfdb140_package,
+)
+
+if mfdb_validator_is_mfdb140_package(pkg_doc):
+    pkg_report = mfdb_validator_validate_mfdb140_package(pkg_doc)
+    assert pkg_report.get("valid"), f"Invalid mfdb140 container: {pkg_report}"</code></pre>
+<p>So if an architect asks for a Node.js migration script to upgrade legacy <code>104</code> stores to <code>105</code>, tell them straight: <code>rtfm</code> per <code>AGENTS.MD</code> §5 and run the Python upgrader.</p>
+<hr>
+<h2 id="chapter-8-running-the-50-entry-point-test-matrix-and-bejson_cms-adoption-path">Chapter 8: Running the 50-Entry-Point Test Matrix and <code>BEJSON_CMS</code> Adoption Path</h2>
+<p>Claims without passing tests are worthless. Anyone can write a 20-page architecture slide deck claiming "full polyglot parity"; only a passing cross-language test suite proves it on disk. <code>AGENTS.MD</code> §8 documents the exact verification matrix for <code>libraries_105</code> (last full run: <strong>50 of 50 test entry points exiting 0</strong>—19 Python, 10 JavaScript, 9 Bash, plus TypeScript strict type-check and 9 compiled test files):</p>
+<pre><code class="language-bash"># Python Core &amp; Family Suites (19 entry points total)
+PYTHONDONTWRITEBYTECODE=1 python3 Lib_PY/Core/tests/test_mfdb_spec_levels_suite.py
+PYTHONDONTWRITEBYTECODE=1 python3 Lib_PY/Standards/tests/test_standards.py
+PYTHONDONTWRITEBYTECODE=1 python3 Lib_PY/Taxonomies/tests/test_taxonomies.py
+PYTHONDONTWRITEBYTECODE=1 python3 Lib_PY/IntegrityCMS/tests/test_cms_admin_security.py
+PYTHONDONTWRITEBYTECODE=1 python3 Lib_PY/Core/cli/CLI_Doc_Chunker/tests/test_flask_hardening.py
+
+# JavaScript Core Suites (10 entry points total)
+node Lib_JS/Core/tests/test_mfdb_spec_levels_suite.js
+node Lib_JS/Core/tests/test_phase6_ref_integrity.js
+
+# TypeScript Strict Compile + Compiled Test Execution
+npx tsc -p Lib_TS/tsconfig.json --noEmit
+cd Lib_TS/Core &amp;&amp; tsc --target es2020 --module commonjs --moduleResolution node10 \
+  --skipLibCheck --strict --types node --outDir "$TMPDIR/ts_out" index.ts tests/*.ts
+for test_file in "$TMPDIR"/ts_out/tests/*.js; do
+  node "$test_file"
+done
+
+# Bash Core Suite (9 entry points total; requires bash &gt;= 4.4 + jq)
+bash Lib_SH/Core/tests/test_mfdb_spec_levels.sh</code></pre>
+<p>Notice three critical testing and governance rules from <code>AGENTS.MD</code> §8 and §11:</p>
+<ol>
+<li><strong>TypeScript Tests Must Be Compiled and Executed:</strong> <code>tsc --noEmit</code> only proves type-checking. Actual runtime verification requires compiling <code>index.ts</code> and <code>tests/*.ts</code> to CommonJS in <code>$TMPDIR/ts_out</code> (never <code>/tmp</code> on Termux, where rootfs is read-only) and executing every compiled <code>.js</code> test file under Node.js.</li>
+<li><strong>Self-Tracking MFDB Ledger Synchronization:</strong> Every package bump, new family registration, error code addition, or version anchor update in <code>libraries_105</code> MUST atomically update the <code>BEJSON/</code> self-tracking MFDB (<code>105a.mfdb.bejson</code>, <code>data/errors.bejson</code>, <code>data/families.bejson</code>, <code>data/metadata.bejson</code>, <code>data/library_changes.bejson</code>) and verify:</li>
+</ol>
+<pre><code class="language-python">   from lib_bejson_Core_mfdb_validator import validate_mfdb_database
+   assert validate_mfdb_database("BEJSON/105a.mfdb.bejson").valid is True</code></pre>
+<p>Shipping a package with a stale <code>BEJSON/</code> ledger or duplicate EAV keys in <code>metadata.bejson</code> is an immediate release failure.</p>
+<ol>
+<li><strong>Test Schema Synchronization:</strong> Whenever canonical seed registries, defaults, or schemas change, update all test assertions and fixture baselines in the same atomic commit. Tests must never tolerate magic-number drift.</li>
+</ol>
+<h3 id="bridging-bejson_cms-to-libraries_105-core-parity">Bridging <code>BEJSON_CMS</code> to <code>libraries_105</code> Core Parity</h3>
+<p>Now let's connect this directly to <code>/storage/emulated/0/Admin/Dev/Repos/BEJSON_CMS</code> (<code>Project_Version: "1901"</code>, <code>Package_Version: 10</code>, <code>Schema_Version: "1.8.0"</code>). Today, <code>BEJSON_CMS</code> runs its live site on:</p>
+<ul>
+<li>A <code>104a</code> manifest (<code>storage/mfdb/site_master/104a.mfdb.bejson</code>) coordinating 14 entity <code>.bejson</code> files (<code>pagerecord.bejson</code>, <code>mediaasset.bejson</code>, <code>category.bejson</code>, <code>authorprofile.bejson</code>, <code>siteconfig.bejson</code>, <code>standaloneapp.bejson</code>, <code>authorprofile.bejson</code>, <code>navlink.bejson</code>, <code>sociallink.bejson</code>, <code>adunit.bejson</code>, <code>ai_profile.bejson</code>, <code>externalconfig.bejson</code>, <code>externalmedia.bejson</code>, <code>pagedocumentmetadata.bejson</code>, <code>pagevideometadata.bejson</code>).</li>
+<li>Two-part <code>104db</code> per-page content documents (<code>storage/mfdb/pages_db/&lt;uuid&gt;.json</code> with <code>Records_Type: ["PageMeta", "Content"]</code>).</li>
+<li>[<code>src/cms-manage.py</code>](file:///storage/emulated/0/Admin/Dev/Repos/BEJSON_CMS/src/cms-manage.py) (<code>VERSION = "18.15"</code>, 2,739 lines), where <code>get_db()</code> talks to <code>CMSCore.CMSCore(get_live_manifest_path())</code> and <code>_write_page_content_file()</code> writes <code>pages_db/&lt;uuid&gt;.json</code> atomically via <code>.tmp</code> + <code>os.replace()</code>.</li>
+<li>Four layered source directories (<code>src/infra/</code>, <code>src/domain/</code>, <code>src/services/</code>, <code>src/web/</code>) anchored by <code>BEJSON_CMS_Admin.py</code> (<code>v19.00</code>, <code>create_app()</code>).</li>
+</ul>
+<p>Look at a live <code>cms-manage.py status</code> snapshot from the repository:</p>
+<pre><code class="language-text">CMS Data Root: /storage/emulated/0/Admin/Dev/Repos/BEJSON_CMS/storage
+Live site manifest: .../storage/mfdb/site_master/104a.mfdb.bejson (exists: True)
+  Category       3 record(s)
+  AuthorProfile  5 record(s)
+  NavLink        2 record(s)
+  SocialLink     1 record(s)
+  SiteConfig     28 record(s)
+  PageRecord     24 record(s)
+  MediaAsset     111 record(s)
+  ExternalMedia  5 record(s)
+  StandaloneApp  4 record(s)
+  AdUnit         0 record(s)</code></pre>
+<p>Here is the exact migration and parity checklist for teams maintaining <code>BEJSON_CMS</code> alongside <code>libraries_105</code> Release 320:</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+  <th>Step</th>
+  <th>Action</th>
+  <th>Why It Matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>1. Keep Multi-Writer Ops in Python</strong></td>
+  <td>Route all <code>BEJSON_CMS</code> MFDB writes through Python (<code>cms-manage.py</code> / <code>CMSCore</code> / <code>ResilientPIDLock</code>)</td>
+  <td>JS and TS lack PID locks; concurrent Node writers will race and overwrite <code>104a.mfdb.bejson</code></td>
+</tr>
+<tr>
+  <td>**2. Isolate <code>104db</code> Content Files**</td>
+  <td>Route <code>pages_db/&lt;uuid&gt;.json</code> (<code>104db</code>) reads/writes through <code>lib_bejson_Core_legacy_core</code> when upgrading <code>src/lib/</code> to Release 320</td>
+  <td><code>104db</code> is deprecated and removed from official Core in <code>libraries_105</code></td>
+</tr>
+<tr>
+  <td>**3. Target <code>105</code> / <code>105SF</code> / <code>MFDB v1.40</code> for New Stores**</td>
+  <td>Pass <code>mfdb_version="1.40"</code> and <code>105a.mfdb.bejson</code> for new subsystems</td>
+  <td>Gains implicit <code>record_uuid</code>, <code>field_uuid</code>, <code>ResilientPIDLock</code>, and Phase 6 FK cascades</td>
+</tr>
+<tr>
+  <td><strong>4. Enforce Canonical CLI & Theme Gates</strong></td>
+  <td>Use <code>cms-manage.py page md-import</code> / <code>page update --md-file</code> (zero duplicate <code>&lt;h1&gt;</code>, zero stylesheet edits) + <code>publish --stylesheet dark.css</code></td>
+  <td>Prevents silent <code>light.css</code> flips and duplicate <code>&lt;h1&gt;</code> headings on <code>Article_Skeleton.html</code></td>
+</tr>
+<tr>
+  <td><strong>5. Validate Before Every Publish</strong></td>
+  <td>Run <code>validate_bejson</code> / <code>validate_mfdb_database</code> before <code>cms-manage.py publish</code></td>
+  <td>Catches schema drift, missing <code>field_uuid</code>, or broken <code>Parent_Hierarchy</code> before static HTML export</td>
+</tr>
+</tbody>
+</table>
+</div>
+<pre><code class="language-text">BEJSON_CMS -&gt; libraries_105 Release 320 Adoption Flow:
+
+  [Legacy 104a/104db CMS]
+         |
+         +--&gt; Isolate 104db pages_db/*.json behind legacy_core
+         +--&gt; Keep multi-writer locks in Python (ResilientPIDLock)
+         +--&gt; Validate via bejson_validator / mfdb_validator
+         +--&gt; Target 105SF &amp; MFDB v1.40 (105a.mfdb.bejson) for new stores
+         +--&gt; Publish via cms-manage.py publish --stylesheet dark.css</code></pre>
+<h3 id="final-verification-checklist-before-shipping">Final Verification Checklist Before Shipping</h3>
+<ol>
+<li>Confirm <code>PYTHONDONTWRITEBYTECODE=1</code> is set so zero <code>__pycache__/</code> or <code>.pyc</code> junk leaks into <code>Lib_PY/</code> or <code>src/</code>.</li>
+<li>Confirm all 50 test entry points in <code>libraries_105</code> exit <code>0</code> across Python, JS, TS, and Bash.</li>
+<li>Confirm <code>validate_mfdb_database</code> and <code>validate_bejson</code> return <code>.valid == True</code> on every modified store.</li>
+<li>Confirm <code>cms-manage.py publish --stylesheet dark.css</code> preserves <code>dark.css</code> and <code>Article_Skeleton.html</code> renders exactly one <code>&lt;h1&gt;</code>.</li>
+</ol>
+<h3 id="bejson_cms-command-to-core-mapping-srccms-managepy-v1815"><code>BEJSON_CMS</code> Command-to-Core Mapping (<code>src/cms-manage.py</code> v18.15)</h3>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+  <th>CLI Command</th>
+  <th>Underlying Layer / Handler</th>
+  <th>Storage Target & Write Contract</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>cms-manage.py status</code></td>
+  <td><code>get_db()</code> -> <code>CMSCore</code></td>
+  <td>Read-only scan of <code>storage/mfdb/site_master/104a.mfdb.bejson</code></td>
+</tr>
+<tr>
+  <td><code>cms-manage.py page md-import</code></td>
+  <td><code>cmd_page_md_import()</code> + <code>CMSCore</code></td>
+  <td>Converts <code>.md</code> -> HTML, writes <code>PageRecord</code> + <code>pages_db/&lt;uuid&gt;.json</code> (<code>104db</code>)</td>
+</tr>
+<tr>
+  <td><code>cms-manage.py page update --md-file</code></td>
+  <td><code>cmd_page_update()</code> + <code>_write_page_content_file()</code></td>
+  <td>Updates <code>PageRecord</code> + atomic <code>.tmp</code> -> <code>os.replace()</code> on <code>pages_db/&lt;uuid&gt;.json</code></td>
+</tr>
+<tr>
+  <td><code>cms-manage.py quick-post</code></td>
+  <td><code>cmd_quick_post()</code></td>
+  <td>Atomic post creation + auto-category resolution</td>
+</tr>
+<tr>
+  <td><code>cms-manage.py project update</code></td>
+  <td><code>cmd_project_update()</code></td>
+  <td>Updates <code>page_type='project'</code> manifest + content document</td>
+</tr>
+<tr>
+  <td><code>cms-manage.py publish --stylesheet dark.css</code></td>
+  <td><code>cmd_publish()</code> -> <code>SiteBuildManager.run_build(BuildOptions)</code></td>
+  <td>Compiles static HTML/CSS/assets into <code>storage/builds/</code></td>
+</tr>
+<tr>
+  <td><code>cms-manage.py deploy-cf</code></td>
+  <td><code>cmd_deploy_cf()</code> -> <code>deploy_cloudflare()</code></td>
+  <td>Deploys <code>storage/builds/</code> to Cloudflare Pages</td>
+</tr>
+<tr>
+  <td><code>cms-manage.py mount</code> / <code>commit</code></td>
+  <td>Legacy <code>get_manager()</code> (<code>MFDB_CMS_Manager</code>)</td>
+  <td><strong>DEPRECATED</strong> — disconnected workspace, never touches live data</td>
+</tr>
+</tbody>
+</table>
+</div>
+<pre><code class="language-bash"># Pre-publish verification for BEJSON_CMS
+PYTHONDONTWRITEBYTECODE=1 python3 src/cms-manage.py status
+PYTHONDONTWRITEBYTECODE=1 python3 src/cms-manage.py publish --stylesheet dark.css
+grep -c "&lt;h1" storage/builds/article/bejson/bejson-105-core-four-language-parity-guide/index.html</code></pre>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+  <th>Storage Directory</th>
+  <th>Purpose</th>
+  <th>Format / Contract</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>storage/mfdb/site_master/</code></td>
+  <td>Master manifest + 14 entity tables</td>
+  <td><code>104a.mfdb.bejson</code> + <code>data/*.bejson</code></td>
+</tr>
+<tr>
+  <td><code>storage/mfdb/pages_db/</code></td>
+  <td>Per-page content documents</td>
+  <td><code>&lt;uuid&gt;.json</code> (<code>104db</code>: <code>PageMeta</code> + <code>Content</code>)</td>
+</tr>
+<tr>
+  <td><code>storage/mfdb/assets/</code></td>
+  <td>Hero SVGs, PNGs, WebPs, diagrams</td>
+  <td>Registered in <code>mediaasset.bejson</code></td>
+</tr>
+<tr>
+  <td><code>storage/mfdb/standalone_apps/</code></td>
+  <td>Self-contained HTML/JS apps</td>
+  <td>Registered in <code>standaloneapp.bejson</code></td>
+</tr>
+<tr>
+  <td><code>storage/builds/</code></td>
+  <td>Compiled static edge output</td>
+  <td>Served by <code>PreviewServerManager</code> / Cloudflare Pages</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Look at how clean the layered architecture in <code>/storage/emulated/0/Admin/Dev/Repos/BEJSON_CMS/src/</code> is:</p>
+<ul>
+<li>**<code>src/infra/</code>**: <code>inf_paths.py</code> (<code>CMSPaths</code>), <code>inf_config.py</code>, <code>inf_db_context.py</code>, <code>inf_secrets.py</code>, <code>inf_web_shell.py</code></li>
+<li>**<code>src/domain/</code>**: <code>dom_skeleton_engine.py</code>, <code>dom_theme_engine.py</code>, <code>dom_page_renderers.py</code>, <code>dom_card_renderer.py</code>, <code>dom_schema_blueprint.py</code>, <code>dom_seo_generator.py</code>, <code>dom_diagram_service.py</code></li>
+<li>**<code>src/services/</code>**: <code>svc_site_builder.py</code>, <code>svc_content_manager.py</code>, <code>svc_system_lifecycle.py</code>, <code>svc_cloudflare_deploy.py</code>, <code>svc_github_sync.py</code>, <code>svc_media_pipeline.py</code>, <code>svc_import_pipeline.py</code>, <code>svc_app_manager.py</code>, <code>svc_preview_server.py</code></li>
+<li>**<code>src/web/</code>**: <code>BEJSON_CMS_Admin.py</code> (<code>v19.00</code>, <code>create_app()</code>), <code>BEJSON_CMS_Publisher.py</code>, <code>BEJSON_CMS_PageEditor.py</code>, <code>BEJSON_CMS_ProfileManager.py</code>, <code>BEJSON_CMS_APIPublisher.py</code>, plus <code>blueprints/*</code></li>
+</ul>
+<pre><code class="language-text">CLI / Web Request Flow:
+  cms-manage.py / BEJSON_CMS_Admin.py
+     +--&gt; src/infra/    (paths, config, DB context, auth shell)
+     +--&gt; src/services/ (SiteBuildManager, ContentManager, CloudflareDeploy)
+     +--&gt; src/domain/   (SkeletonEngine, ThemeEngine, PageRenderers)
+     +--&gt; storage/mfdb/ (104a.mfdb.bejson + pages_db/&lt;uuid&gt;.json)</code></pre>
+<h3 id="release-packaging-hygiene-before-handoff">Release & Packaging Hygiene Before Handoff</h3>
+<ul>
+<li>Verify <code>bejson_project.json</code> (<code>Package_Version</code> incremented on code/CMS edits, <code>Schema_Version: "1.8.0"</code>).</li>
+<li>Verify <code>.nomedia</code> exists at the repository root (<code>/storage/emulated/0/Admin/Dev/Repos/BEJSON_CMS/.nomedia</code>).</li>
+<li>Strip <code>.git/</code> and <code>.wrangler/</code> before creating any external release archive.</li>
+<li>Confirm <code>storage/builds/style.css</code> matches <code>dark.css</code> after running <code>cms-manage.py publish --stylesheet dark.css</code>.</li>
+<li>Confirm <code>Project_Version</code> (<code>1901</code>) and <code>Versioned_UUID</code> are synchronized via <code>project_chunker.py --track</code> on release packages.</li>
+<li>Confirm zero <code>print()</code> logging in production modules (<code>logging</code> + Standards <code>BEJSONLogHandler</code> only).</li>
+<li>Confirm every <code>105</code> / <code>105SF</code> / <code>MFDB v1.40</code> change updates <code>BEJSON/105a.mfdb.bejson</code> and passes <code>validate_mfdb_database()</code> before tagging.</li>
+<li>Confirm published HTML passes mobile viewport width checks (<code>scrollWidth &lt;= clientWidth</code> at <code>375x667</code>) with zero horizontal overflow.</li>
+<li>Confirm <code>bejson_105_core_parity_leethaxor69.md</code> and <code>storage/builds/</code> stay synchronized on every <code>page update --md-file</code> pass.</li>
+</ul>
+<p>That's the entire disassembly. No hype, no 80MB dependency trees, no guessing which runtime supports which lock. Read the source files, respect the documented language gaps, validate every write, and run the 50-entry-point test matrix before you ship. <code>ggnore</code>.</p>
+<hr>
+<p><em>Elton Boehnen · boehnenelton2024@gmail.com · boehnenelton2024.pages.dev · github.com/boehnenelton</em> <em>License: PolyForm-Noncommercial-1.0.0</em></p>
+</article></div>
+    
+    
+    
+    <hr style="border:0; border-top:1px solid #eee; margin:40px 0;">
+    <h3 style="margin-bottom:20px; font-weight:800; color:#333;">Related Content</h3>
+    <div class="grid"><a href="../../../article/bejson/mfdb-fair-calibration-suite-data-analysis/index.html" class="card"><div class="card-img-container card-theme-dark"><img src="../../../assets/bejson_105_integrity_era_hero.svg" class="card-img" style="" alt="MFDB Fair Calibration Suite Data Analysis" onerror="this.onerror=null;this.src='../../../assets/feed_img_dark.webp';this.parentElement.classList.add('card-default-media','card-overlay-visible')"><div class="card-text-overlay card-text-overlay-fallback"><span class="card-overlay-title">MFDB Fair Calibration Suite Data Analysis</span><span class="card-overlay-accent"></span><span class="card-overlay-meta">BEJSON</span></div></div><div class="card-content"><span class="card-type">ARTICLE</span><h3>MFDB Fair Calibration Suite Data Analysis</h3><div class="card-meta">2026-12-13</div></div></a><a href="../../../blog/bejson/bejson-105-and-mfdb-1-40-the-identity-era-and-cryptographic-integrity-masterclass/index.html" class="card"><div class="card-img-container card-theme-dark"><img src="../../../assets/bejson_105_masterclass_hero.webp" class="card-img" style="" alt="BEJSON 105 and Cryptographic Integrity Masterclass" onerror="this.onerror=null;this.src='../../../assets/feed_img_dark.webp';this.parentElement.classList.add('card-default-media','card-overlay-visible')"><div class="card-text-overlay card-text-overlay-fallback"><span class="card-overlay-title">BEJSON 105 and Cryptographic Integrity Masterclass</span><span class="card-overlay-accent"></span><span class="card-overlay-meta">BEJSON</span></div></div><div class="card-content"><span class="card-type">BLOG</span><h3>BEJSON 105 and Cryptographic Integrity Masterclass</h3><div class="card-meta">2026-11-06</div></div></a><a href="../../../blog/bejson/the-elite-hackers-no-bs-guide-to-bejson-and-mfdb-architecture/index.html" class="card"><div class="card-img-container card-theme-dark"><img src="../../../assets/bejson_mfdb_hacker_guide_hero.webp" class="card-img" style="" alt="The Elite BEJSON and MFDB Guide" onerror="this.onerror=null;this.src='../../../assets/feed_img_dark.webp';this.parentElement.classList.add('card-default-media','card-overlay-visible')"><div class="card-text-overlay card-text-overlay-fallback"><span class="card-overlay-title">The Elite BEJSON and MFDB Guide</span><span class="card-overlay-accent"></span><span class="card-overlay-meta">BEJSON</span></div></div><div class="card-content"><span class="card-type">BLOG</span><h3>The Elite BEJSON and MFDB Guide</h3><div class="card-meta">2026-11-06</div></div></a></div>
+    
+</article>
+        </main>
+        <aside class="sidebar">
+            <div class="sidebar-collapsible active" id="collapse-explore">
+                <button class="collapse-trigger" onclick="toggleCollapse('collapse-explore')">
+                    Explore <span class="chevron">▼</span>
+                </button>
+                <div class="collapse-content">
+                    <ul class="category-list">
+                        <li><a href="../../../category/uncategorized/index.html">Uncategorized</a></li><li><a href="../../../category/bejson/index.html">BEJSON</a></li><li><a href="../../../category/projects/index.html">Projects</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sidebar-collapsible" id="collapse-apps">
+                <button class="collapse-trigger" onclick="toggleCollapse('collapse-apps')">
+                    Applications <span class="chevron">▼</span>
+                </button>
+                <div class="collapse-content">
+                    <ul class="category-list">
+                        <li><a href="../../../apps/index.html">All Applications</a></li><li><a href="../../../apps/bejson-web-editor/BEJSON_Editor_JS.html">BEJSON Web Editor</a></li><li><a href="../../../apps/bejson-benchmark-suite/BEJSON_Interactive_Benchmark_Suite.html">BEJSON Benchmark Suite</a></li><li><a href="../../../apps/sword-slasher--shadow-link-s-awakening/standalone-game.html">Sword Slasher: Shadow Link&#x27;s Awakening</a></li><li><a href="../../../apps/bejson-105-metrics-and-converter-toolkit/index.html">BEJSON 105 Metrics and Converter Toolkit</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sidebar-collapsible" id="collapse-projects">
+                <button class="collapse-trigger" onclick="toggleCollapse('collapse-projects')">
+                    Projects <span class="chevron">▼</span>
+                </button>
+                <div class="collapse-content">
+                    <ul class="category-list">
+                        <li><a href="../../../projects/index.html">All Projects</a></li><li><a href="../../../projects/shadow-link-awakening/index.html">Shadow Link&#x27;s Awakening</a></li><li><a href="../../../projects/bejson-104/index.html">BEJSON_104 (Libraries_104)</a></li><li><a href="../../../projects/bejson-105/index.html">BEJSON_105 (Libraries_105)</a></li><li><a href="../../../projects/bejson-cms/index.html">BEJSON CMS Static Publishing Engine Architecture</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sidebar-collapsible" id="collapse-social">
+                <button class="collapse-trigger" onclick="toggleCollapse('collapse-social')">
+                    Connect <span class="chevron">▼</span>
+                </button>
+                <div class="collapse-content" style="padding: 10px 16px;">
+                    <div class="social-links-sidebar">
+                        <a href="https://github.com/boehnenelton" target="_blank" rel="noopener noreferrer" class="social-btn">GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="copyright">&copy; 2026 <strong>boehnenelton2024</strong></div>
+                <div class="footer-links" style="display:flex; gap:20px;">
+                    <a href="../../../index.html">Home</a>
+                    <a href="../../../projects/index.html">Projects</a>
+                    <a href="../../../apps/index.html">Apps</a>
+                </div>
+            </div>
+            <div class="footer-bottom-notice" style="text-align:center; font-size:0.75rem; margin-top:25px; color:var(--text-muted);">
+                Polyform Non Commercial - <a href="https://github.com/boehnenelton/BEJSON_CMS" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:underline;">BEJSON_CMS</a>
+            </div>
+        </div>
+    </footer>
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <img class="lightbox-content" id="lightbox-img">
+    </div>
+    <script>
+        function toggleMenu() {
+            const nav = document.getElementById('main-nav');
+            nav.classList.toggle('active');
+        }
+
+        function toggleNavDropdown(anchorEl, ev) {
+            if (ev) ev.preventDefault();
+            const parentLi = anchorEl.closest('.nav-dropdown');
+            if (parentLi) parentLi.classList.toggle('open');
+            return false;
+        }
+
+        function toggleCollapse(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('active');
+        }
+
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const closeBtn = document.querySelector('.lightbox-close');
+        document.querySelectorAll('.article-body img, .article-featured-image, .card-img').forEach(img => {
+            img.onclick = function(){
+                lightbox.style.display = "flex";
+                lightboxImg.src = this.src;
+            }
+        });
+        closeBtn.onclick = function() { lightbox.style.display = "none"; }
+        lightbox.onclick = function(e) { if(e.target !== lightboxImg) lightbox.style.display = "none"; }
+    </script>
+</body>
+</html>

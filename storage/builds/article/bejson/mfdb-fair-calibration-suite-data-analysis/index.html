@@ -1,0 +1,1900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MFDB Fair Calibration Suite Data Analysis | boehnenelton2024</title>
+    <meta name="description" content="Subtitle: Empirical storage, memory, parse, and relational query results comparing BEJSON 105 vs Native JSON and MFDB 1.40 vs SQLite from 10,000 to 2,500,000 rows. Author: Elton Boehnen Target Suite:...">
+    <meta name="author" content="boehnenelton2024">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://boehnenelton2024.pages.dev/article/bejson/mfdb-fair-calibration-suite-data-analysis/index.html">
+    <link rel="icon" href="../../../favicon.ico" sizes="32x32">
+    <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+    <link rel="manifest" href="../../../site.webmanifest">
+    <meta property="og:site_name" content="boehnenelton2024">
+    <meta property="og:title" content="MFDB Fair Calibration Suite Data Analysis">
+    <meta property="og:description" content="Subtitle: Empirical storage, memory, parse, and relational query results comparing BEJSON 105 vs Native JSON and MFDB 1.40 vs SQLite from 10,000 to 2,500,000 rows. Author: Elton Boehnen Target Suite:...">
+    <meta property="og:image" content="https://boehnenelton2024.pages.dev/assets/og/default_og_dark.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:alt" content="MFDB Fair Calibration Suite Data Analysis — boehnenelton2024">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://boehnenelton2024.pages.dev/article/bejson/mfdb-fair-calibration-suite-data-analysis/index.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="MFDB Fair Calibration Suite Data Analysis">
+    <meta name="twitter:description" content="Subtitle: Empirical storage, memory, parse, and relational query results comparing BEJSON 105 vs Native JSON and MFDB 1.40 vs SQLite from 10,000 to 2,500,000 rows. Author: Elton Boehnen Target Suite:...">
+    <meta name="twitter:image" content="https://boehnenelton2024.pages.dev/assets/og/default_og_dark.png">
+    <meta name="twitter:image:alt" content="MFDB Fair Calibration Suite Data Analysis — boehnenelton2024">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "MFDB Fair Calibration Suite Data Analysis", "description": "Subtitle: Empirical storage, memory, parse, and relational query results comparing BEJSON 105 vs Native JSON and MFDB 1.40 vs SQLite from 10,000 to 2,500,000 rows. Author: Elton Boehnen Target Suite:...", "url": "https://boehnenelton2024.pages.dev/article/bejson/mfdb-fair-calibration-suite-data-analysis/index.html", "image": ["https://boehnenelton2024.pages.dev/assets/og/default_og_dark.png", "https://boehnenelton2024.pages.dev/assets/rich/default_rich_16x9.jpg", "https://boehnenelton2024.pages.dev/assets/rich/default_rich_4x3.jpg", "https://boehnenelton2024.pages.dev/assets/rich/default_rich_1x1.jpg"]}</script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Source+Code+Pro&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="nav-wrap">
+                <a href="../../../index.html" class="logo">boehnenelton2024</a>
+                <nav>
+                    <ul class="nav-menu" id="main-nav">
+                        <li><a href="../../../index.html">Home</a></li>
+                        <li class="nav-dropdown">
+                            <a href="#" onclick="return toggleNavDropdown(this, event);">Categories <span class="chevron">▼</span></a>
+                            <ul class="dropdown-content">
+                                <li><a href="../../../category/uncategorized/index.html">Uncategorized</a></li><li><a href="../../../category/bejson/index.html">BEJSON</a></li><li><a href="../../../category/projects/index.html">Projects</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-dropdown">
+                            <a href="#" onclick="return toggleNavDropdown(this, event);">Applications <span class="chevron">▼</span></a>
+                            <ul class="dropdown-content">
+                                <li><a href="../../../apps/index.html">All Applications</a></li><li><a href="../../../apps/bejson-web-editor/BEJSON_Editor_JS.html">BEJSON Web Editor</a></li><li><a href="../../../apps/bejson-benchmark-suite/BEJSON_Interactive_Benchmark_Suite.html">BEJSON Benchmark Suite</a></li><li><a href="../../../apps/sword-slasher--shadow-link-s-awakening/standalone-game.html">Sword Slasher: Shadow Link&#x27;s Awakening</a></li><li><a href="../../../apps/bejson-105-metrics-and-converter-toolkit/index.html">BEJSON 105 Metrics and Converter Toolkit</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-dropdown">
+                            <a href="#" onclick="return toggleNavDropdown(this, event);">Projects <span class="chevron">▼</span></a>
+                            <ul class="dropdown-content">
+                                <li><a href="../../../projects/index.html">All Projects</a></li><li><a href="../../../projects/shadow-link-awakening/index.html">Shadow Link&#x27;s Awakening</a></li><li><a href="../../../projects/bejson-104/index.html">BEJSON_104 (Libraries_104)</a></li><li><a href="../../../projects/bejson-105/index.html">BEJSON_105 (Libraries_105)</a></li><li><a href="../../../projects/bejson-cms/index.html">BEJSON CMS Static Publishing Engine Architecture</a></li>
+                            </ul>
+                        </li>
+                        <li><a href='../../../page/bejson/bejson-mfdb-crash-course-23/index.html'>Crash Course 23</a></li><li><a href='../../../page/projects/github/index.html'>GitHub</a></li>
+                    </ul>
+                </nav>
+                <button class="mobile-menu-toggle" onclick="toggleMenu()">&#9776;</button>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container main-layout">
+        <main class="main-content">
+            <nav class="site-breadcrumbs" aria-label="Breadcrumb"><a href="../../../index.html" class="crumb-link">Home</a><span class="crumb-sep" aria-hidden="true">/</span><a href="../../../index.html" class="crumb-link">Posts</a><span class="crumb-sep" aria-hidden="true">/</span><a href="../../../category/bejson/index.html" class="crumb-link">BEJSON</a><span class="crumb-sep" aria-hidden="true">/</span><span class="crumb-current" aria-current="page">MFDB Fair Calibration Suite Data Analysis</span></nav>
+            <article>
+    <header class="article-header">
+        <div class="article-meta">BEJSON &bull; 2026-12-13 • boehnenelton2024</div>
+        <h1 class="article-title">MFDB Fair Calibration Suite Data Analysis</h1>
+    </header>
+    <img src="../../../assets/bejson_105_integrity_era_hero.svg" class="article-featured-image">
+    
+    <div class="article-body"><article class="bejson-cms-article">
+<p><strong>Subtitle:</strong> <em>Empirical storage, memory, parse, and relational query results comparing BEJSON 105 vs Native JSON and MFDB 1.40 vs SQLite from 10,000 to 2,500,000 rows.</em></p>
+<ul>
+<li><strong>Author:</strong> Elton Boehnen</li>
+<li><strong>Target Suite:</strong> <code>/storage/emulated/0/Admin/Dev/Repos/Metrics_Toolkit/MFDB_Calibrator</code> (<code>MFDB_Calibration_Suite</code>, <code>v1.0.0</code>, <code>PKG=100</code>)</li>
+<li><strong>Core Runtime:</strong> <code>libraries_105</code> <code>Lib_PY/Core</code> (Release <code>320</code>)</li>
+<li><strong>Attribution:</strong> Elton Boehnen · boehnenelton2024@gmail.com · boehnenelton2024.pages.dev · github.com/boehnenelton</li>
+<li><strong>License:</strong> PolyForm-Noncommercial-1.0.0</li>
+</ul>
+<hr>
+<h2 id="chapter-1-suite-architecture-fairness-model-and-identity-law">Chapter 1: Suite Architecture, Fairness Model, and Identity Law</h2>
+<p>Evaluating flat-file data formats against relational engines fails whenever a benchmark mixes incompatible data models or hides structural overhead. The <strong>MFDB Fair Calibration Suite</strong> (<code>MFDB_Calibration_Suite</code>, <code>v1.0.0</code>, <code>Package_Version: "100"</code>, <code>Schema_Version: "1.7.0"</code>) located at <code>/storage/emulated/0/Admin/Dev/Repos/Metrics_Toolkit/MFDB_Calibrator</code> was engineered to eliminate those distortions. Built exclusively on Python 3.10+ standard libraries and the vendored <code>Lib_PY/Core</code> modules from <code>libraries_105</code> (Release <code>320</code>), it measures two independent benchmark vectors that are never conflated:</p>
+<ol>
+<li>**Vector A — Storage & Serialization (<code>BEJSON 105</code> vs <code>Native JSON</code>):** Evaluates raw payload size, gzip-compressed payload size, memory held after parse in a fresh interpreter, parse latency, parse+scan latency, in-memory scan latency, aggregation throughput, and BEJSON Core validator throughput.</li>
+<li>**Vector B — Relational Storage & Querying (<code>MFDB 1.40</code> vs <code>SQLite 3.45.1</code>):** Evaluates total on-disk footprint, database open latency, cold filtered count (open + query), warm filtered count, full-table aggregate, 1,000 random point lookups, MFDB in-memory hash index build cost, and two-table join + aggregate throughput.</li>
+</ol>
+<h3 id="repository-layout-core-modules">Repository Layout & Core Modules</h3>
+<p>Every stage of the pipeline is cleanly decomposed into single-purpose scripts with standardized CLI flags (<code>--version</code>, <code>--config</code>, <code>--reset</code>, <code>--register</code>, <code>--help</code>) and deterministic exit codes (<code>0</code> = OK, <code>1</code> = I/O error, <code>2</code> = usage error, <code>20</code> = environment error, <code>30</code> = validation or incorrect result):</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+  <th>Module</th>
+  <th>File Path</th>
+  <th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Orchestrator</strong></td>
+  <td><code>Run_Suite.py</code> / <code>Run_Suite.sh</code></td>
+  <td>Runs <code>generate -&gt; measure -&gt; site -&gt; deck</code> for <code>small</code>, <code>medium</code>, <code>large</code>, <code>massive</code>, or <code>all</code></td>
+</tr>
+<tr>
+  <td><strong>Generator</strong></td>
+  <td><code>Data_Generator.py</code></td>
+  <td>Single-pass streaming dataset emitter producing BEJSON 105, Native JSON, SQLite, MFDB 1.40, and <code>Dataset_Manifest.json</code></td>
+</tr>
+<tr>
+  <td><strong>Benchmark Runner</strong></td>
+  <td><code>Metrics_Runner.py</code></td>
+  <td>Executes interleaved Vector A and Vector B measurements with paused GC and fresh-process memory probes</td>
+</tr>
+<tr>
+  <td><strong>Shared Math & Config</strong></td>
+  <td><code>Calibration_Common.py</code></td>
+  <td>Loads BEJSON <code>config/config.json</code>, derives deterministic UUIDs, computes <code>p50</code>/<code>p95</code>/<code>mean</code>/<code>stdev</code>/<code>delta_pct</code></td>
+</tr>
+<tr>
+  <td><strong>Report Aggregator</strong></td>
+  <td><code>Report_Common.py</code></td>
+  <td>Loads all <code>Reports/Results_&lt;Size&gt;.json</code> files and computes data-driven findings and caveats</td>
+</tr>
+<tr>
+  <td><strong>Site Builder</strong></td>
+  <td><code>Html_Reporter.py</code></td>
+  <td>Generates multi-page static dashboard under <code>Reports/Site/</code> with Tri-Color SVG charts and CSV/PNG/SVG exports</td>
+</tr>
+<tr>
+  <td><strong>Deck Builder</strong></td>
+  <td><code>Presentation_Builder.py</code></td>
+  <td>Generates <code>Reports/Presentation_Deck.md</code> and interactive slide viewer <code>Reports/Presentation_Deck.html</code></td>
+</tr>
+<tr>
+  <td><strong>Vendored Core</strong></td>
+  <td><code>lib/lib_bejson_Core_*.py</code></td>
+  <td>Eight vendored Release <code>320</code> Core modules (<code>bejson_core</code>, <code>mfdb_core</code>, <code>bejson_validator</code>, <code>mfdb_validator</code>, <code>bejson_errors</code>, <code>bejson_env</code>, <code>bejson_parse</code>, <code>bejson_path_guard</code>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<pre><code class="language-text">+-------------------------------------------------------------------------+
+|              MFDB_Calibrator Pipeline (Suite v1.0.0)                    |
++-------------------------------------------------------------------------+
+|  config/config.json (BEJSON 104a ScriptConfig, seed=105)                |
+|        |                                                                |
+|        v                                                                |
+|  Data_Generator.py (single streaming pass per scale)                    |
+|        +--&gt; Datasets/&lt;Size&gt;/Bejson_Accounts.bejson  (BEJSON 105)        |
+|        +--&gt; Datasets/&lt;Size&gt;/Native_Accounts.json    (Native JSON)       |
+|        +--&gt; Datasets/&lt;Size&gt;/Baseline.db             (SQLite + 3 idx)    |
+|        +--&gt; Datasets/&lt;Size&gt;/Mfdb/                   (MFDB 1.40)         |
+|        +--&gt; Datasets/&lt;Size&gt;/Dataset_Manifest.json   (Ground Truth)      |
+|        |                                                                |
+|        v                                                                |
+|  Metrics_Runner.py (interleaved order, warmup discarded, GC paused)     |
+|        +--&gt; Reports/Results_{Small,Medium,Large,Massive}.json           |
+|        |                                                                |
+|        v                                                                |
+|  Html_Reporter.py + Presentation_Builder.py                             |
+|        +--&gt; Reports/Site/index.html                                     |
+|        +--&gt; Reports/Presentation_Deck.{md,html}                         |
++-------------------------------------------------------------------------+</code></pre>
+<h3 id="the-identity-law-schema-parity">The Identity Law & Schema Parity</h3>
+<p>Fairness requires that every engine store the exact same logical rows and carry its own real structural cost. The suite enforces the <strong>Identity Law</strong>:</p>
+<blockquote>
+<p><code>BEJSON record_uuid</code> (<code>row[0]</code>) <code>==</code> <code>Native JSON id</code> <code>==</code> <code>SQLite id</code> <code>==</code> <code>MFDB record_uuid</code></p>
+</blockquote>
+<p>UUIDs are not random across runs; <code>Calibration_Common.derive_uuid(seed, namespace, index)</code> derives every account and event UUID deterministically from <code>seed=105</code>. Because <code>record_uuid</code> at <code>row[0]</code> <em>is</em> the logical primary key, BEJSON 105 does not duplicate an extra <code>id</code> column while Native JSON and SQLite store <code>id</code> explicitly.</p>
+<p>Look at the exact SQLite DDL in <code>Data_Generator.py</code> (lines 156–157 and 206–208). SQLite is given every standard relational advantage—primary keys, foreign-key constraint, three secondary/composite indexes, controlled low-cardinality enums (4 roles, 4 statuses, 4 event kinds), and <code>ANALYZE</code>:</p>
+<pre><code class="language-sql">CREATE TABLE accounts (
+    id TEXT PRIMARY KEY,
+    role TEXT NOT NULL,
+    status TEXT NOT NULL,
+    score INTEGER NOT NULL
+);
+
+CREATE TABLE events (
+    id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES accounts(id),
+    kind TEXT NOT NULL,
+    amount INTEGER NOT NULL
+);
+
+CREATE INDEX idx_accounts_status ON accounts(status);
+CREATE INDEX idx_accounts_role_status ON accounts(role, status);
+CREATE INDEX idx_events_account ON events(account_id);
+ANALYZE;</code></pre>
+<p>Meanwhile, <strong>Native JSON</strong> pays its real structural cost by repeating every key name (<code>"id"</code>, <code>"role"</code>, <code>"status"</code>, <code>"score"</code>) on every row object in a JSON array. <strong>BEJSON 105</strong> declares <code>"role"</code>, <code>"status"</code>, and <code>"score"</code> once in <code>Fields</code> (each stamped with a <code>field_uuid</code>) and stores rows positionally in <code>Values</code> with <code>record_uuid</code> at <code>row[0]</code>.</p>
+<p><strong>MFDB 1.40</strong> builds its skeleton via <code>mfdb_core_create_database</code> (Release <code>320</code>, <code>105a.mfdb.bejson</code> manifest + <code>105</code> entity files for <code>Account</code> and <code>Event</code>, with <code>Event.account_uuid_fk</code> declared as a foreign key and referential integrity enabled). Because per-record library writes rewrite the entire entity file on each call, <code>Data_Generator.py</code> streams entity rows into temporary files, commits via atomic <code>_atomic_replace</code>, updates manifest counts with <code>bejson_core_atomic_write</code>, and runs <code>validate_mfdb_database</code> up to <code>validate_up_to_rows</code> (<code>100,000</code> rows).</p>
+<h3 id="configuration-baseline-configconfigjson">Configuration Baseline (<code>config/config.json</code>)</h3>
+<p>The suite's own configuration is stored in valid BEJSON <code>104a</code> (<code>Records_Type: ["ScriptConfig"]</code>):</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+  <th>Setting Name</th>
+  <th>Default Value</th>
+  <th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>seed</code></td>
+  <td><code>105</code></td>
+  <td>Deterministic generator seed for all UUIDs and attribute distributions</td>
+</tr>
+<tr>
+  <td><code>runs</code></td>
+  <td><code>7</code></td>
+  <td>Default measured runs per operation (<code>small</code>/<code>medium</code>/<code>large</code>)</td>
+</tr>
+<tr>
+  <td><code>runs_massive</code></td>
+  <td><code>3</code></td>
+  <td>Configured target runs for <code>massive</code> (sandbox sample ran <code>1</code> run)</td>
+</tr>
+<tr>
+  <td><code>warmup</code></td>
+  <td><code>1</code></td>
+  <td>Discarded warm-up iterations before measurement</td>
+</tr>
+<tr>
+  <td><code>point_lookups</code></td>
+  <td><code>1000</code></td>
+  <td>Random ID lookups per point-lookup timing sample</td>
+</tr>
+<tr>
+  <td><code>validate_up_to_rows</code></td>
+  <td><code>100000</code></td>
+  <td>Upper bound for full <code>validate_bejson</code> / <code>validate_mfdb_database</code> checks</td>
+</tr>
+<tr>
+  <td><code>gzip_up_to_rows</code></td>
+  <td><code>500000</code></td>
+  <td>Upper bound for gzip payload compression measurement</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="concrete-schema-comparison-native-json-vs-bejson-105">Concrete Schema Comparison: Native JSON vs BEJSON 105</h3>
+<p>To visualize why Vector A measures a consistent <code>1.45x</code> payload reduction across every dataset scale, compare the exact serialization of two logical account records:</p>
+<pre><code class="language-json">[
+  {
+    "id": "d2f1a8b0-1c3e-4a9b-8f12-000000000001",
+    "role": "admin",
+    "status": "active",
+    "score": 412
+  },
+  {
+    "id": "d2f1a8b0-1c3e-4a9b-8f12-000000000002",
+    "role": "viewer",
+    "status": "pending",
+    "score": 188
+  }
+]</code></pre>
+<p>Now compare the identical two records in <code>Bejson_Accounts.bejson</code> (<code>Format_Version: "105"</code>), where <code>Fields</code> is declared once and <code>record_uuid</code> sits implicitly at <code>row[0]</code>:</p>
+<pre><code class="language-json">{
+  "Format": "BEJSON",
+  "Format_Version": "105",
+  "Format_Creator": "Elton Boehnen",
+  "Records_Type": ["Account"],
+  "Fields": [
+    {"name": "role", "type": "string", "field_uuid": "a0000000-0000-4000-8000-000000000001"},
+    {"name": "status", "type": "string", "field_uuid": "a0000000-0000-4000-8000-000000000002"},
+    {"name": "score", "type": "integer", "field_uuid": "a0000000-0000-4000-8000-000000000003"}
+  ],
+  "Values": [
+    ["d2f1a8b0-1c3e-4a9b-8f12-000000000001", "admin", "active", 412],
+    ["d2f1a8b0-1c3e-4a9b-8f12-000000000002", "viewer", "pending", 188]
+  ]
+}</code></pre>
+<h3 id="fairness-invariants-enforced-by-metrics_runnerpy">Fairness Invariants Enforced by <code>Metrics_Runner.py</code></h3>
+<ol>
+<li><strong>Warm-up Discarded:</strong> Every timed operation discards warm-up runs before collecting samples (<code>warmup=1</code> on Small/Medium/Large).</li>
+<li><strong>Alternating Engine Order:</strong> <code>interleaved()</code> alternates which engine runs first on each iteration so OS page-cache warmth and CPU frequency scaling cannot systematically bias one engine.</li>
+<li><strong>Paused Cyclic GC:</strong> Python's cyclic garbage collector is paused during each timed call for <em>every</em> engine so allocation-heavy parsing is not randomly penalized by collection pauses.</li>
+<li><strong>Ground-Truth Verification:</strong> <code>Data_Generator.py</code> computes exact counts and sums during streaming generation and records them in <code>Dataset_Manifest.json</code>. If any engine returns a different count or aggregate sum, <code>Metrics_Runner.py</code> fails the run with exit code <code>30</code>.</li>
+<li><strong>No Hidden Failures:</strong> If an engine exhausts memory on a large dataset, <code>MemoryError</code> is recorded explicitly as <code>"skipped"</code> rather than silently dropped.</li>
+<li><strong>Data-Driven Conclusions:</strong> <code>Report_Common.py</code> computes findings and caveats programmatically from <code>Results_*.json</code>—including every operation where SQLite outperforms MFDB 1.40.</li>
+</ol>
+<h3 id="why-streaming-generation-is-used-for-millions-of-rows">Why Streaming Generation Is Used for Millions of Rows</h3>
+<p>As documented in <code>docs/technical_overview.md</code>, <code>Data_Generator.py</code> creates the MFDB 1.40 skeleton using <code>mfdb_core_create_database()</code>, then streams entity rows directly into <code>.tmp</code> files before atomic replacement and manifest synchronization (<code>bejson_core_atomic_write</code>). Calling <code>mfdb_core_add_entity_record_105()</code> per row rewrites the full entity file on every insert, which is intentionally unsuited for 2,500,000-row bulk generation. That distinction is explicitly stated in the suite's methodology so readers do not conflate bulk generation with interactive write throughput.</p>
+<hr>
+<h2 id="chapter-2-dataset-scales-execution-environment-and-correctness-gates">Chapter 2: Dataset Scales, Execution Environment, and Correctness Gates</h2>
+<p>Benchmark numbers without hardware context, sample counts, and correctness verification are impossible to interpret. Every JSON report in <code>/storage/emulated/0/Admin/Dev/Repos/Metrics_Toolkit/MFDB_Calibrator/Reports/</code> (<code>Results_Small.json</code>, <code>Results_Medium.json</code>, <code>Results_Large.json</code>, <code>Results_Massive.json</code>) embeds its full runtime environment, dataset parameters, check outcomes, and skipped-metric log right alongside the timing distributions.</p>
+<h3 id="measured-hardware-software-environment">Measured Hardware & Software Environment</h3>
+<p>All four shipped dataset reports were measured in the same deterministic sandbox environment on <code>2026-12-13</code>:</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+  <th>Environment Field</th>
+  <th>Recorded Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Suite Version</strong></td>
+  <td><code>1.0.0</code> (<code>MFDB_Calibration_Suite</code>, <code>Package_Version: 100</code>)</td>
+</tr>
+<tr>
+  <td><strong>Python Runtime</strong></td>
+  <td><code>Python 3.12.3</code> (CPython, stdlib only)</td>
+</tr>
+<tr>
+  <td><strong>SQLite Engine</strong></td>
+  <td><code>SQLite 3.45.1</code></td>
+</tr>
+<tr>
+  <td><strong>BEJSON Core Library</strong></td>
+  <td><code>libraries_105</code> <code>Lib_PY/Core</code> Release <code>320</code></td>
+</tr>
+<tr>
+  <td><strong>Operating System / Kernel</strong></td>
+  <td><code>Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39</code></td>
+</tr>
+<tr>
+  <td><strong>CPU Allocation</strong></td>
+  <td><code>1</code> CPU core</td>
+</tr>
+<tr>
+  <td><strong>System RAM</strong></td>
+  <td><code>3.9 GB</code></td>
+</tr>
+<tr>
+  <td><strong>Deterministic Seed</strong></td>
+  <td><code>105</code></td>
+</tr>
+<tr>
+  <td><strong>Point Lookups per Sample</strong></td>
+  <td><code>1,000</code> random UUIDs</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="four-dataset-scales-sampling-parameters">Four Dataset Scales & Sampling Parameters</h3>
+<p>The suite scales across two and a half orders of magnitude—from <code>10,000</code> rows to <code>2,500,000</code> rows—with a strict <code>1:1</code> ratio of accounts to events (<code>events_ratio = 1.0</code>) for Vector B relational tests:</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+  <th>Scale Name</th>
+  <th>Accounts (<code>rows</code>)</th>
+  <th>Events (<code>events</code>)</th>
+  <th>Total Vector B Rows</th>
+  <th>Measured Runs</th>
+  <th>Warm-up Runs</th>
+  <th><code>all_checks_ok</code></th>
+  <th>Skipped Operations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Small</strong></td>
+  <td><code>10,000</code></td>
+  <td><code>10,000</code></td>
+  <td><code>20,000</code></td>
+  <td><code>7</code></td>
+  <td><code>1</code></td>
+  <td><code>True</code></td>
+  <td>None (<code>[]</code>)</td>
+</tr>
+<tr>
+  <td><strong>Medium</strong></td>
+  <td><code>100,000</code></td>
+  <td><code>100,000</code></td>
+  <td><code>200,000</code></td>
+  <td><code>5</code></td>
+  <td><code>1</code></td>
+  <td><code>True</code></td>
+  <td>None (<code>[]</code>)</td>
+</tr>
+<tr>
+  <td><strong>Large</strong></td>
+  <td><code>500,000</code></td>
+  <td><code>500,000</code></td>
+  <td><code>1,000,000</code></td>
+  <td><code>3</code></td>
+  <td><code>1</code></td>
+  <td><code>True</code></td>
+  <td><code>A:bejson_validate_ms</code></td>
+</tr>
+<tr>
+  <td><strong>Massive</strong></td>
+  <td><code>2,500,000</code></td>
+  <td><code>2,500,000</code></td>
+  <td><code>5,000,000</code></td>
+  <td><code>1</code></td>
+  <td><code>0</code></td>
+  <td><code>True</code></td>
+  <td><code>A:gzip_bytes</code>, <code>A:bejson_validate_ms</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Notice two important operational facts documented directly in <code>README.md</code> and <code>Reports/Presentation_Deck.md</code>:</p>
+<ol>
+<li><strong>Massive Scale Timing & Memory Envelope:</strong> On the <code>3.9 GB</code> sandbox, generating the <code>2,500,000</code>-row dataset (<code>5,000,000</code> total relational rows across <code>accounts</code> and <code>events</code>) completed in roughly <code>~80 s</code>, and benchmarking all operations took roughly <code>~80 s</code> (<code>runs=1</code>, <code>warmup=0</code>). Peak parsed memory per engine approached <code>~1 GB</code> (<code>977.5 MB</code> for Native JSON vs <code>746.5 MB</code> for BEJSON 105). Because <code>Massive</code> executed <code>1</code> measured run, its sample standard deviation is <code>0</code> and <code>p95 == p50</code>.</li>
+<li><strong>Explicit Threshold-Based Skips:</strong> Rather than timing out or crashing on multi-million-row runs, <code>config/config.json</code> defines two explicit ceilings:</li>
+</ol>
+<ul>
+<li><code>validate_up_to_rows = 100000</code>: Full BEJSON/MFDB schema validation runs on <code>Small</code> (<code>10,000</code>) and <code>Medium</code> (<code>100,000</code>) and is recorded as skipped on <code>Large</code> (<code>500,000</code>) and <code>Massive</code> (<code>2,500,000</code>).</li>
+<li><code>gzip_up_to_rows = 500000</code>: Gzip payload compression runs on <code>Small</code>, <code>Medium</code>, and <code>Large</code>, and is recorded as skipped on <code>Massive</code>.</li>
+</ul>
+<h3 id="timing-harness-statistical-summary-memory-probes">Timing Harness, Statistical Summary & Memory Probes</h3>
+<p><code>Metrics_Runner.py</code> separates timing execution into three primitives (<code>interleaved</code>, <code>measure</code>, <code>timed</code>) and computes full distribution statistics via <code>Calibration_Common.summarize_samples(samples_ms, work_units)</code>:</p>
+<pre><code class="language-text">Measurement Loop per Operation (Metrics_Runner.py):
+  [Warm-up iterations: 1 (0 on Massive)] -&gt; discarded
+         |
+         v
+  [Measured iterations: 7 / 5 / 3 / 1]
+    |-- Iteration k even: Engine 1 -&gt; Engine 2  (GC paused per call)
+    |-- Iteration k odd:  Engine 2 -&gt; Engine 1  (GC paused per call)
+    |-- Verify returned count/sum == Dataset_Manifest.json ground truth
+         |
+         v
+  summarize_samples(samples_ms, work_units)
+    -&gt; mean, p50, p95, stdev, min, max, ops_per_sec, units_per_sec, delta_pct</code></pre>
+<p>Why is <code>memory_probe_mb(path)</code> run in a <strong>fresh Python interpreter</strong> subprocess? Because CPython's arena allocator (<code>pymalloc</code>) retains freed memory pools inside a long-running process, making in-process RSS deltas noisy and order-dependent. By spawning a clean interpreter per engine, loading the single file (<code>Native_Accounts.json</code> or <code>Bejson_Accounts.bejson</code>), and measuring resident memory after parse, Vector A isolates the exact heap footprint of each format's in-memory representation.</p>
+<h3 id="ground-truth-correctness-verification-all_checks_ok-true">Ground-Truth Correctness Verification (<code>all_checks_ok: True</code>)</h3>
+<p>Every single dataset scale—<code>Small</code>, <code>Medium</code>, <code>Large</code>, and <code>Massive</code>—passed <code>all_checks_ok = True</code> across every engine and every operation:</p>
+<ul>
+<li><strong>Vector A Checks:</strong> Filtered scan row counts and score aggregations returned identical integer totals for both <code>Native JSON</code> and <code>BEJSON 105</code>, matching <code>Dataset_Manifest.json</code>.</li>
+<li><strong>Vector B Checks:</strong> Cold filtered counts, warm filtered counts, full-table aggregates, 1,000 random UUID point lookups, and <code>accounts JOIN events</code> grouped aggregates returned identical answers for both <code>SQLite 3.45.1</code> and <code>MFDB 1.40</code>.</li>
+<li><strong>Hard Failure Contract:</strong> Any discrepancy between an engine's result and the generator's ground truth immediately terminates the run with exit code <code>30</code> (<code>validation/incorrect result</code>).</li>
+</ul>
+<h3 id="result-artifact-schema-results_sizejson">Result Artifact Schema (<code>Results_&lt;Size&gt;.json</code>)</h3>
+<p>Each JSON result file uses a consistent top-level structure consumed by both <code>Html_Reporter.py</code> and <code>Presentation_Builder.py</code>:</p>
+<pre><code class="language-json">{
+  "suite_version": "1.0.0",
+  "generated_utc": "2026-12-13T...",
+  "size_name": "medium",
+  "rows": 100000,
+  "events": 100000,
+  "seed": 105,
+  "runs": 5,
+  "warmup": 1,
+  "environment": { "python": "3.12.3", "sqlite": "3.45.1", "cpus": 1, "ram_gb": 3.9 },
+  "dataset": { "manifest_path": "...", "ground_truth": {} },
+  "vectors": {
+    "A": { "baseline": "NATIVE_JSON", "operations": {} },
+    "B": { "baseline": "SQLITE", "operations": {} }
+  },
+  "checks": [],
+  "skipped": [],
+  "all_checks_ok": true
+}</code></pre>
+<h3 id="statistical-summary-delta-formulas-calibration_commonpy">Statistical Summary & Delta Formulas (<code>Calibration_Common.py</code>)</h3>
+<p>Rather than reporting single cherry-picked minimums, <code>Calibration_Common.summarize_samples(samples_ms, work_units)</code> computes a complete distribution for every timed operation:</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+  <th>Metric Key</th>
+  <th>Computation / Definition</th>
+  <th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>mean</code></td>
+  <td>Arithmetic average of measured sample latencies (<code>ms</code>)</td>
+  <td>Overall expected runtime</td>
+</tr>
+<tr>
+  <td><code>p50</code></td>
+  <td>Median latency (<code>percentile(sorted_values, 50)</code>)</td>
+  <td>Primary headline figure immune to single-run spikes</td>
+</tr>
+<tr>
+  <td><code>p95</code></td>
+  <td>95th-percentile latency (<code>percentile(sorted_values, 95)</code>)</td>
+  <td>Tail-latency visibility on multi-run scales (<code>Small</code>/<code>Medium</code>/<code>Large</code>)</td>
+</tr>
+<tr>
+  <td><code>stdev</code></td>
+  <td>Sample standard deviation (<code>0</code> on single-run <code>Massive</code>)</td>
+  <td>Measures run-to-run jitter</td>
+</tr>
+<tr>
+  <td><code>min</code> / <code>max</code></td>
+  <td>Fastest and slowest observed sample</td>
+  <td>Bounds of observed execution</td>
+</tr>
+<tr>
+  <td><code>ops_per_sec</code></td>
+  <td><code>1000.0 / mean</code></td>
+  <td>Whole-operation throughput</td>
+</tr>
+<tr>
+  <td><code>units_per_sec</code></td>
+  <td><code>work_units / (mean / 1000.0)</code></td>
+  <td>Rows/sec or lookups/sec normalized across dataset sizes</td>
+</tr>
+<tr>
+  <td><code>delta_pct</code></td>
+  <td><code>delta_pct(baseline, value)</code> vs Vector baseline (<code>Native JSON</code> or <code>SQLite</code>)</td>
+  <td>Signed relative improvement or regression</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="deterministic-cli-exit-code-contract">Deterministic CLI Exit-Code Contract</h3>
+<p>Every script in <code>MFDB_Calibrator</code> (<code>Run_Suite.py</code>, <code>Data_Generator.py</code>, <code>Metrics_Runner.py</code>, <code>Html_Reporter.py</code>, <code>Presentation_Builder.py</code>) enforces the same five exit codes so automated CI pipelines can distinguish environment problems from data mismatches:</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+  <th>Exit Code</th>
+  <th>Meaning</th>
+  <th>Trigger Condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>0</code></td>
+  <td>Success</td>
+  <td>All operations completed and every correctness check matched ground truth</td>
+</tr>
+<tr>
+  <td><code>1</code></td>
+  <td>I/O Failure</td>
+  <td>Missing dataset directory, unreadable artifact, or disk write error</td>
+</tr>
+<tr>
+  <td><code>2</code></td>
+  <td>Usage Error</td>
+  <td>Invalid CLI flag or unrecognized <code>--size</code> / <code>--vector</code> value</td>
+</tr>
+<tr>
+  <td><code>20</code></td>
+  <td>Environment Error</td>
+  <td>Missing Python 3.10+ runtime or unresolved vendored <code>lib/</code> dependency</td>
+</tr>
+<tr>
+  <td><code>30</code></td>
+  <td>Validation / Correctness Failure</td>
+  <td>Schema validator failed or an engine returned a count/sum mismatch</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="summary-of-scale-to-runtime-coverage">Summary of Scale-to-Runtime Coverage</h3>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+  <th>Verification Gate</th>
+  <th>Small (10k)</th>
+  <th>Medium (100k)</th>
+  <th>Large (500k)</th>
+  <th>Massive (2.5M)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>**Ground-Truth Match (<code>all_checks_ok</code>)**</td>
+  <td>Pass</td>
+  <td>Pass</td>
+  <td>Pass</td>
+  <td>Pass</td>
+</tr>
+<tr>
+  <td><strong>Interleaved Order + Paused GC</strong></td>
+  <td>Yes</td>
+  <td>Yes</td>
+  <td>Yes</td>
+  <td>Single Run</td>
+</tr>
+<tr>
+  <td><strong>Fresh-Interpreter Memory Probe</strong></td>
+  <td>Yes</td>
+  <td>Yes</td>
+  <td>Yes</td>
+  <td>Yes</td>
+</tr>
+<tr>
+  <td><strong>Gzip Payload Measurement</strong></td>
+  <td>Yes</td>
+  <td>Yes</td>
+  <td>Yes</td>
+  <td>Skipped (<code>&gt; 500k</code>)</td>
+</tr>
+<tr>
+  <td><strong>Full BEJSON Core Validator Timing</strong></td>
+  <td>Yes</td>
+  <td>Yes</td>
+  <td>Skipped (<code>&gt; 100k</code>)</td>
+  <td>Skipped (<code>&gt; 100k</code>)</td>
+</tr>
+<tr>
+  <td><strong>Vector A Operations Compared</strong></td>
+  <td><code>7 / 7</code></td>
+  <td><code>7 / 7</code></td>
+  <td><code>7 / 7</code></td>
+  <td><code>6 / 6</code></td>
+</tr>
+<tr>
+  <td><strong>Vector B Operations Compared</strong></td>
+  <td><code>7 / 7</code></td>
+  <td><code>7 / 7</code></td>
+  <td><code>7 / 7</code></td>
+  <td><code>7 / 7</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="ground-truth-manifest-interleaved-execution-details">Ground-Truth Manifest & Interleaved Execution Details</h3>
+<p>Every generated scale produces <code>Datasets/&lt;Size&gt;/Dataset_Manifest.json</code>, which locks down the exact deterministic expectations for both vectors:</p>
+<ul>
+<li>Exact account count (<code>rows</code>) and event count (<code>events</code>)</li>
+<li>Exact filtered account count matching the active/role predicate</li>
+<li>Exact sum of <code>accounts.score</code> and sum of <code>events.amount</code></li>
+<li>Exact grouped join totals for <code>accounts JOIN events</code></li>
+<li>Exact list of <code>1,000</code> sampled UUIDs used for point lookups</li>
+</ul>
+<pre><code class="language-python"># Simplified interleaved execution contract in Metrics_Runner.py
+for run_index in range(warmup + runs):
+    order = (engine_a, engine_b) if run_index % 2 == 0 else (engine_b, engine_a)
+    for engine_name, fn in order:
+        elapsed_ms, answer = timed(fn)  # gc.disable() -&gt; perf_counter() -&gt; gc.enable()
+        assert answer == ground_truth, "Exit 30: engine result mismatch"</code></pre>
+<p>With the harness, environment, scales, statistical formulas, and correctness guarantees established, the next three chapters dissect the exact measured numbers across Vector A and Vector B.</p>
+<hr>
+<h2 id="chapter-3-vector-a-data-payload-size-gzip-compression-and-memory-footprint">Chapter 3: Vector A Data — Payload Size, Gzip Compression, and Memory Footprint</h2>
+<p>Vector A isolates pure storage and serialization overhead by comparing <strong>BEJSON 105</strong> (<code>Bejson_Accounts.bejson</code>) against <strong>Native JSON</strong> (<code>Native_Accounts.json</code>) on identical logical account tables. Every record carries four logical values: a deterministic UUIDv4 identifier, a low-cardinality <code>role</code> string (4 values), a low-cardinality <code>status</code> string (4 values), and an integer <code>score</code>.</p>
+<h3 id="raw-payload-size-payload_bytes">Raw Payload Size (<code>payload_bytes</code>)</h3>
+<p>Across all four dataset scales—spanning <code>10,000</code> to <code>2,500,000</code> rows—BEJSON 105 achieves a rock-steady <strong>1.45x payload reduction</strong> (<code>~31.2%</code> smaller on disk) compared to Native JSON:</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+  <th>Dataset Scale</th>
+  <th>Rows</th>
+  <th>Native JSON (Bytes)</th>
+  <th>Native JSON (Human)</th>
+  <th>BEJSON 105 (Bytes)</th>
+  <th>BEJSON 105 (Human)</th>
+  <th>Savings (Bytes)</th>
+  <th>Ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Small</strong></td>
+  <td><code>10,000</code></td>
+  <td><code>928,839</code></td>
+  <td><code>907.07 KiB</code></td>
+  <td><code>639,218</code></td>
+  <td><code>624.24 KiB</code></td>
+  <td><code>289,621</code></td>
+  <td><strong>1.45x smaller</strong></td>
+</tr>
+<tr>
+  <td><strong>Medium</strong></td>
+  <td><code>100,000</code></td>
+  <td><code>9,288,816</code></td>
+  <td><code>8.86 MiB</code></td>
+  <td><code>6,389,195</code></td>
+  <td><code>6.09 MiB</code></td>
+  <td><code>2,899,621</code></td>
+  <td><strong>1.45x smaller</strong></td>
+</tr>
+<tr>
+  <td><strong>Large</strong></td>
+  <td><code>500,000</code></td>
+  <td><code>46,446,407</code></td>
+  <td><code>44.29 MiB</code></td>
+  <td><code>31,946,786</code></td>
+  <td><code>30.47 MiB</code></td>
+  <td><code>14,499,621</code></td>
+  <td><strong>1.45x smaller</strong></td>
+</tr>
+<tr>
+  <td><strong>Massive</strong></td>
+  <td><code>2,500,000</code></td>
+  <td><code>232,231,141</code></td>
+  <td><code>221.47 MiB</code></td>
+  <td><code>159,731,520</code></td>
+  <td><code>152.33 MiB</code></td>
+  <td><code>72,499,621</code></td>
+  <td><strong>1.45x smaller</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h4 id="per-row-byte-accounting">Per-Row Byte Accounting</h4>
+<p>Dividing total bytes by row count reveals the exact linear cost per record:</p>
+<ul>
+<li><strong>Native JSON:</strong> <code>~92.89 bytes/row</code> (<code>232,231,141 / 2,500,000 = 92.892 bytes/row</code>). Every row pays <code>~29 bytes</code> of repeated key names (<code>"id":</code>, <code>"role":</code>, <code>"status":</code>, <code>"score":</code>) and object braces <code>{}</code>.</li>
+<li><strong>BEJSON 105:</strong> <code>~63.89 bytes/row</code> (<code>159,731,520 / 2,500,000 = 63.893 bytes/row</code>). The <code>Fields</code> metadata header is paid <strong>once</strong> at the top of the file; every row in <code>Values</code> is a bare JSON array containing <code>[record_uuid, role, status, score]</code>.</li>
+<li><strong>Constant Delta:</strong> <code>~29.00 bytes/row</code> saved linearly at every scale (<code>289.6 KB</code> at 10k rows, <code>2.90 MB</code> at 100k rows, <code>14.50 MB</code> at 500k rows, and <code>72.50 MB</code> at 2.5M rows).</li>
+</ul>
+<pre><code class="language-text">Raw Payload Growth (MiB):
+  Small   (10k)  : JSON  0.89 MiB  | BEJSON  0.61 MiB  (1.45x smaller)
+  Medium  (100k) : JSON  8.86 MiB  | BEJSON  6.09 MiB  (1.45x smaller)
+  Large   (500k) : JSON 44.29 MiB  | BEJSON 30.47 MiB  (1.45x smaller)
+  Massive (2.5M) : JSON 221.47 MiB | BEJSON 152.33 MiB (1.45x smaller)</code></pre>
+<h3 id="gzip-compressed-payload-size-gzip_bytes">Gzip-Compressed Payload Size (<code>gzip_bytes</code>)</h3>
+<p>A common objection to columnar or positional formats is that HTTP/disk gzip compression already eliminates repeated JSON keys. <code>MFDB_Calibrator</code> tests that hypothesis directly across <code>Small</code>, <code>Medium</code>, and <code>Large</code> (up to <code>gzip_up_to_rows = 500,000</code>; skipped on <code>Massive</code>):</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+  <th>Dataset Scale</th>
+  <th>Rows</th>
+  <th>Native JSON Gzip (Bytes)</th>
+  <th>Native JSON Gzip</th>
+  <th>BEJSON 105 Gzip (Bytes)</th>
+  <th>BEJSON 105 Gzip</th>
+  <th>Savings (Bytes)</th>
+  <th>Ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Small</strong></td>
+  <td><code>10,000</code></td>
+  <td><code>275,718</code></td>
+  <td><code>269.26 KiB</code></td>
+  <td><code>266,339</code></td>
+  <td><code>260.10 KiB</code></td>
+  <td><code>9,379</code></td>
+  <td><strong>1.04x smaller</strong></td>
+</tr>
+<tr>
+  <td><strong>Medium</strong></td>
+  <td><code>100,000</code></td>
+  <td><code>2,753,714</code></td>
+  <td><code>2.63 MiB</code></td>
+  <td><code>2,657,159</code></td>
+  <td><code>2.53 MiB</code></td>
+  <td><code>96,555</code></td>
+  <td><strong>1.04x smaller</strong></td>
+</tr>
+<tr>
+  <td><strong>Large</strong></td>
+  <td><code>500,000</code></td>
+  <td><code>13,769,068</code></td>
+  <td><code>13.13 MiB</code></td>
+  <td><code>13,285,247</code></td>
+  <td><code>12.67 MiB</code></td>
+  <td><code>483,821</code></td>
+  <td><strong>1.04x smaller</strong></td>
+</tr>
+<tr>
+  <td><strong>Massive</strong></td>
+  <td><code>2,500,000</code></td>
+  <td><em>Skipped</em> (<code>&gt; 500k</code>)</td>
+  <td><em>Skipped</em></td>
+  <td><em>Skipped</em> (<code>&gt; 500k</code>)</td>
+  <td><em>Skipped</em></td>
+  <td>—</td>
+  <td>—</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The empirical takeaway is transparent and nuanced:</p>
+<ol>
+<li><strong>Gzip narrows the wire-size gap:</strong> Because DEFLATE back-references repeated key tokens (<code>"role"</code>, <code>"status"</code>, <code>"score"</code>), the <code>1.45x</code> raw advantage shrinks to <code>1.04x</code> (<code>~3.5%</code> smaller) after gzip.</li>
+<li><strong>BEJSON still stays smaller even compressed:</strong> Removing key punctuation and object delimiters leaves less entropy for DEFLATE to encode (<code>~0.97 bytes/row</code> saved even after gzip).</li>
+<li><strong>Compression does not eliminate parse or RAM cost:</strong> Once decompressed for parsing, Native JSON still forces the JSON parser to allocate <code>2,500,000</code> Python <code>dict</code> objects and hash-probe four keys per row—which shows up immediately in the memory probe below.</li>
+</ol>
+<h3 id="memory-held-after-parse-memory_mb">Memory Held After Parse (<code>memory_mb</code>)</h3>
+<p>Measured by <code>Metrics_Runner.memory_probe_mb(path)</code> in a <strong>fresh Python 3.12.3 subprocess</strong> per engine to eliminate <code>pymalloc</code> arena reuse artifacts:</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+  <th>Dataset Scale</th>
+  <th>Rows</th>
+  <th>Native JSON RAM</th>
+  <th>BEJSON 105 RAM</th>
+  <th>RAM Saved</th>
+  <th>Ratio</th>
+  <th>Bytes/Row (JSON)</th>
+  <th>Bytes/Row (BEJSON)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Small</strong></td>
+  <td><code>10,000</code></td>
+  <td><code>4.0 MB</code></td>
+  <td><code>3.1 MB</code></td>
+  <td><code>0.9 MB</code></td>
+  <td><strong>1.29x smaller</strong></td>
+  <td><code>~400 B/row</code></td>
+  <td><code>~310 B/row</code></td>
+</tr>
+<tr>
+  <td><strong>Medium</strong></td>
+  <td><code>100,000</code></td>
+  <td><code>39.5 MB</code></td>
+  <td><code>30.4 MB</code></td>
+  <td><code>9.1 MB</code></td>
+  <td><strong>1.30x smaller</strong></td>
+  <td><code>~395 B/row</code></td>
+  <td><code>~304 B/row</code></td>
+</tr>
+<tr>
+  <td><strong>Large</strong></td>
+  <td><code>500,000</code></td>
+  <td><code>195.7 MB</code></td>
+  <td><code>149.8 MB</code></td>
+  <td><code>45.9 MB</code></td>
+  <td><strong>1.31x smaller</strong></td>
+  <td><code>~391 B/row</code></td>
+  <td><code>~300 B/row</code></td>
+</tr>
+<tr>
+  <td><strong>Massive</strong></td>
+  <td><code>2,500,000</code></td>
+  <td><code>977.5 MB</code></td>
+  <td><code>746.5 MB</code></td>
+  <td><code>231.0 MB</code></td>
+  <td><strong>1.31x smaller</strong></td>
+  <td><code>~391 B/row</code></td>
+  <td><code>~299 B/row</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<pre><code class="language-text">In-Memory Footprint After Parse (MB, Fresh Interpreter):
+  Small   (10k)  : JSON    4.0 MB  | BEJSON    3.1 MB  (1.29x smaller)
+  Medium  (100k) : JSON   39.5 MB  | BEJSON   30.4 MB  (1.30x smaller)
+  Large   (500k) : JSON  195.7 MB  | BEJSON  149.8 MB  (1.31x smaller)
+  Massive (2.5M) : JSON  977.5 MB  | BEJSON  746.5 MB  (1.31x smaller, -231 MB saved)</code></pre>
+<h3 id="why-cpython-memory-drops-by-231-mb-at-massive-scale">Why CPython Memory Drops by 231 MB at Massive Scale</h3>
+<p>In CPython 3.12, every row in <code>Native_Accounts.json</code> allocates a <code>PyDictObject</code> (hash table + key-sharing/entries array + 4 value references), whereas every row in <code>Bejson_Accounts.bejson</code> allocates a compact <code>PyListObject</code> holding 4 element pointers (<code>[record_uuid, role, status, score]</code>). Even with CPython's key-sharing optimizations, a <code>list</code> of 4 pointers consumes <code>~92 bytes</code> less per row than a <code>dict</code> of 4 entries. Multiplied across <code>2,500,000</code> rows, that saves **<code>231.0 MB</code> of resident RAM**—the difference between staying comfortably inside a constrained mobile/Termux or 3.9 GB sandbox container versus approaching OOM pressure.</p>
+<h3 id="compression-ratio-vs-in-memory-expansion-ratio">Compression Ratio vs In-Memory Expansion Ratio</h3>
+<p>Comparing raw bytes, gzipped bytes, and post-parse RAM side by side clarifies how each format trades space across storage, network, and heap:</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+  <th>Dataset Scale</th>
+  <th>Native JSON Raw -> Gzip</th>
+  <th>BEJSON 105 Raw -> Gzip</th>
+  <th>Native JSON Raw -> RAM</th>
+  <th>BEJSON 105 Raw -> RAM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>**Small (<code>10k</code>)**</td>
+  <td><code>3.37x</code> (<code>928.8 KB -&gt; 275.7 KB</code>)</td>
+  <td><code>2.40x</code> (<code>639.2 KB -&gt; 266.3 KB</code>)</td>
+  <td><code>4.52x</code> (<code>0.89 MiB -&gt; 4.0 MB</code>)</td>
+  <td><code>5.09x</code> (<code>0.61 MiB -&gt; 3.1 MB</code>)</td>
+</tr>
+<tr>
+  <td>**Medium (<code>100k</code>)**</td>
+  <td><code>3.37x</code> (<code>9.29 MB -&gt; 2.75 MB</code>)</td>
+  <td><code>2.40x</code> (<code>6.39 MB -&gt; 2.66 MB</code>)</td>
+  <td><code>4.46x</code> (<code>8.86 MiB -&gt; 39.5 MB</code>)</td>
+  <td><code>4.99x</code> (<code>6.09 MiB -&gt; 30.4 MB</code>)</td>
+</tr>
+<tr>
+  <td>**Large (<code>500k</code>)**</td>
+  <td><code>3.37x</code> (<code>46.45 MB -&gt; 13.77 MB</code>)</td>
+  <td><code>2.40x</code> (<code>31.95 MB -&gt; 13.29 MB</code>)</td>
+  <td><code>4.42x</code> (<code>44.29 MiB -&gt; 195.7 MB</code>)</td>
+  <td><code>4.92x</code> (<code>30.47 MiB -&gt; 149.8 MB</code>)</td>
+</tr>
+<tr>
+  <td>**Massive (<code>2.5M</code>)**</td>
+  <td>*Skipped (<code>&gt; 500k</code>)*</td>
+  <td>*Skipped (<code>&gt; 500k</code>)*</td>
+  <td><code>4.41x</code> (<code>221.47 MiB -&gt; 977.5 MB</code>)</td>
+  <td><code>4.90x</code> (<code>152.33 MiB -&gt; 746.5 MB</code>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Look closely at those ratios:</p>
+<ul>
+<li>Native JSON compresses at <code>3.37x</code> under gzip precisely because <code>31.2%</code> of its uncompressed file is redundant key names (<code>"id"</code>, <code>"role"</code>, <code>"status"</code>, <code>"score"</code>).</li>
+<li>BEJSON 105 compresses at <code>2.40x</code> because those redundant key names were already stripped structurally before gzip ever ran—yet BEJSON 105 still finishes <code>1.04x</code> smaller after gzip (<code>483,821</code> bytes saved at <code>500,000</code> rows).</li>
+<li>Notice also that high-entropy UUIDv4 strings (<code>36</code> ASCII characters per row) form an incompressible floor in both formats (<code>~26 bytes/row</code> after DEFLATE across both engines), which is why neither format collapses below <code>~260 KiB</code> at <code>10,000</code> rows.</li>
+</ul>
+<h3 id="fresh-interpreter-memory-probe-mechanics-memory_probe_mb">Fresh-Interpreter Memory Probe Mechanics (<code>memory_probe_mb</code>)</h3>
+<p>To guarantee that <code>memory_mb</code> is never distorted by Python's allocator retaining arenas from an earlier benchmark step, <code>Metrics_Runner.py</code> isolates each engine in its own clean subprocess:</p>
+<pre><code class="language-python"># Conceptual memory_probe_mb(path) isolation in Metrics_Runner.py
+# 1. Spawn a fresh Python 3.12.3 interpreter subprocess
+# 2. Record baseline RSS before file load
+# 3. Parse Bejson_Accounts.bejson (or Native_Accounts.json) into memory
+# 4. Measure resident set size (RSS) held by the parsed object graph
+# 5. Exit subprocess so OS reclaims 100% of pages before probing the next engine</code></pre>
+<pre><code class="language-text">Subprocess Memory Isolation:
+  Runner Process
+     |-- Subprocess 1: load Native_Accounts.json -&gt; 977.5 MB RSS -&gt; exit (OS frees)
+     +-- Subprocess 2: load Bejson_Accounts.bejson -&gt; 746.5 MB RSS -&gt; exit (OS frees)</code></pre>
+<h3 id="byte-level-per-row-breakdown">Byte-Level Per-Row Breakdown</h3>
+<p>Breaking down the <code>29.00 bytes/row</code> difference between Native JSON (<code>92.89 B/row</code>) and BEJSON 105 (<code>63.89 B/row</code>):</p>
+<ol>
+<li>**Repeated Key Tokens (<code>"id":</code>, <code>"role":</code>, <code>"status":</code>, <code>"score":</code>):** <code>~27 bytes</code> repeated on every single object in Native JSON, versus <code>0 bytes</code> per row in BEJSON 105 (declared once in <code>Fields</code>).</li>
+<li><strong>Object vs Array Framing:</strong> <code>{...}</code> and key-value colons add overhead per record compared to positional <code>[...]</code> arrays.</li>
+<li><strong>Header Amortization:</strong> BEJSON's <code>Format</code>, <code>Format_Version</code>, <code>Format_Creator</code>, <code>Records_Type</code>, and <code>Fields</code> header (including <code>field_uuid</code> per column) adds a fixed <code>~400 bytes</code> once per file—less than <code>0.06%</code> of the file at <code>10,000</code> rows and <code>0.00025%</code> at <code>2,500,000</code> rows.</li>
+</ol>
+<h3 id="linear-scaling-formulas-capacity-projection">Linear Scaling Formulas & Capacity Projection</h3>
+<p>Because every row in <code>Data_Generator.py</code> has fixed-width UUIDv4 keys (<code>36</code> chars) and bounded enum strings, both disk size and post-parse RAM scale strictly linearly (<code>O(N)</code>) with row count <code>N</code>:</p>
+<pre><code class="language-text">Verified Linear Cost Constants (from Massive 2,500,000-row run):
+  Native JSON Disk :  92.89 bytes * N
+  BEJSON 105 Disk  :  63.89 bytes * N   (saves 29.00 bytes * N -&gt; 1.45x smaller)
+  Native JSON RAM  : 391.00 bytes * N
+  BEJSON 105 RAM   : 298.60 bytes * N   (saves 92.40 bytes * N -&gt; 1.31x smaller)</code></pre>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+  <th>Projected Scale (<code>N</code>)</th>
+  <th>Native JSON Disk</th>
+  <th>BEJSON 105 Disk</th>
+  <th>Disk Saved</th>
+  <th>Native JSON RAM</th>
+  <th>BEJSON 105 RAM</th>
+  <th>RAM Saved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>1,000,000</code> rows</td>
+  <td><code>88.59 MiB</code></td>
+  <td><code>60.93 MiB</code></td>
+  <td><code>27.66 MiB</code></td>
+  <td><code>391.0 MB</code></td>
+  <td><code>298.6 MB</code></td>
+  <td><code>92.4 MB</code></td>
+</tr>
+<tr>
+  <td><code>2,500,000</code> rows (measured)</td>
+  <td><code>221.47 MiB</code></td>
+  <td><code>152.33 MiB</code></td>
+  <td><code>69.14 MiB</code></td>
+  <td><code>977.5 MB</code></td>
+  <td><code>746.5 MB</code></td>
+  <td><code>231.0 MB</code></td>
+</tr>
+<tr>
+  <td><code>5,000,000</code> rows (projected)</td>
+  <td><code>442.94 MiB</code></td>
+  <td><code>304.66 MiB</code></td>
+  <td><code>138.28 MiB</code></td>
+  <td><code>1,955.0 MB</code></td>
+  <td><code>1,493.0 MB</code></td>
+  <td><code>462.0 MB</code></td>
+</tr>
+<tr>
+  <td><code>10,000,000</code> rows (projected)</td>
+  <td><code>885.88 MiB</code></td>
+  <td><code>609.32 MiB</code></td>
+  <td><code>276.56 MiB</code></td>
+  <td><code>3,910.0 MB</code></td>
+  <td><code>2,986.0 MB</code></td>
+  <td><code>924.0 MB</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>On a <code>3.9 GB</code> machine, <code>10,000,000</code> rows of Native JSON exceeds total system RAM during parsing (<code>~3.91 GB</code>), whereas BEJSON 105 remains under <code>3.0 GB</code>—demonstrating why positional <code>Values</code> arrays directly extend the ceiling of single-node flat-file processing before an application must move to out-of-core storage.</p>
+<h3 id="architectural-implications-for-vector-a-storage">Architectural Implications for Vector A Storage</h3>
+<ol>
+<li><strong>Uncompressed Local Storage & Edge Caches:</strong> BEJSON 105 reduces disk usage by a flat <code>31.2%</code> (<code>1.45x</code>) regardless of scale, cutting <code>221.47 MiB</code> down to <code>152.33 MiB</code> at <code>2.5M</code> rows.</li>
+<li><strong>Compressed Wire Transfer:</strong> Expect a modest <code>1.04x</code> (<code>~3.5%</code>) win over gzipped Native JSON—real, deterministic, but not the headline reason to choose BEJSON over gzipped JSON.</li>
+<li><strong>In-Memory Data Structures:</strong> The <code>1.31x</code> RAM reduction (<code>231 MB</code> saved at <code>2.5M</code> rows) compounds directly with faster C-level list allocation during parsing, which Chapter 4 measures next.</li>
+<li><strong>Constrained Hardware Headroom:</strong> On a <code>3.9 GB</code> machine (or an Android Termux device), saving <code>231 MB</code> per parsed table directly expands how many entity tables can coexist in RAM without triggering <code>MemoryError</code>.</li>
+</ol>
+<h3 id="vector-a-storage-memory-scorecard-summary">Vector A Storage & Memory Scorecard Summary</h3>
+<p>Across every storage and memory metric measured (<code>payload_bytes</code>, <code>gzip_bytes</code>, and <code>memory_mb</code>), BEJSON 105 finished ahead of Native JSON at every scale where the metric ran (<code>11 / 11</code> storage/memory comparisons won across <code>Small</code>, <code>Medium</code>, <code>Large</code>, and <code>Massive</code>), with zero exceptions and zero correctness discrepancies.</p>
+<ul>
+<li>Raw payload delta: <code>-31.2%</code> (<code>1.45x</code> smaller) across all four scales.</li>
+<li>Gzip payload delta: <code>-3.5%</code> (<code>1.04x</code> smaller) across Small, Medium, and Large.</li>
+<li>Post-parse RAM delta: <code>-22.5%</code> to <code>-23.6%</code> (<code>1.29x</code> to <code>1.31x</code> smaller) across all four scales.</li>
+</ul>
+<hr>
+<h2 id="chapter-4-vector-a-data-parse-scan-aggregate-and-validation-throughput">Chapter 4: Vector A Data — Parse, Scan, Aggregate, and Validation Throughput</h2>
+<p>Storage and RAM savings are only half of Vector A. The second half measures CPU execution across five read/compute operations: <code>parse_ms</code>, <code>parse_scan_ms</code>, <code>scan_ms</code>, <code>aggregate_ms</code>, and <code>bejson_validate_ms</code>. Across all four dataset scales (<code>Small</code>, <code>Medium</code>, <code>Large</code>, and <code>Massive</code>), <strong>BEJSON 105 outperformed Native JSON on every single measured operation</strong> (<code>7/7</code> at Small, Medium, and Large; <code>6/6</code> at Massive where <code>gzip_bytes</code> was skipped).</p>
+<h3 id="parse-latency-throughput-parse_ms">Parse Latency & Throughput (<code>parse_ms</code>)</h3>
+<p>Parsing reads the raw JSON/BEJSON file from disk and builds the in-memory Python structure (<code>list[dict]</code> for Native JSON; <code>dict</code> containing <code>Fields</code> and <code>Values: list[list]</code> for BEJSON 105):</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+  <th>Dataset Scale</th>
+  <th>Rows</th>
+  <th>Native JSON (p50)</th>
+  <th>BEJSON 105 (p50)</th>
+  <th>Speedup</th>
+  <th>Native JSON (<code>rows/s</code>)</th>
+  <th>BEJSON 105 (<code>rows/s</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Small</strong></td>
+  <td><code>10,000</code></td>
+  <td><code>17.05 ms</code></td>
+  <td><code>8.54 ms</code></td>
+  <td><strong>2.00x faster</strong></td>
+  <td><code>583,825</code></td>
+  <td><code>1,141,495</code></td>
+</tr>
+<tr>
+  <td><strong>Medium</strong></td>
+  <td><code>100,000</code></td>
+  <td><code>49.12 ms</code></td>
+  <td><code>28.45 ms</code></td>
+  <td><strong>1.73x faster</strong></td>
+  <td><code>2,006,705</code></td>
+  <td><code>3,432,332</code></td>
+</tr>
+<tr>
+  <td><strong>Large</strong></td>
+  <td><code>500,000</code></td>
+  <td><code>286 ms</code></td>
+  <td><code>169 ms</code></td>
+  <td><strong>1.69x faster</strong></td>
+  <td><code>1,753,363</code></td>
+  <td><code>3,069,973</code></td>
+</tr>
+<tr>
+  <td><strong>Massive</strong></td>
+  <td><code>2,500,000</code></td>
+  <td><code>1.73 s</code></td>
+  <td><code>805 ms</code></td>
+  <td><strong>2.15x faster</strong></td>
+  <td><code>1,448,034</code></td>
+  <td><code>3,107,089</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>At <code>2,500,000</code> rows, CPython's C <code>json</code> decoder parses <code>Bejson_Accounts.bejson</code> at **<code>3.11 million rows/sec</code>** (<code>805 ms</code>), versus <code>1.45 million rows/sec</code> (<code>1.73 s</code>) for <code>Native_Accounts.json</code>—a <strong>2.15x</strong> speedup. Why? Two compounding factors:</p>
+<ol>
+<li><strong>31.2% Fewer Bytes to Lex:</strong> The C JSON scanner processes <code>159.7 MB</code> instead of <code>232.2 MB</code>, skipping <code>10,000,000</code> quoted key-string tokens (<code>4</code> keys × <code>2.5M</code> rows).</li>
+<li><strong>Array Allocation vs Dict Construction:</strong> Building <code>2.5M</code> 4-element <code>PyListObject</code> instances avoids <code>10,000,000</code> <code>PyDict_SetItem</code> hash-table insertions and key-interning lookups.</li>
+</ol>
+<pre><code class="language-text">Parse Throughput (Million Rows / Second):
+  Small   (10k)  : JSON 0.58 M/s  | BEJSON 1.14 M/s  (2.00x faster)
+  Medium  (100k) : JSON 2.01 M/s  | BEJSON 3.43 M/s  (1.73x faster)
+  Large   (500k) : JSON 1.75 M/s  | BEJSON 3.07 M/s  (1.69x faster)
+  Massive (2.5M) : JSON 1.45 M/s  | BEJSON 3.11 M/s  (2.15x faster)</code></pre>
+<h3 id="combined-parse-scan-latency-parse_scan_ms">Combined Parse + Scan Latency (<code>parse_scan_ms</code>)</h3>
+<p><code>parse_scan_ms</code> measures the real-world cold CLI workflow: load the file from disk, parse it, resolve the BEJSON field map once (<code>bejson_core_get_field_map(doc)</code>), and scan every row to count records matching the target predicate:</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+  <th>Dataset Scale</th>
+  <th>Rows</th>
+  <th>Native JSON (p50)</th>
+  <th>BEJSON 105 (p50)</th>
+  <th>Speedup</th>
+  <th>Native JSON (<code>rows/s</code>)</th>
+  <th>BEJSON 105 (<code>rows/s</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Small</strong></td>
+  <td><code>10,000</code></td>
+  <td><code>20.05 ms</code></td>
+  <td><code>11.49 ms</code></td>
+  <td><strong>1.74x faster</strong></td>
+  <td><code>498,433</code></td>
+  <td><code>864,562</code></td>
+</tr>
+<tr>
+  <td><strong>Medium</strong></td>
+  <td><code>100,000</code></td>
+  <td><code>56.43 ms</code></td>
+  <td><code>31.96 ms</code></td>
+  <td><strong>1.77x faster</strong></td>
+  <td><code>1,783,381</code></td>
+  <td><code>3,144,504</code></td>
+</tr>
+<tr>
+  <td><strong>Large</strong></td>
+  <td><code>500,000</code></td>
+  <td><code>357 ms</code></td>
+  <td><code>216 ms</code></td>
+  <td><strong>1.65x faster</strong></td>
+  <td><code>1,405,220</code></td>
+  <td><code>2,264,354</code></td>
+</tr>
+<tr>
+  <td><strong>Massive</strong></td>
+  <td><code>2,500,000</code></td>
+  <td><code>2.24 s</code></td>
+  <td><code>1.13 s</code></td>
+  <td><strong>1.99x faster</strong></td>
+  <td><code>1,115,057</code></td>
+  <td><code>2,220,843</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Even when paying for both file deserialization and full predicate evaluation, BEJSON 105 cuts end-to-end latency nearly in half at <code>2,500,000</code> rows (<code>1.13 s</code> vs <code>2.24 s</code>, <strong>1.99x faster</strong>).</p>
+<h3 id="in-memory-scan-latency-throughput-scan_ms">In-Memory Scan Latency & Throughput (<code>scan_ms</code>)</h3>
+<p>Once data is already resident in RAM, <code>scan_ms</code> isolates pure Python iteration speed: <code>row[status_idx]</code> and <code>row[role_idx]</code> (resolved once via <code>bejson_core_get_field_map</code>) versus <code>obj["status"]</code> and <code>obj["role"]</code> dict lookups per row:</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+  <th>Dataset Scale</th>
+  <th>Rows</th>
+  <th>Native JSON (p50)</th>
+  <th>BEJSON 105 (p50)</th>
+  <th>Speedup</th>
+  <th>Native JSON (<code>rows/s</code>)</th>
+  <th>BEJSON 105 (<code>rows/s</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Small</strong></td>
+  <td><code>10,000</code></td>
+  <td><code>0.891 ms</code></td>
+  <td><code>0.724 ms</code></td>
+  <td><strong>1.23x faster</strong></td>
+  <td><code>11,174,831</code></td>
+  <td><code>13,751,626</code></td>
+</tr>
+<tr>
+  <td><strong>Medium</strong></td>
+  <td><code>100,000</code></td>
+  <td><code>3.99 ms</code></td>
+  <td><code>2.50 ms</code></td>
+  <td><strong>1.60x faster</strong></td>
+  <td><code>25,183,144</code></td>
+  <td><code>41,032,536</code></td>
+</tr>
+<tr>
+  <td><strong>Large</strong></td>
+  <td><code>500,000</code></td>
+  <td><code>26.02 ms</code></td>
+  <td><code>16.47 ms</code></td>
+  <td><strong>1.58x faster</strong></td>
+  <td><code>19,265,663</code></td>
+  <td><code>30,447,743</code></td>
+</tr>
+<tr>
+  <td><strong>Massive</strong></td>
+  <td><code>2,500,000</code></td>
+  <td><code>135 ms</code></td>
+  <td><code>98.91 ms</code></td>
+  <td><strong>1.36x faster</strong></td>
+  <td><code>18,586,970</code></td>
+  <td><code>25,276,779</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<pre><code class="language-python"># Why BEJSON 105 scans faster in CPython without hardcoding column indices:
+field_map = bejson_core_get_field_map(doc)
+role_idx = field_map["role"]
+status_idx = field_map["status"]
+
+# O(1) integer offset indexing per row vs two dict hash probes per row
+matched = sum(1 for row in doc["Values"] if row[role_idx] == "admin" and row[status_idx] == "active")</code></pre>
+<p>Notice the peak scan rate at <code>Medium</code> (<code>100,000</code> rows, fitting cleanly in CPU cache): **<code>41.03 million rows/sec</code>** for BEJSON 105 vs <code>25.18 million rows/sec</code> for Native JSON (<strong>1.60x faster</strong>). Even at <code>2,500,000</code> rows (<code>746.5 MB</code> working set), BEJSON sustains **<code>25.28 million rows/sec</code>** (<code>98.91 ms</code>).</p>
+<h3 id="in-memory-aggregate-throughput-aggregate_ms">In-Memory Aggregate Throughput (<code>aggregate_ms</code>)</h3>
+<p><code>aggregate_ms</code> sums integer <code>score</code> values across all rows (verifying the exact sum against <code>Dataset_Manifest.json</code>):</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+  <th>Dataset Scale</th>
+  <th>Rows</th>
+  <th>Native JSON (<code>rows/s</code>)</th>
+  <th>BEJSON 105 (<code>rows/s</code>)</th>
+  <th>Relative Gain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Small</strong></td>
+  <td><code>10,000</code></td>
+  <td><code>9,701,027</code></td>
+  <td><code>13,444,833</code></td>
+  <td><strong>1.39x faster</strong></td>
+</tr>
+<tr>
+  <td><strong>Medium</strong></td>
+  <td><code>100,000</code></td>
+  <td><code>20,718,407</code></td>
+  <td><code>29,741,514</code></td>
+  <td><strong>1.44x faster</strong></td>
+</tr>
+<tr>
+  <td><strong>Large</strong></td>
+  <td><code>500,000</code></td>
+  <td><code>15,842,533</code></td>
+  <td><code>24,470,035</code></td>
+  <td><strong>1.54x faster</strong></td>
+</tr>
+<tr>
+  <td><strong>Massive</strong></td>
+  <td><code>2,500,000</code></td>
+  <td><code>15,670,057</code></td>
+  <td><code>22,669,895</code></td>
+  <td><strong>1.45x faster</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Across every scale, positional list indexing with a pre-resolved <code>score_idx = field_map["score"]</code> delivers **<code>1.39x–1.54x</code> higher aggregation throughput** than dictionary key lookups (<code>22.67M</code> vs <code>15.67M</code> rows/sec at <code>2.5M</code> rows).</p>
+<h3 id="bejson-core-validator-throughput-bejson_validate_ms">BEJSON Core Validator Throughput (<code>bejson_validate_ms</code>)</h3>
+<p>Unlike Native JSON—which has no built-in schema or UUID integrity validator—BEJSON 105 includes <code>validate_bejson()</code> from <code>lib_bejson_Core_bejson_validator.py</code> (Release <code>320</code>). <code>Metrics_Runner.py</code> times full structural validation up to <code>validate_up_to_rows = 100,000</code> (<code>Small</code> and <code>Medium</code>), checking canonical field types, <code>field_uuid</code> uniqueness, <code>record_uuid</code> uniqueness, row lengths, and cell types:</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+  <th>Dataset Scale</th>
+  <th>Rows</th>
+  <th>BEJSON Validator (<code>rows/s</code>)</th>
+  <th>Implied Time</th>
+  <th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Small</strong></td>
+  <td><code>10,000</code></td>
+  <td><code>324,016</code></td>
+  <td><code>~30.9 ms</code></td>
+  <td>Measured</td>
+</tr>
+<tr>
+  <td><strong>Medium</strong></td>
+  <td><code>100,000</code></td>
+  <td><code>908,760</code></td>
+  <td><code>~110.0 ms</code></td>
+  <td>Measured</td>
+</tr>
+<tr>
+  <td><strong>Large</strong></td>
+  <td><code>500,000</code></td>
+  <td>—</td>
+  <td>—</td>
+  <td>Skipped (<code>&gt; 100,000</code>)</td>
+</tr>
+<tr>
+  <td><strong>Massive</strong></td>
+  <td><code>2,500,000</code></td>
+  <td>—</td>
+  <td>—</td>
+  <td>Skipped (<code>&gt; 100,000</code>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Validating <code>100,000</code> rows end-to-end takes roughly <code>~110 ms</code> (<code>908,760 rows/sec</code>) in pure Python—fast enough for CLI commits and CI gates on typical operational tables, while <code>validate_up_to_rows</code> intentionally prevents multi-million-row benchmark suites from spending unnecessary seconds re-validating synthetic datasets.</p>
+<h3 id="parse-vs-scan-share-of-end-to-end-cold-cli-time-parse_scan_ms">Parse vs Scan Share of End-to-End Cold CLI Time (<code>parse_scan_ms</code>)</h3>
+<p>Comparing <code>parse_ms</code> and <code>scan_ms</code> against <code>parse_scan_ms</code> reveals where wall-clock time actually goes when a CLI tool reads a flat file from disk and filters it:</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+  <th>Dataset Scale</th>
+  <th>Native JSON Parse Share</th>
+  <th>Native JSON Scan Share</th>
+  <th>BEJSON 105 Parse Share</th>
+  <th>BEJSON 105 Scan Share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>**Small (<code>10k</code>)**</td>
+  <td><code>85.0%</code> (<code>17.05 / 20.05 ms</code>)</td>
+  <td><code>4.4%</code> (<code>0.891 ms</code>)</td>
+  <td><code>74.3%</code> (<code>8.54 / 11.49 ms</code>)</td>
+  <td><code>6.3%</code> (<code>0.724 ms</code>)</td>
+</tr>
+<tr>
+  <td>**Medium (<code>100k</code>)**</td>
+  <td><code>87.0%</code> (<code>49.12 / 56.43 ms</code>)</td>
+  <td><code>7.1%</code> (<code>3.99 ms</code>)</td>
+  <td><code>89.0%</code> (<code>28.45 / 31.96 ms</code>)</td>
+  <td><code>7.8%</code> (<code>2.50 ms</code>)</td>
+</tr>
+<tr>
+  <td>**Large (<code>500k</code>)**</td>
+  <td><code>80.1%</code> (<code>286 / 357 ms</code>)</td>
+  <td><code>7.3%</code> (<code>26.02 ms</code>)</td>
+  <td><code>78.2%</code> (<code>169 / 216 ms</code>)</td>
+  <td><code>7.6%</code> (<code>16.47 ms</code>)</td>
+</tr>
+<tr>
+  <td>**Massive (<code>2.5M</code>)**</td>
+  <td><code>77.2%</code> (<code>1.73 / 2.24 s</code>)</td>
+  <td><code>6.0%</code> (<code>135 ms</code>)</td>
+  <td><code>71.2%</code> (<code>805 ms / 1.13 s</code>)</td>
+  <td><code>8.8%</code> (<code>98.91 ms</code>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The bottleneck is unmistakable: <strong>71%–89% of cold CLI execution time is spent inside deserialization</strong>, not Python iteration. Cutting JSON parse time from <code>1.73 s</code> down to <code>805 ms</code> at <code>2.5M</code> rows (<code>2.15x</code> faster) is what drives the <code>1.99x</code> end-to-end <code>parse_scan_ms</code> win.</p>
+<pre><code class="language-text">Aggregate Throughput (Million Rows / Second):
+  Small   (10k)  : JSON  9.70 M/s  | BEJSON 13.44 M/s  (1.39x faster)
+  Medium  (100k) : JSON 20.72 M/s  | BEJSON 29.74 M/s  (1.44x faster)
+  Large   (500k) : JSON 15.84 M/s  | BEJSON 24.47 M/s  (1.54x faster)
+  Massive (2.5M) : JSON 15.67 M/s  | BEJSON 22.67 M/s  (1.45x faster)</code></pre>
+<h3 id="why-positional-list-indexing-beats-dict-lookups-in-cpython-312">Why Positional List Indexing Beats Dict Lookups in CPython 3.12</h3>
+<p>Inside <code>scan_ms</code> and <code>aggregate_ms</code>, both engines run plain Python loops over identical values. The <code>1.23x–1.60x</code> scan advantage and <code>1.39x–1.54x</code> aggregate advantage come from three low-level mechanics:</p>
+<ol>
+<li><strong>Direct Pointer Offset vs Hash Probe:</strong> <code>row[score_idx]</code> indexes <code>PyListObject-&gt;ob_item[score_idx]</code> in a single C pointer dereference, whereas <code>obj["score"]</code> hashes/probes the dictionary entry table on every row.</li>
+<li><strong>Better CPU Cache Locality:</strong> Because BEJSON 105 holds <code>746.5 MB</code> instead of <code>977.5 MB</code> at <code>2.5M</code> rows (<code>231 MB</code> smaller working set), sequential list traversal incurs fewer L2/L3 cache misses.</li>
+<li><strong>One-Time Field Map Resolution:</strong> <code>bejson_core_get_field_map(doc)</code> is called <strong>once</strong> before the loop (<code>O(K)</code> for <code>K</code> columns, cached via layout fingerprint), giving full named-column safety with zero per-row string lookups.</li>
+</ol>
+<h3 id="vector-a-complete-scorecard">Vector A Complete Scorecard</h3>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+  <th>Scale</th>
+  <th>Operations Won by BEJSON 105</th>
+  <th>Operations Won by Native JSON</th>
+  <th>Highlights</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>**Small (<code>10k</code>)**</td>
+  <td><strong>7 / 7</strong></td>
+  <td><code>0 / 7</code></td>
+  <td><code>1.45x</code> smaller, <code>2.00x</code> faster parse, <code>1.29x</code> less RAM</td>
+</tr>
+<tr>
+  <td>**Medium (<code>100k</code>)**</td>
+  <td><strong>7 / 7</strong></td>
+  <td><code>0 / 7</code></td>
+  <td><code>1.45x</code> smaller, <code>1.73x</code> faster parse, <code>41.0M rows/s</code> scan</td>
+</tr>
+<tr>
+  <td>**Large (<code>500k</code>)**</td>
+  <td><strong>7 / 7</strong></td>
+  <td><code>0 / 7</code></td>
+  <td><code>1.45x</code> smaller, <code>1.69x</code> faster parse, <code>1.54x</code> faster aggregate</td>
+</tr>
+<tr>
+  <td>**Massive (<code>2.5M</code>)**</td>
+  <td><strong>6 / 6</strong></td>
+  <td><code>0 / 6</code></td>
+  <td><code>1.45x</code> smaller, <code>2.15x</code> faster parse, <code>231 MB</code> less RAM</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="key-engineering-takeaways-from-vector-a-cpu-measurements">Key Engineering Takeaways from Vector A CPU Measurements</h3>
+<ol>
+<li><strong>Parse Speed Scales With Payload Reduction:</strong> At <code>2,500,000</code> rows, BEJSON 105 maintains <code>3.11M rows/sec</code> parse throughput (<code>805 ms</code>), outpacing Native JSON (<code>1.45M rows/sec</code>, <code>1.73 s</code>) by <code>2.15x</code> because it avoids allocating <code>2.5M</code> Python dictionaries and lexing <code>10M</code> repeated key strings.</li>
+<li><strong>In-Memory Iteration Peaks Inside CPU Cache:</strong> At <code>100,000</code> rows (<code>30.4 MB</code>), BEJSON 105 hits <code>41.03M rows/sec</code> on predicate scans and <code>29.74M rows/sec</code> on integer score aggregations. Even when the working set grows to <code>746.5 MB</code> at <code>2.5M</code> rows, it sustains <code>25.28M rows/sec</code> scans and <code>22.67M rows/sec</code> aggregations.</li>
+<li><strong>Validation Cost Is Bounded and Measurable:</strong> <code>validate_bejson()</code> runs at <code>324,016 rows/sec</code> (<code>10k</code>) and <code>908,760 rows/sec</code> (<code>100k</code>), giving teams a hard number for CI/CLI validation budgets without guessing.</li>
+<li><strong>Zero Correctness Tradeoff:</strong> Every scan count and aggregate sum matched <code>Dataset_Manifest.json</code> identically across both formats (<code>all_checks_ok = True</code>).</li>
+</ol>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+  <th>Vector A CPU Metric</th>
+  <th>Small (<code>10k</code>)</th>
+  <th>Medium (<code>100k</code>)</th>
+  <th>Large (<code>500k</code>)</th>
+  <th>Massive (<code>2.5M</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>parse_ms</code> speedup</td>
+  <td><code>2.00x</code></td>
+  <td><code>1.73x</code></td>
+  <td><code>1.69x</code></td>
+  <td><code>2.15x</code></td>
+</tr>
+<tr>
+  <td><code>parse_scan_ms</code> speedup</td>
+  <td><code>1.74x</code></td>
+  <td><code>1.77x</code></td>
+  <td><code>1.65x</code></td>
+  <td><code>1.99x</code></td>
+</tr>
+<tr>
+  <td><code>scan_ms</code> speedup</td>
+  <td><code>1.23x</code></td>
+  <td><code>1.60x</code></td>
+  <td><code>1.58x</code></td>
+  <td><code>1.36x</code></td>
+</tr>
+<tr>
+  <td><code>aggregate_ms</code> speedup</td>
+  <td><code>1.39x</code></td>
+  <td><code>1.44x</code></td>
+  <td><code>1.54x</code></td>
+  <td><code>1.45x</code></td>
+</tr>
+<tr>
+  <td><code>bejson_validate_ms</code> rate</td>
+  <td><code>324k rows/s</code></td>
+  <td><code>909k rows/s</code></td>
+  <td><em>Skipped</em></td>
+  <td><em>Skipped</em></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Vector A is unambiguous: when comparing flat-file serialization formats in Python, BEJSON 105 wins every measured dimension from <code>10,000</code> to <code>2,500,000</code> rows. Vector B—comparing MFDB 1.40 against an indexed C relational database (SQLite)—tells a much more nuanced engineering story, which Chapter 5 breaks down next.</p>
+<hr>
+<h2 id="chapter-5-vector-b-data-mfdb-140-vs-sqlite-storage-open-queries-lookups-and-joins">Chapter 5: Vector B Data — MFDB 1.40 vs SQLite Storage, Open, Queries, Lookups, and Joins</h2>
+<p>Vector B compares <strong>MFDB 1.40</strong> (<code>105a.mfdb.bejson</code> manifest plus <code>105</code> entity files for <code>Account</code> and <code>Event</code>, loaded into memory) against <strong>SQLite 3.45.1</strong> (<code>Baseline.db</code>, queried in place with primary keys, a foreign key, three indexes, and <code>ANALYZE</code>). The two engines are built differently, so the results split by operation type. MFDB wins on disk size, point lookups, and joins. SQLite wins on open time, cold queries, and large warm filtered counts.</p>
+<h3 id="storage-on-disk-storage_bytes">Storage on Disk (<code>storage_bytes</code>)</h3>
+<p>MFDB 1.40 is about 2.1x smaller than SQLite at every scale:</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+  <th>Scale</th>
+  <th>Rows</th>
+  <th>SQLite</th>
+  <th>MFDB 1.40</th>
+  <th>Ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Small</td>
+  <td><code>10,000</code></td>
+  <td><code>3.22 MiB</code></td>
+  <td><code>1.51 MiB</code></td>
+  <td><strong>2.13x smaller</strong></td>
+</tr>
+<tr>
+  <td>Medium</td>
+  <td><code>100,000</code></td>
+  <td><code>32.42 MiB</code></td>
+  <td><code>15.06 MiB</code></td>
+  <td><strong>2.15x smaller</strong></td>
+</tr>
+<tr>
+  <td>Large</td>
+  <td><code>500,000</code></td>
+  <td><code>162.79 MiB</code></td>
+  <td><code>75.30 MiB</code></td>
+  <td><strong>2.16x smaller</strong></td>
+</tr>
+<tr>
+  <td>Massive</td>
+  <td><code>2,500,000</code></td>
+  <td><code>816.10 MiB</code></td>
+  <td><code>376.52 MiB</code></td>
+  <td><strong>2.17x smaller</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>SQLite's size includes its three secondary indexes (<code>idx_accounts_status</code>, <code>idx_accounts_role_status</code>, <code>idx_events_account</code>) and B-tree page overhead. That is a real cost of indexed querying, and the benchmark does not hide it.</p>
+<h3 id="open-and-cold-filter-open_ms-cold_filter_ms">Open and Cold Filter (<code>open_ms</code>, <code>cold_filter_ms</code>)</h3>
+<p>SQLite wins both operations at every scale. <code>open_ms</code> measures making the database queryable. SQLite maps the file and reads almost nothing. MFDB parses its entity files into memory. <code>cold_filter_ms</code> is open plus one filtered count.</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+  <th>Scale</th>
+  <th>Open: SQLite</th>
+  <th>Open: MFDB</th>
+  <th>Open Ratio</th>
+  <th>Cold Filter: SQLite</th>
+  <th>Cold Filter: MFDB</th>
+  <th>Cold Filter Ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Small</td>
+  <td><code>2.35 ms</code></td>
+  <td><code>18.96 ms</code></td>
+  <td><code>8.05x slower</code></td>
+  <td><code>3.06 ms</code></td>
+  <td><code>11.41 ms</code></td>
+  <td><code>3.73x slower</code></td>
+</tr>
+<tr>
+  <td>Medium</td>
+  <td><code>0.189 ms</code></td>
+  <td><code>62.17 ms</code></td>
+  <td><code>329.46x slower</code></td>
+  <td><code>1.04 ms</code></td>
+  <td><code>28.19 ms</code></td>
+  <td><code>27.10x slower</code></td>
+</tr>
+<tr>
+  <td>Large</td>
+  <td><code>0.274 ms</code></td>
+  <td><code>360 ms</code></td>
+  <td><code>1313.02x slower</code></td>
+  <td><code>3.98 ms</code></td>
+  <td><code>195 ms</code></td>
+  <td><code>48.89x slower</code></td>
+</tr>
+<tr>
+  <td>Massive</td>
+  <td><code>0.240 ms</code></td>
+  <td><code>1.83 s</code></td>
+  <td><code>7626.85x slower</code></td>
+  <td><code>19.93 ms</code></td>
+  <td><code>1.23 s</code></td>
+  <td><code>61.58x slower</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>SQLite's open time stays near 0.2 ms regardless of size. MFDB's open time grows with row count (<code>18.96 ms</code> to <code>1.83 s</code>) because it loads the data. If a program opens the database once per request, this gap decides the choice.</p>
+<h3 id="warm-filtered-count-aggregate-and-index-build">Warm Filtered Count, Aggregate, and Index Build</h3>
+<p>Once both engines are open, the picture is mixed.</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+  <th>Scale</th>
+  <th>Warm Filter: SQLite</th>
+  <th>Warm Filter: MFDB</th>
+  <th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Small</td>
+  <td><code>0.730 ms</code></td>
+  <td><code>0.716 ms</code></td>
+  <td><code>1.02x faster</code> (MFDB)</td>
+</tr>
+<tr>
+  <td>Medium</td>
+  <td><code>0.747 ms</code></td>
+  <td><code>3.02 ms</code></td>
+  <td><code>4.05x slower</code></td>
+</tr>
+<tr>
+  <td>Large</td>
+  <td><code>4.83 ms</code></td>
+  <td><code>25.76 ms</code></td>
+  <td><code>5.33x slower</code></td>
+</tr>
+<tr>
+  <td>Massive</td>
+  <td><code>17.58 ms</code></td>
+  <td><code>93.43 ms</code></td>
+  <td><code>5.32x slower</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>SQLite's composite index <code>idx_accounts_role_status</code> answers the filtered count without scanning every row. MFDB scans its in-memory rows, so it matches SQLite only at <code>10,000</code> rows.</p>
+<p>The full-table aggregate (<code>aggregate_ms</code>), recorded as rows per second:</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+  <th>Scale</th>
+  <th>SQLite (<code>rows/s</code>)</th>
+  <th>MFDB 1.40 (<code>rows/s</code>)</th>
+  <th>Faster</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Small</td>
+  <td><code>11,132,523</code></td>
+  <td><code>13,342,030</code></td>
+  <td>MFDB</td>
+</tr>
+<tr>
+  <td>Medium</td>
+  <td><code>30,542,996</code></td>
+  <td><code>25,194,644</code></td>
+  <td>SQLite</td>
+</tr>
+<tr>
+  <td>Large</td>
+  <td><code>28,693,114</code></td>
+  <td><code>21,647,467</code></td>
+  <td>SQLite</td>
+</tr>
+<tr>
+  <td>Massive</td>
+  <td><code>11,710,049</code></td>
+  <td><code>22,698,646</code></td>
+  <td>MFDB</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The winner changes with scale. At Massive, SQLite's aggregate rate falls to about 11.7M rows/s while MFDB holds about 22.7M rows/s.</p>
+<p>MFDB's point lookups depend on an in-memory hash index. <code>mfdb_index_build_ms</code> reports that build cost separately, as <code>units_per_sec</code>: <code>6,064,907</code> (Small), <code>6,757,723</code> (Medium), <code>4,375,227</code> (Large), <code>2,309,838</code> (Massive). SQLite has no equivalent line because its primary-key index already exists on disk.</p>
+<h3 id="point-lookups-and-join-aggregate">Point Lookups and Join + Aggregate</h3>
+<p>MFDB wins both operations at every scale.</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+  <th>Scale</th>
+  <th>Lookups: SQLite</th>
+  <th>Lookups: MFDB</th>
+  <th>Lookup Ratio</th>
+  <th>Join: SQLite</th>
+  <th>Join: MFDB</th>
+  <th>Join Ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Small</td>
+  <td><code>359 ms</code></td>
+  <td><code>0.721 ms</code></td>
+  <td><code>498.45x faster</code></td>
+  <td><code>22.49 ms</code></td>
+  <td><code>6.78 ms</code></td>
+  <td><code>3.32x faster</code></td>
+</tr>
+<tr>
+  <td>Medium</td>
+  <td><code>6.89 ms</code></td>
+  <td><code>0.584 ms</code></td>
+  <td><code>11.81x faster</code></td>
+  <td><code>265 ms</code></td>
+  <td><code>59.74 ms</code></td>
+  <td><code>4.43x faster</code></td>
+</tr>
+<tr>
+  <td>Large</td>
+  <td><code>6.95 ms</code></td>
+  <td><code>0.671 ms</code></td>
+  <td><code>10.35x faster</code></td>
+  <td><code>1.32 s</code></td>
+  <td><code>393 ms</code></td>
+  <td><code>3.35x faster</code></td>
+</tr>
+<tr>
+  <td>Massive</td>
+  <td><code>12.37 ms</code></td>
+  <td><code>1.71 ms</code></td>
+  <td><code>7.22x faster</code></td>
+  <td><code>14.28 s</code></td>
+  <td><code>3.67 s</code></td>
+  <td><code>3.89x faster</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The Small SQLite lookup figure (<code>359 ms</code> for 1,000 lookups) is far above the other scales. It is recorded as measured. Treat the <code>498.45x</code> ratio as an outlier driven by that sample and use the <code>7.22x</code> to <code>11.81x</code> range from Medium through Massive as the representative result.</p>
+<h3 id="vector-b-scorecard">Vector B Scorecard</h3>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+  <th>Scale</th>
+  <th>MFDB Ahead</th>
+  <th>SQLite Ahead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Small</td>
+  <td><code>5 / 7</code></td>
+  <td><code>2 / 7</code></td>
+</tr>
+<tr>
+  <td>Medium</td>
+  <td><code>3 / 7</code></td>
+  <td><code>4 / 7</code></td>
+</tr>
+<tr>
+  <td>Large</td>
+  <td><code>3 / 7</code></td>
+  <td><code>4 / 7</code></td>
+</tr>
+<tr>
+  <td>Massive</td>
+  <td><code>4 / 7</code></td>
+  <td><code>3 / 7</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Every check returned the ground-truth answer on both engines (<code>all_checks_ok = True</code>).</p>
+<pre><code class="language-text">Where each engine wins (Massive, 2,500,000 rows):
+  MFDB 1.40 : disk size 2.17x, point lookups 7.22x, join 3.89x, aggregate
+  SQLite    : open 7626.85x, cold filter 61.58x, warm filtered count 5.32x</code></pre>
+<hr>
+<h2 id="chapter-6-caveats-scope-boundaries-and-reproduction-guide">Chapter 6: Caveats, Scope Boundaries, and Reproduction Guide</h2>
+<p>The numbers in Chapters 3 to 5 are valid for the conditions below. Quote them with those conditions attached.</p>
+<h3 id="measurement-caveats">Measurement Caveats</h3>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+  <th>Caveat</th>
+  <th>Effect on Results</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Single process, single machine</td>
+  <td>Timings depend on CPU, storage, Python 3.12.3, and SQLite 3.45.1. The sandbox had 1 CPU and 3.9 GB RAM.</td>
+</tr>
+<tr>
+  <td>Python's cyclic GC is paused during every timed call, for every engine</td>
+  <td>Allocation-heavy parsing is not penalized by collection pauses. Real programs with GC enabled can run slower.</td>
+</tr>
+<tr>
+  <td>SQLite is queried in place; MFDB loads entity files into memory</td>
+  <td>Open and cold-query costs are reported separately from warm-query costs. Do not compare MFDB warm numbers to SQLite cold numbers.</td>
+</tr>
+<tr>
+  <td>MFDB point lookups use an in-memory hash index</td>
+  <td>The build cost is reported separately as <code>mfdb_index_build_ms</code>.</td>
+</tr>
+<tr>
+  <td>Massive ran 1 measured run with 0 warm-up</td>
+  <td>Standard deviation is <code>0</code> and <code>p95 = p50</code>. Treat Massive figures as single samples.</td>
+</tr>
+<tr>
+  <td>Small SQLite point-lookup sample (<code>359 ms</code>)</td>
+  <td>Outlier relative to other scales. Use the Medium to Massive range for lookups.</td>
+</tr>
+<tr>
+  <td>Skipped metrics</td>
+  <td><code>bejson_validate_ms</code> is skipped above <code>100,000</code> rows. <code>gzip_bytes</code> is skipped above <code>500,000</code> rows. Both are logged in each result file's <code>skipped</code> list.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="not-measured">Not Measured</h3>
+<ul>
+<li><strong>Write throughput.</strong> MFDB rewrites an entity file on each library write call. SQLite uses transactional inserts. These are different workloads and the suite does not compare them.</li>
+<li><strong>Concurrency.</strong> There is no multi-writer or multi-reader test.</li>
+<li><strong>Data larger than RAM.</strong> Both Vector A engines and MFDB load data into memory. SQLite can query a database larger than RAM. The suite does not test that case.</li>
+<li><strong>Other runtimes.</strong> All results are Python. JavaScript, TypeScript, and Bash were not benchmarked.</li>
+</ul>
+<h3 id="correctness">Correctness</h3>
+<p>Every result file reports <code>all_checks_ok = true</code>. The generator computes ground-truth counts and sums while it writes the data. Any engine returning a different answer fails the run with exit code <code>30</code>.</p>
+<h3 id="reproduction">Reproduction</h3>
+<p>Run from <code>/storage/emulated/0/Admin/Dev/Repos/Metrics_Toolkit/MFDB_Calibrator</code>:</p>
+<pre><code class="language-bash">./Run_Suite.sh medium        # generate, measure, build site, build deck (small | medium | large | massive | all)
+
+python3 Data_Generator.py --size large [--rows N] [--seed S] [--force]
+python3 Metrics_Runner.py --size large [--vector A|B|both] [--runs 7] [--warmup 1]
+python3 Html_Reporter.py          # Reports/Site/index.html
+python3 Presentation_Builder.py   # Reports/Presentation_Deck.{md,html}</code></pre>
+<p>Dataset sizes: small <code>10,000</code>, medium <code>100,000</code>, large <code>500,000</code>, massive <code>2,500,000</code> accounts, plus one event per account for MFDB and SQLite. Defaults come from <code>config/config.json</code> (<code>seed = 105</code>, <code>runs = 7</code>, <code>warmup = 1</code>, <code>point_lookups = 1000</code>).</p>
+<p>Exit codes: <code>0</code> ok, <code>1</code> I/O error, <code>2</code> usage error, <code>20</code> environment error, <code>30</code> validation or incorrect result.</p>
+<h3 id="tests">Tests</h3>
+<pre><code class="language-bash">python3 -m unittest discover -s tests -p "Test_*.py" -v   # 13 tests
+python3 tests/Ui_Check.py                                  # Chromium UI check (needs Playwright)</code></pre>
+<h3 id="final-summary">Final Summary</h3>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+  <th>Question</th>
+  <th>Answer from the data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Is BEJSON 105 smaller and faster than Native JSON in Python?</td>
+  <td>Yes on every measured operation at every scale: <code>1.45x</code> smaller on disk, <code>1.29x</code> to <code>1.31x</code> less RAM, <code>1.69x</code> to <code>2.15x</code> faster parse.</td>
+</tr>
+<tr>
+  <td>Is MFDB 1.40 faster than SQLite?</td>
+  <td>Only for some operations. MFDB wins disk size, point lookups, and joins. SQLite wins open, cold filter, and warm filtered counts at 100,000 rows and above.</td>
+</tr>
+<tr>
+  <td>Which engine fits which workload?</td>
+  <td>MFDB fits programs that open once and run many lookups or joins in memory. SQLite fits programs that open often, run selective indexed queries, or exceed RAM.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr>
+<p><em>Elton Boehnen · boehnenelton2024@gmail.com · boehnenelton2024.pages.dev · github.com/boehnenelton</em> <em>License: PolyForm-Noncommercial-1.0.0</em></p>
+</article></div>
+    
+    
+    
+    <hr style="border:0; border-top:1px solid #eee; margin:40px 0;">
+    <h3 style="margin-bottom:20px; font-weight:800; color:#333;">Related Content</h3>
+    <div class="grid"><a href="../../../blog/bejson/polyglot-part-3-inside-the-bejson-104-core-ai-family/index.html" class="card"><div class="card-img-container card-theme-dark"><img src="../../../assets/polyglot_part_3_hero.webp" class="card-img" style="" alt="Inside the BEJSON 104 AI Family" onerror="this.onerror=null;this.src='../../../assets/feed_img_dark.webp';this.parentElement.classList.add('card-default-media','card-overlay-visible')"><div class="card-text-overlay card-text-overlay-fallback"><span class="card-overlay-title">Inside the BEJSON 104 AI Family</span><span class="card-overlay-accent"></span><span class="card-overlay-meta">BEJSON</span></div></div><div class="card-content"><span class="card-type">BLOG</span><h3>Inside the BEJSON 104 AI Family</h3><div class="card-meta">2026-11-06 06:18:07</div></div></a><a href="../../../article/bejson/bejson-105-fair-benchmarking-engine-autopsy/index.html" class="card"><div class="card-img-container card-theme-dark"><img src="../../../assets/bejson_105_metrics_engine_hero.svg" class="card-img" style="" alt="BEJSON 105 Fair Benchmarking Engine Autopsy" onerror="this.onerror=null;this.src='../../../assets/feed_img_dark.webp';this.parentElement.classList.add('card-default-media','card-overlay-visible')"><div class="card-text-overlay card-text-overlay-fallback"><span class="card-overlay-title">BEJSON 105 Fair Benchmarking Engine Autopsy</span><span class="card-overlay-accent"></span><span class="card-overlay-meta">BEJSON</span></div></div><div class="card-content"><span class="card-type">ARTICLE</span><h3>BEJSON 105 Fair Benchmarking Engine Autopsy</h3><div class="card-meta">2026-12-08</div></div></a><a href="../../../article/bejson/bejson-105-architecture-and-relational-flat-files/index.html" class="card"><div class="card-img-container card-theme-dark"><img src="../../../assets/bejson_105_relational_flat_files_feed.webp" class="card-img" style="" alt="BEJSON 105 Architecture and Relational Flat Files" onerror="this.onerror=null;this.src='../../../assets/feed_img_dark.webp';this.parentElement.classList.add('card-default-media','card-overlay-visible')"><div class="card-text-overlay card-text-overlay-fallback"><span class="card-overlay-title">BEJSON 105 Architecture and Relational Flat Files</span><span class="card-overlay-accent"></span><span class="card-overlay-meta">BEJSON</span></div></div><div class="card-content"><span class="card-type">ARTICLE</span><h3>BEJSON 105 Architecture and Relational Flat Files</h3><div class="card-meta">2026-11-19</div></div></a></div>
+    
+</article>
+        </main>
+        <aside class="sidebar">
+            <div class="sidebar-collapsible active" id="collapse-explore">
+                <button class="collapse-trigger" onclick="toggleCollapse('collapse-explore')">
+                    Explore <span class="chevron">▼</span>
+                </button>
+                <div class="collapse-content">
+                    <ul class="category-list">
+                        <li><a href="../../../category/uncategorized/index.html">Uncategorized</a></li><li><a href="../../../category/bejson/index.html">BEJSON</a></li><li><a href="../../../category/projects/index.html">Projects</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sidebar-collapsible" id="collapse-apps">
+                <button class="collapse-trigger" onclick="toggleCollapse('collapse-apps')">
+                    Applications <span class="chevron">▼</span>
+                </button>
+                <div class="collapse-content">
+                    <ul class="category-list">
+                        <li><a href="../../../apps/index.html">All Applications</a></li><li><a href="../../../apps/bejson-web-editor/BEJSON_Editor_JS.html">BEJSON Web Editor</a></li><li><a href="../../../apps/bejson-benchmark-suite/BEJSON_Interactive_Benchmark_Suite.html">BEJSON Benchmark Suite</a></li><li><a href="../../../apps/sword-slasher--shadow-link-s-awakening/standalone-game.html">Sword Slasher: Shadow Link&#x27;s Awakening</a></li><li><a href="../../../apps/bejson-105-metrics-and-converter-toolkit/index.html">BEJSON 105 Metrics and Converter Toolkit</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sidebar-collapsible" id="collapse-projects">
+                <button class="collapse-trigger" onclick="toggleCollapse('collapse-projects')">
+                    Projects <span class="chevron">▼</span>
+                </button>
+                <div class="collapse-content">
+                    <ul class="category-list">
+                        <li><a href="../../../projects/index.html">All Projects</a></li><li><a href="../../../projects/shadow-link-awakening/index.html">Shadow Link&#x27;s Awakening</a></li><li><a href="../../../projects/bejson-104/index.html">BEJSON_104 (Libraries_104)</a></li><li><a href="../../../projects/bejson-105/index.html">BEJSON_105 (Libraries_105)</a></li><li><a href="../../../projects/bejson-cms/index.html">BEJSON CMS Static Publishing Engine Architecture</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sidebar-collapsible" id="collapse-social">
+                <button class="collapse-trigger" onclick="toggleCollapse('collapse-social')">
+                    Connect <span class="chevron">▼</span>
+                </button>
+                <div class="collapse-content" style="padding: 10px 16px;">
+                    <div class="social-links-sidebar">
+                        <a href="https://github.com/boehnenelton" target="_blank" rel="noopener noreferrer" class="social-btn">GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="copyright">&copy; 2026 <strong>boehnenelton2024</strong></div>
+                <div class="footer-links" style="display:flex; gap:20px;">
+                    <a href="../../../index.html">Home</a>
+                    <a href="../../../projects/index.html">Projects</a>
+                    <a href="../../../apps/index.html">Apps</a>
+                </div>
+            </div>
+            <div class="footer-bottom-notice" style="text-align:center; font-size:0.75rem; margin-top:25px; color:var(--text-muted);">
+                Polyform Non Commercial - <a href="https://github.com/boehnenelton/BEJSON_CMS" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:underline;">BEJSON_CMS</a>
+            </div>
+        </div>
+    </footer>
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <img class="lightbox-content" id="lightbox-img">
+    </div>
+    <script>
+        function toggleMenu() {
+            const nav = document.getElementById('main-nav');
+            nav.classList.toggle('active');
+        }
+
+        function toggleNavDropdown(anchorEl, ev) {
+            if (ev) ev.preventDefault();
+            const parentLi = anchorEl.closest('.nav-dropdown');
+            if (parentLi) parentLi.classList.toggle('open');
+            return false;
+        }
+
+        function toggleCollapse(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('active');
+        }
+
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const closeBtn = document.querySelector('.lightbox-close');
+        document.querySelectorAll('.article-body img, .article-featured-image, .card-img').forEach(img => {
+            img.onclick = function(){
+                lightbox.style.display = "flex";
+                lightboxImg.src = this.src;
+            }
+        });
+        closeBtn.onclick = function() { lightbox.style.display = "none"; }
+        lightbox.onclick = function(e) { if(e.target !== lightboxImg) lightbox.style.display = "none"; }
+    </script>
+</body>
+</html>
